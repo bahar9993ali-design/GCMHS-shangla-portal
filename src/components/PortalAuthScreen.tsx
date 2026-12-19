@@ -13,6 +13,7 @@ interface PortalAuthScreenProps {
   requirePasswordForTeachers: boolean;
   onlineUsers: OnlineSessionInfo[];
   onAuthenticated: (response: AuthResponse) => void;
+  onEnterDemo?: () => void;
 }
 
 export function PortalAuthScreen({
@@ -21,6 +22,7 @@ export function PortalAuthScreen({
   requirePasswordForTeachers,
   onlineUsers,
   onAuthenticated,
+  onEnterDemo,
 }: PortalAuthScreenProps) {
   const [typedName, setTypedName] = useState('');
   const [password, setPassword] = useState('');
@@ -252,6 +254,16 @@ export function PortalAuthScreen({
               >
                 {submitting ? 'Logging in...' : 'SECURE LOGIN'}
               </button>
+
+              {onEnterDemo && (
+                <button
+                  type="button"
+                  onClick={onEnterDemo}
+                  className="flex h-10 w-full items-center justify-center rounded-lg border border-[#DCE4DF] bg-[#F8FAF9] px-5 text-xs font-semibold text-[#0D5C3A] transition-colors hover:bg-[#E6F2EC]"
+                >
+                  Open Demo Dashboard
+                </button>
+              )}
             </form>
           </div>
 

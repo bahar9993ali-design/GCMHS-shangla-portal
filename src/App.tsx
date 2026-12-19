@@ -17,6 +17,12 @@ import type {
   StaffMember,
 } from '../shared/types';
 import { apiFetch, clearStoredToken } from './utils/api';
+import {
+  createDemoSession,
+  getBootstrapSnapshot,
+  getSavedSessionInfo,
+  subscribeLocalDbChanges,
+} from './utils/localDb';
 import { formatPakistanTime } from './utils/whatsapp';
 import { PortalAuthScreen } from './components/PortalAuthScreen';
 import { DashboardView } from './components/DashboardView';
@@ -30,11 +36,16 @@ import { SchoolLogo } from './components/SchoolLogo';
 type ActiveTab = 'dashboard' | 'classes' | 'results' | 'teacher-room' | 'settings';
 
 export default function App() {
-  const [bootstrap, setBootstrap] = useState<BootstrapPayload | null>(null);
-  const [currentStaff, setCurrentStaff] = useState<StaffMember | null>(null);
-  const [currentSession, setCurrentSession] = useState<OnlineSessionInfo | null>(null);
-  const [initializing, setInitializing] = useState(true);
-  const [loadError, setLoadError] = useState('');
+  const [initialAuth] = useState(() => {
+    const saved = getSavedSessionInfo();
+    if (saved) return { staff: saved.staff, session: saved.session };
+    const demo = createDemoSession();
+    return { staff: demo.staff, session: demo.session };
+  });
+
+  const [bootstrap, setBootstrap] = useState<BootstrapPayload>(() => getBootstrapSnapshot());
+  const [currentStaff, setCurrentStaff] = useState<StaffMember | null>(initialAuth.staff);
+  const [currentSession, setCurrentSession] = useState<OnlineSessionInfo | null>(initialAuth.session);
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [selectedSectionId, setSelectedSectionId] = useState<string | null>(null);
@@ -49,52 +60,26 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
 
-  const fetchBootstrap = useCallback(async () => {
-    try {
-      const data = await apiFetch<BootstrapPayload>('/api/bootstrap');
-      setBootstrap(data);
-      setLoadError('');
-    } catch (err) {
-      setLoadError((err as Error).message);
-    }
+  const fetchBootstrap = useCallback(() => {
+    setBootstrap(getBootstrapSnapshot());
   }, []);
 
   useEffect(() => {
-    let active = true;
-    const init = async () => {
-      try {
-        clearStoredToken();
-        const data = await apiFetch<BootstrapPayload>('/api/bootstrap');
-        if (!active) return;
-        setBootstrap(data);
-      } catch (err) {
-        if (!active) return;
-        setLoadError((err as Error).message);
-      } finally {
-        if (active) setInitializing(false);
-      }
-    };
-    init();
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    const source = new EventSource('/api/events');
-    const onStateUpdated = () => {
-      fetchBootstrap();
-    };
-    source.addEventListener('state:updated', onStateUpdated);
-    return () => {
-      source.removeEventListener('state:updated', onStateUpdated);
-      source.close();
-    };
+    return subscribeLocalDbChanges(fetchBootstrap);
   }, [fetchBootstrap]);
 
   const handleAuthenticated = (res: AuthResponse) => {
     setCurrentStaff(res.staff);
     setCurrentSession(res.session);
+    setActiveTab('dashboard');
+    setSelectedSectionId(null);
+    fetchBootstrap();
+  };
+
+  const handleEnterDemo = () => {
+    const demo = createDemoSession();
+    setCurrentStaff(demo.staff);
+    setCurrentSession(demo.session);
     setActiveTab('dashboard');
     setSelectedSectionId(null);
     fetchBootstrap();
@@ -137,39 +122,6 @@ export default function App() {
     setMobileMenuOpen(false);
   };
 
-  if (initializing) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F4F7F5]">
-        <div className="text-center">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#DCE4DF] border-t-[#0D5C3A]" />
-          <p className="mt-3 text-sm font-medium text-[#52635A]">
-            Loading GCMHS Shangla Portal...
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!bootstrap) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F4F7F5] p-6">
-        <div className="max-w-md rounded-xl border border-[#DCE4DF] bg-white p-6 text-center">
-          <h1 className="font-display text-lg font-bold text-[#111C16]">
-            Unable to connect to portal server
-          </h1>
-          <p className="mt-2 text-sm text-[#52635A]">{loadError || 'Please refresh the page.'}</p>
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
-            className="mt-4 rounded-lg bg-[#0D5C3A] px-4 py-2 text-sm font-semibold text-white"
-          >
-            Retry
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   if (!currentStaff || !currentSession) {
     return (
       <PortalAuthScreen
@@ -178,6 +130,7 @@ export default function App() {
         requirePasswordForTeachers={bootstrap.requirePasswordForTeachers}
         onlineUsers={bootstrap.onlineUsers}
         onAuthenticated={handleAuthenticated}
+        onEnterDemo={handleEnterDemo}
       />
     );
   }
