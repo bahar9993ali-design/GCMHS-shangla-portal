@@ -1,0 +1,8 @@
+{
+  "name": "GCMHS Shangla Portal",
+  "description": "Official school management portal for Government Centennial Model High School Shangla (GCMHS), Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
