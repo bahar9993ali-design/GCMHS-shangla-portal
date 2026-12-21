@@ -44,6 +44,8 @@ export function normalizeDigits(raw?: string): string {
   if (!raw) return '';
   const digits = raw.replace(/\D/g, '');
   if (!digits) return '';
+  if (digits.startsWith('0092')) return digits.slice(2, 14);
+  if (digits.startsWith('00')) return digits.slice(2, 17);
   if (digits.startsWith('92')) return digits.slice(0, 12);
   if (digits.startsWith('0')) return `92${digits.slice(1, 11)}`;
   if (digits.length === 10 && digits.startsWith('3')) return `92${digits}`;
