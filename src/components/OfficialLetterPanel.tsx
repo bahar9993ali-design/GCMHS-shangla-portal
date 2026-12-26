@@ -1,15 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Calendar,
   Check,
   Copy,
   Edit3,
-  ExternalLink,
   MessageCircle,
   Plus,
   RotateCcw,
   Save,
-  Send,
   Trash2,
   Users,
   X,
@@ -17,33 +15,24 @@ import {
 import type { ClassLevel, SectionLetter } from '../../shared/types';
 import {
   SCHOOL_FULL_NAME,
-  buildWhatsAppSendUrl,
-  bulkAddFacultyNumbers,
-  collectNumbersFromAllStudents,
+  buildWhatsAppShareUrl,
   deleteFacultyContact,
   formatOfficialAllStudentsLetter,
   formatOfficialClassLetter,
   formatOfficialTeacherLetter,
   formatReadableDatePK,
-  getAllStudentsCollection,
-  getAllStudentsQueueEntries,
   getFacultyContacts,
   getPrincipalSettings,
-  getSectionCollection,
   getSectionStudents,
+  getTeacherSenderPhone,
   getTodayDateKey,
-  parseBulkWhatsAppNumbers,
-  saveAllStudentsCollection,
   saveFacultyContact,
   savePrincipalSettings,
-  saveSectionCollection,
   subscribeSchoolPortal,
   type FacultyContact,
 } from '../utils/schoolPortalStore';
-import { formatPhoneDisplay } from '../utils/whatsapp';
-import { BulkWhatsAppModal, type BulkQueueItem } from './BulkWhatsAppModal';
+import { formatPhoneDisplay, normalizeDigits } from '../utils/whatsapp';
 import { SchoolLogo } from './SchoolLogo';
-import { WhatsAppCollectionBar } from './WhatsAppCollectionBar';
 
 export type OfficialLetterMode = 'teachers' | 'all-students' | 'class-section';
 
@@ -53,7 +42,9 @@ interface OfficialLetterPanelProps {
   classLevel?: ClassLevel;
   section?: SectionLetter;
   teacherName?: string;
+  teacherPhone?: string;
   subject?: string;
+  sentByPrincipal?: boolean;
   onDataChange?: () => void;
 }
 
@@ -63,7 +54,9 @@ export function OfficialLetterPanel({
   classLevel,
   section,
   teacherName,
+  teacherPhone,
   subject,
+  sentByPrincipal,
   onDataChange,
 }: OfficialLetterPanelProps) {
   const settings = getPrincipalSettings();
@@ -80,11 +73,13 @@ export function OfficialLetterPanel({
   );
   const [groupPhone, setGroupPhone] = useState(settings.studentGroupPhone);
   const [copied, setCopied] = useState(false);
-  const [showBulkModal, setShowBulkModal] = useState(false);
   const [toast, setToast] = useState('');
 
   // Teacher directory state (live-synced with Teachers Attendance!)
   const [facultyList, setFacultyList] = useState<FacultyContact[]>(getFacultyContacts);
+  const [selectedTeacherIds, setSelectedTeacherIds] = useState<string[]>(() =>
+    getFacultyContacts().map((f) => f.id),
+  );
   const [editingFacId, setEditingFacId] = useState<string | null>(null);
   const [editFacName, setEditFacName] = useState('');
   const [editFacDesig, setEditFacDesig] = useState('');
@@ -98,21 +93,29 @@ export function OfficialLetterPanel({
   const [newFacSubject, setNewFacSubject] = useState('');
   const [newFacPhone, setNewFacPhone] = useState('');
 
-  // Number collection states (All Students & Class-Section)
-  const [allStudentNums, setAllStudentNums] = useState<string[]>(getAllStudentsCollection);
-  const [sectionExtraNums, setSectionExtraNums] = useState<string[]>(() =>
-    classLevel && section ? getSectionCollection(classLevel, section) : [],
+  const [senderPhone, setSenderPhone] = useState<string>(getTeacherSenderPhone);
+  const [studentVersion, setStudentVersion] = useState(0);
+
+  // Per-student selection state for Class-Section Letter mode (default: all selected)
+  const [selectedStudentIds, setSelectedStudentIds] = useState<string[]>(() =>
+    mode === 'class-section' && classLevel && section
+      ? getSectionStudents(classLevel, section).map((s) => s.id)
+      : [],
   );
+
+  useEffect(() => {
+    if (mode === 'class-section' && classLevel && section) {
+      setSelectedStudentIds(getSectionStudents(classLevel, section).map((s) => s.id));
+    }
+  }, [mode, classLevel, section]);
 
   useEffect(() => {
     return subscribeSchoolPortal(() => {
       setFacultyList(getFacultyContacts());
-      setAllStudentNums(getAllStudentsCollection());
-      if (classLevel && section) {
-        setSectionExtraNums(getSectionCollection(classLevel, section));
-      }
+      setSenderPhone(getTeacherSenderPhone());
+      setStudentVersion((v) => v + 1);
     });
-  }, [classLevel, section]);
+  }, []);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -121,35 +124,89 @@ export function OfficialLetterPanel({
 
   const effectiveDate = letterDate || getTodayDateKey();
 
+  useEffect(() => {
+    if (mode === 'class-section' && teacherName) {
+      setSenderName(teacherName);
+    }
+  }, [mode, teacherName]);
+
+  const effectiveSenderName =
+    mode === 'class-section' ? teacherName?.trim() || senderName || 'Class Teacher' : senderName;
+  const effectiveSenderPhone =
+    mode === 'class-section' ? normalizeDigits(teacherPhone || '') : senderPhone;
+
   const formattedLetter =
     mode === 'teachers'
       ? formatOfficialTeacherLetter({
           senderName,
           message: messageText,
           dateKey: effectiveDate,
+          senderPhone,
         })
       : mode === 'all-students'
         ? formatOfficialAllStudentsLetter({
             senderName,
             message: messageText,
             dateKey: effectiveDate,
+            senderPhone,
           })
         : formatOfficialClassLetter({
             classLevel: classLevel || '6th',
             section: section || 'A',
             subject: subject || 'General',
-            teacherName: teacherName || senderName,
+            teacherName: effectiveSenderName,
             message: messageText,
             dateKey: effectiveDate,
+            senderPhone: effectiveSenderPhone,
+            sentByPrincipal: Boolean(sentByPrincipal),
           });
 
-  const combinedShareUrl = `https://wa.me/?text=${encodeURIComponent(formattedLetter)}`;
-  const directSavedGroupUrl = buildWhatsAppSendUrl(groupPhone, formattedLetter);
+  const shareToWhatsAppUrl = buildWhatsAppShareUrl(formattedLetter);
 
-  const sectionStudents =
-    mode === 'class-section' && classLevel && section
+  const sectionStudents = useMemo(() => {
+    void studentVersion;
+    return mode === 'class-section' && classLevel && section
       ? getSectionStudents(classLevel, section)
       : [];
+  }, [mode, classLevel, section, studentVersion]);
+
+  const selectedStudentSet = useMemo(() => new Set(selectedStudentIds), [selectedStudentIds]);
+  const allSectionSelected =
+    sectionStudents.length > 0 && sectionStudents.every((st) => selectedStudentSet.has(st.id));
+  const selectedSectionStudents = useMemo(
+    () => sectionStudents.filter((st) => selectedStudentSet.has(st.id)),
+    [sectionStudents, selectedStudentSet],
+  );
+
+  const toggleSelectAllLetterStudents = () => {
+    if (allSectionSelected) {
+      setSelectedStudentIds([]);
+    } else {
+      setSelectedStudentIds(sectionStudents.map((st) => st.id));
+    }
+  };
+
+  const toggleLetterStudent = (id: string) => {
+    setSelectedStudentIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
+  const selectedTeacherSet = useMemo(() => new Set(selectedTeacherIds), [selectedTeacherIds]);
+  const allTeachersSelected =
+    facultyList.length > 0 && facultyList.every((f) => selectedTeacherSet.has(f.id));
+  const toggleSelectAllTeachers = () => {
+    if (allTeachersSelected) {
+      setSelectedTeacherIds([]);
+    } else {
+      setSelectedTeacherIds(facultyList.map((f) => f.id));
+    }
+  };
+  const toggleTeacherSelection = (id: string) => {
+    setSelectedTeacherIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
 
   const handleCopy = async () => {
     try {
@@ -248,69 +305,12 @@ export function OfficialLetterPanel({
 
   const accentSubtitle =
     mode === 'teachers'
-      ? 'Edit letter date, manage teachers (name, subject, WhatsApp), and send to ALL teachers or individually.'
+      ? 'Write an official notice and tap Share to WhatsApp to send it to your Teachers Group.'
       : mode === 'all-students'
-        ? 'Official letterhead notice sent from Principal Office to all students and parents across Classes 6th–10th.'
-        : 'Teacher writes a short message (e.g., tomorrow test notice) formatted on official letterhead for WhatsApp.';
+        ? 'Official letterhead notice sent from Principal Office directly to your WhatsApp Group.'
+        : 'Select students and tap Share to WhatsApp to send this letter directly to your Class Group.';
 
-  const bulkButtonLabel =
-    mode === 'teachers'
-      ? 'Send Letter To ALL Teachers - 1 Click'
-      : mode === 'all-students'
-        ? 'Send Letter To ALL Students - 1 Click'
-        : 'Send Class Letter To All - 1 Click';
-
-  const bulkQueueItems: BulkQueueItem[] =
-    mode === 'teachers'
-      ? facultyList.map((f) => ({
-          id: f.id,
-          label: `${f.name} (${f.subject})`,
-          phone: f.whatsapp,
-          message: formattedLetter,
-        }))
-      : mode === 'all-students'
-        ? [
-            ...getAllStudentsQueueEntries().map((st) => ({
-              id: st.id,
-              label: st.label,
-              phone: st.phone,
-              message: formattedLetter,
-            })),
-            ...allStudentNums.map((phone, idx) => ({
-              id: `extra-all-${idx}`,
-              label: `Saved Contact #${idx + 1}`,
-              phone,
-              message: formattedLetter,
-            })),
-          ]
-        : [
-            ...sectionStudents.map((st) => ({
-              id: st.id,
-              label: `#${String(st.rollNo).padStart(3, '0')} ${st.name}`,
-              phone: st.parentWhatsapp,
-              message: formattedLetter,
-            })),
-            ...sectionExtraNums.map((phone, idx) => ({
-              id: `extra-sec-${idx}`,
-              label: `Saved Contact #${idx + 1}`,
-              phone,
-              message: formattedLetter,
-            })),
-          ];
-
-  const bulkRecipientCount =
-    mode === 'teachers'
-      ? facultyList.length
-      : mode === 'all-students'
-        ? bulkQueueItems.length
-        : sectionStudents.length;
-
-  const bulkRecipientLabel =
-    mode === 'teachers'
-      ? 'Teachers'
-      : mode === 'all-students'
-        ? 'Students / Parents'
-        : `Students (${classLevel}-${section})`;
+  const shareButtonLabel = 'Share to WhatsApp';
 
   return (
     <div className="space-y-6">
@@ -356,21 +356,91 @@ export function OfficialLetterPanel({
                 Today
               </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setShowBulkModal(true)}
+            <a
+              href={shareToWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => showToast('Opening WhatsApp — select your Group to share!')}
               className="btn-wave inline-flex items-center gap-1.5 rounded-lg bg-[#16A34A] px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#15803D]"
             >
-              <Send className="h-3.5 w-3.5" />
-              {bulkButtonLabel}
-            </button>
+              <MessageCircle className="h-3.5 w-3.5" />
+              {shareButtonLabel}
+            </a>
           </div>
         </div>
+        {mode === 'class-section' && (
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#E3CBD2] bg-white px-6 py-2.5 text-xs">
+            <span>
+              <span className="font-semibold text-[#6E4954]">Teacher:</span>{' '}
+              <strong className="text-[#111C16]">{effectiveSenderName}</strong>
+            </span>
+            <span>
+              <span className="font-semibold text-[#6E4954]">Subject:</span>{' '}
+              <strong className="text-[#111C16]">{subject || 'General'}</strong>
+            </span>
+            <span>
+              <span className="font-semibold text-[#6E4954]">WhatsApp Number:</span>{' '}
+              <strong className="font-mono text-[#0D5C3A]">
+                {effectiveSenderPhone || 'Not set'}
+              </strong>
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Left: Composer + Editable Teachers Directory */}
+        {/* Left: Select All (Class Letter) + Composer + Editable Teachers Directory */}
         <div className="space-y-4 lg:col-span-6">
+          {mode === 'class-section' && (
+            <div className="rounded-2xl border border-[#C0DFCE] bg-white p-4 shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className="flex cursor-pointer items-center gap-2 text-xs font-bold text-[#14532D]">
+                  <input
+                    type="checkbox"
+                    checked={allSectionSelected}
+                    onChange={toggleSelectAllLetterStudents}
+                    className="h-4 w-4 accent-[#16A34A]"
+                  />
+                  <span>Select All Students</span>
+                </label>
+                <span className="rounded-full bg-[#ECFDF3] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#166534]">
+                  Selected: {selectedSectionStudents.length} / {sectionStudents.length}
+                </span>
+              </div>
+
+              <div className="portal-scroll mt-3 max-h-56 divide-y divide-[#EEF2EF] overflow-y-auto rounded-xl border border-[#EEF2EF]">
+                {sectionStudents.map((st) => {
+                  const isChecked = selectedStudentSet.has(st.id);
+                  return (
+                    <label
+                      key={st.id}
+                      className={`flex cursor-pointer items-center justify-between gap-2 px-3 py-2 text-xs ${
+                        isChecked ? 'bg-[#ECFDF3]/70' : 'bg-white'
+                      }`}
+                    >
+                      <div className="flex min-w-0 items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={isChecked}
+                          onChange={() => toggleLetterStudent(st.id)}
+                          aria-label={`Select ${st.name}`}
+                          className="h-4 w-4 shrink-0 accent-[#16A34A]"
+                        />
+                        <span className="font-mono text-[11px] font-bold text-[#52635A]">
+                          #{String(st.rollNo).padStart(3, '0')}
+                        </span>
+                        <span className="truncate font-semibold text-[#111C16]">{st.name}</span>
+                      </div>
+                      <span className="shrink-0 text-[11px] text-[#52635A]">
+                        {st.fatherName || '—'}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <div className="rounded-2xl border border-[#DCE4DF] bg-white p-5 shadow-2xs">
             <h3 className="font-display text-sm font-bold text-[#111C16]">
               1. Write Official Letter Message
@@ -426,7 +496,7 @@ export function OfficialLetterPanel({
                       type="text"
                       value={groupPhone}
                       onChange={(e) => setGroupPhone(e.target.value)}
-                      placeholder="e.g. 03492827867"
+                      placeholder="e.g. 923492827867"
                       className="h-10 flex-1 rounded-lg border border-[#DCE4DF] px-3 font-mono text-sm focus:border-[#0D5C3A] focus:outline-none"
                     />
                     <button
@@ -491,6 +561,20 @@ export function OfficialLetterPanel({
                   {showAddTeacher ? 'Close' : 'Add Teacher'}
                 </button>
               </div>
+              <div className="mt-2.5 flex items-center justify-between rounded-lg border border-[#C0DFCE] bg-[#F0FDF4] px-3 py-2 text-xs">
+                <label className="flex cursor-pointer items-center gap-2 font-bold text-[#14532D]">
+                  <input
+                    type="checkbox"
+                    checked={allTeachersSelected}
+                    onChange={toggleSelectAllTeachers}
+                    className="h-4 w-4 accent-[#16A34A]"
+                  />
+                  <span>Select All Teachers</span>
+                </label>
+                <span className="font-mono text-[11px] font-bold text-[#166534]">
+                  {selectedTeacherIds.length} / {facultyList.length}
+                </span>
+              </div>
 
               {showAddTeacher && (
                 <form
@@ -526,7 +610,7 @@ export function OfficialLetterPanel({
                       type="text"
                       value={newFacPhone}
                       onChange={(e) => setNewFacPhone(e.target.value)}
-                      placeholder="WhatsApp (03xx...)"
+                      placeholder="WhatsApp (923XXXXXXXXX)"
                       className="h-9 rounded-lg border border-[#DCE4DF] bg-white px-2.5 font-mono text-xs focus:border-[#5C2233] focus:outline-none"
                     />
                   </div>
@@ -602,14 +686,23 @@ export function OfficialLetterPanel({
                         </div>
                       ) : (
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-1.5">
-                              <span className="truncate text-xs font-bold text-[#111C16]">
-                                {fac.name}
-                              </span>
-                            </div>
-                            <div className="text-[11px] text-[#52635A]">
-                              {fac.subject} · {fac.designation}
+                          <div className="flex min-w-0 items-center gap-2">
+                            <input
+                              type="checkbox"
+                              checked={selectedTeacherSet.has(fac.id)}
+                              onChange={() => toggleTeacherSelection(fac.id)}
+                              aria-label={`Select ${fac.name}`}
+                              className="h-4 w-4 shrink-0 accent-[#16A34A]"
+                            />
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <span className="truncate text-xs font-bold text-[#111C16]">
+                                  {fac.name}
+                                </span>
+                              </div>
+                              <div className="text-[11px] text-[#52635A]">
+                                {fac.subject} · {fac.designation}
+                              </div>
                             </div>
                           </div>
 
@@ -618,7 +711,7 @@ export function OfficialLetterPanel({
                               key={`${fac.id}-${fac.whatsapp}`}
                               type="text"
                               defaultValue={formatPhoneDisplay(fac.whatsapp) || fac.whatsapp}
-                              placeholder="03xx-xxxxxxx"
+                              placeholder="923XXXXXXXXX"
                               onBlur={(e) => {
                                 saveFacultyContact({
                                   id: fac.id,
@@ -725,136 +818,36 @@ export function OfficialLetterPanel({
               </div>
             </div>
 
-            {/* One-Click BULK WhatsApp Action Bar */}
-            <div className="space-y-2.5 border-t border-[#DCFCE7] bg-[#F0FDF4] p-4">
-              <button
-                type="button"
-                onClick={() => setShowBulkModal(true)}
-                className="btn-wave flex w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-5 py-4 text-sm font-bold text-white shadow-md hover:bg-[#15803D] sm:text-base"
+            {/* One-Click Share to WhatsApp Group Action Bar */}
+            <div className="space-y-2.5 border-t border-[#C0DFCE] bg-[#ECF7F1] p-4">
+              <a
+                href={shareToWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => showToast('Opening WhatsApp — select your Group to share this letter!')}
+                className="btn-wave flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#16A34A] px-5 py-4 text-sm font-bold text-white shadow-md hover:bg-[#15803D] sm:text-base"
               >
-                <Send className="h-4 w-4" />
-                {bulkButtonLabel}
-                <ExternalLink className="h-4 w-4" />
-              </button>
+                <MessageCircle className="h-5 w-5" />
+                <span>{shareButtonLabel}</span>
+              </a>
 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="btn-wave inline-flex items-center gap-1.5 rounded-lg border border-[#86EFAC] bg-white px-3.5 py-2 text-xs font-semibold text-[#166534] hover:bg-[#DCFCE7]"
+                  className="btn-wave inline-flex items-center gap-1.5 rounded-lg border border-[#C0DFCE] bg-white px-3.5 py-2 text-xs font-semibold text-[#09432A] hover:bg-[#ECF7F1]"
                 >
                   {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   {copied ? 'Letter Copied!' : 'Copy Official Letter'}
                 </button>
                 <span className="text-[11px] font-semibold text-[#166534]">
-                  Bulk Mode: {bulkRecipientCount} {bulkRecipientLabel}
+                  WhatsApp khulte hi apna Class Group select karein.
                 </span>
               </div>
-
-              {mode === 'teachers' && (
-                <WhatsAppCollectionBar
-                  title="All Teachers WhatsApp Collection"
-                  vcfFilename="GCMHS-All-Teachers.vcf"
-                  contacts={facultyList.map((f) => ({
-                    name: `GCMHS Teacher - ${f.name} (${f.subject})`,
-                    phone: f.whatsapp,
-                  }))}
-                  onBulkAdd={(raw) => {
-                    const added = bulkAddFacultyNumbers(raw);
-                    setFacultyList(getFacultyContacts());
-                    onDataChange?.();
-                    showToast(
-                      added > 0
-                        ? `Added ${added} new teacher number(s) to Teachers Collection.`
-                        : 'Numbers are already in the Teachers Collection.',
-                    );
-                  }}
-                />
-              )}
-
-              {mode === 'all-students' && (
-                <WhatsAppCollectionBar
-                  title="All Students WhatsApp Collection (6th–10th)"
-                  vcfFilename="GCMHS-All-Students-Parents.vcf"
-                  contacts={allStudentNums.map((phone, idx) => ({
-                    name: `GCMHS Parent #${idx + 1}`,
-                    phone,
-                  }))}
-                  onAutoCollect={() => {
-                    const collected = collectNumbersFromAllStudents();
-                    setAllStudentNums(collected);
-                    showToast(`Collected ${collected.length} unique number(s) from all classes (6th–10th).`);
-                  }}
-                  autoCollectLabel="Collect All Classes"
-                  onBulkAdd={(raw) => {
-                    const added = parseBulkWhatsAppNumbers(raw);
-                    const merged = Array.from(new Set([...allStudentNums, ...added]));
-                    saveAllStudentsCollection(merged);
-                    setAllStudentNums(merged);
-                    showToast(`Collection updated (${merged.length} total numbers).`);
-                  }}
-                  onRemovePhone={(phone) => {
-                    const digits = phone.replace(/\D/g, '');
-                    const next = allStudentNums.filter((p) => p.replace(/\D/g, '') !== digits);
-                    saveAllStudentsCollection(next);
-                    setAllStudentNums(next);
-                  }}
-                />
-              )}
-
-              {mode === 'class-section' && classLevel && section && (
-                <WhatsAppCollectionBar
-                  title={`Class ${classLevel}-${section} WhatsApp Collection`}
-                  vcfFilename={`GCMHS-${classLevel}-${section}-Parents.vcf`}
-                  contacts={[
-                    ...sectionStudents.map((st) => ({
-                      name: `GCMHS ${classLevel}${section} - #${String(st.rollNo).padStart(3, '0')} ${st.name}`,
-                      phone: st.parentWhatsapp,
-                    })),
-                    ...sectionExtraNums.map((phone, idx) => ({
-                      name: `GCMHS ${classLevel}${section} - Contact ${idx + 1}`,
-                      phone,
-                    })),
-                  ]}
-                  onBulkAdd={(raw) => {
-                    const added = parseBulkWhatsAppNumbers(raw);
-                    const merged = Array.from(new Set([...sectionExtraNums, ...added]));
-                    saveSectionCollection(classLevel, section, merged);
-                    setSectionExtraNums(merged);
-                    showToast(`Added ${added.length} number(s) to Class ${classLevel}-${section} collection.`);
-                  }}
-                  onRemovePhone={
-                    sectionExtraNums.length > 0
-                      ? (phone) => {
-                          const digits = phone.replace(/\D/g, '');
-                          const next = sectionExtraNums.filter((p) => p.replace(/\D/g, '') !== digits);
-                          saveSectionCollection(classLevel, section, next);
-                          setSectionExtraNums(next);
-                        }
-                      : undefined
-                  }
-                />
-              )}
-
-              {mode !== 'teachers' && (
-                <p className="text-[11px] font-medium text-[#166534]">
-                  Add or collect numbers above, save as phone contacts (.vcf) for your WhatsApp Broadcast/Group, then tap the big green button to send to everyone in one click.
-                </p>
-              )}
             </div>
           </div>
         </div>
       </div>
-      {showBulkModal && (
-        <BulkWhatsAppModal
-          title={bulkButtonLabel}
-          subtitle={accentTitle}
-          recipientLabel={bulkRecipientLabel}
-          queueItems={bulkQueueItems}
-          fallbackCopyMessage={formattedLetter}
-          onClose={() => setShowBulkModal(false)}
-        />
-      )}
     </div>
   );
 }

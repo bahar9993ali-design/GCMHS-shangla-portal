@@ -54,15 +54,8 @@ export function normalizeDigits(raw?: string): string {
 
 export function formatPhoneDisplay(raw?: string): string {
   if (!raw) return '';
-  const digits = raw.replace(/\D/g, '');
-  if (!digits) return '';
-  if (digits.startsWith('92') && digits.length === 12) {
-    return `+92 ${digits.slice(2, 5)} ${digits.slice(5)}`;
-  }
-  if (digits.startsWith('0') && digits.length === 11) {
-    return `${digits.slice(0, 4)} ${digits.slice(4)}`;
-  }
-  return raw;
+  const intl = normalizeDigits(raw);
+  return intl || '';
 }
 
 export function buildWhatsAppHref(phone: string, text: string): string {

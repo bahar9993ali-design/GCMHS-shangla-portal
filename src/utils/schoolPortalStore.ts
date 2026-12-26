@@ -46,6 +46,7 @@ export interface PortalStudentRecord {
 export interface SectionTeacherMeta {
   teacherName: string;
   subject: string;
+  teacherPhone?: string;
   photoDataUrl?: string;
   updatedAt: string;
 }
@@ -109,6 +110,10 @@ interface PersistedPortalData {
   /** Clerk WhatsApp number to receive Teachers Attendance report */
   clerkWhatsapp: string;
   principalSenderName: string;
+  /** Teacher's own "Mera Number" (Sender) shown & attached to Letter/Attendance/Result messages */
+  teacherSenderPhone: string;
+  /** Extra teacher-created sections per class (key: "6th" -> ["D", "E"]) */
+  customSections: Record<string, string[]>;
   /** One-time migration flag so old hardcoded default phone doesn't trap everyone */
   numbersClearedDefaultV2?: boolean;
 }
@@ -157,6 +162,19 @@ export const SUBJECTS_SENIOR = [
   'Biology',
   'Islamic Studies',
   'Pakistan Studies',
+];
+
+export const DEFAULT_TEN_SUBJECTS = [
+  'Urdu',
+  'English',
+  'Maths',
+  'Science',
+  'Islamiat',
+  'Pak Study',
+  'Computer',
+  'Drawing',
+  'Arabic',
+  'Qirat',
 ];
 
 const DEFAULT_SECTION_TEACHERS: Record<string, { teacherName: string; subject: string }> = {
@@ -442,6 +460,8 @@ function createInitialData(): PersistedPortalData {
     sectionCollections: {},
     clerkWhatsapp: DEFAULT_PARENT_WHATSAPP,
     principalSenderName: 'Principal Shahid',
+    teacherSenderPhone: '',
+    customSections: {},
     numbersClearedDefaultV2: true,
   };
 }
@@ -502,6 +522,14 @@ function loadData(): PersistedPortalData {
           typeof parsed.principalSenderName === 'string' && parsed.principalSenderName.trim()
             ? parsed.principalSenderName
             : 'Principal Shahid',
+        teacherSenderPhone:
+          typeof parsed.teacherSenderPhone === 'string'
+            ? normalizeDigits(parsed.teacherSenderPhone)
+            : '',
+        customSections:
+          parsed.customSections && typeof parsed.customSections === 'object'
+            ? parsed.customSections
+            : {},
         numbersClearedDefaultV2: true,
       };
       if (needsDefaultCleanup) {
@@ -608,10 +636,15 @@ export function getSectionMeta(
 export function saveSectionMeta(
   classLevel: ClassLevel,
   section: SectionLetter,
-  meta: { teacherName: string; subject: string; photoDataUrl?: string },
+  meta: { teacherName: string; subject: string; teacherPhone?: string; photoDataUrl?: string },
 ): void {
   const data = loadData();
   const key = makeSectionKey(classLevel, section);
+  const existing = data.sectionMeta[key];
+  const nextPhone =
+    meta.teacherPhone !== undefined
+      ? normalizeDigits(meta.teacherPhone)
+      : existing?.teacherPhone || '';
   saveData({
     ...data,
     sectionMeta: {
@@ -619,11 +652,61 @@ export function saveSectionMeta(
       [key]: {
         teacherName: meta.teacherName.trim() || 'Class Teacher',
         subject: meta.subject.trim() || 'General Subjects',
-        photoDataUrl: meta.photoDataUrl || undefined,
+        teacherPhone: nextPhone,
+        photoDataUrl: meta.photoDataUrl !== undefined ? meta.photoDataUrl || undefined : existing?.photoDataUrl,
         updatedAt: new Date().toISOString(),
       },
     },
   });
+}
+
+// ── Dynamic Sections Per Class ──────────────────────────────────────────────
+
+export function getSectionsForClass(classLevel: ClassLevel): SectionLetter[] {
+  const data = loadData();
+  const extras = Array.isArray(data.customSections?.[classLevel])
+    ? data.customSections[classLevel]
+    : [];
+  return Array.from(new Set([...SECTION_LETTERS, ...extras]));
+}
+
+export function addSectionToClass(params: {
+  classLevel: ClassLevel;
+  sectionName: string;
+  teacherName?: string;
+  subject?: string;
+  teacherPhone?: string;
+}): { ok: boolean; section?: SectionLetter; error?: string } {
+  const clean = params.sectionName.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  if (!clean) {
+    return { ok: false, error: 'Please enter a valid section name (e.g. D, E, Science).' };
+  }
+  const existing = getSectionsForClass(params.classLevel);
+  if (existing.includes(clean)) {
+    return { ok: false, error: `Section "${clean}" already exists in Class ${params.classLevel}.` };
+  }
+  const data = loadData();
+  const currentExtras = Array.isArray(data.customSections?.[params.classLevel])
+    ? data.customSections[params.classLevel]
+    : [];
+  const key = makeSectionKey(params.classLevel, clean);
+  saveData({
+    ...data,
+    customSections: {
+      ...data.customSections,
+      [params.classLevel]: [...currentExtras, clean],
+    },
+    sectionMeta: {
+      ...data.sectionMeta,
+      [key]: {
+        teacherName: params.teacherName?.trim() || 'Class Teacher',
+        subject: params.subject?.trim() || 'General Subjects',
+        teacherPhone: normalizeDigits(params.teacherPhone || ''),
+        updatedAt: new Date().toISOString(),
+      },
+    },
+  });
+  return { ok: true, section: clean };
 }
 
 // ── Faculty Contacts & Principal Letter Settings ────────────────────────────
@@ -714,6 +797,20 @@ export function savePrincipalSettings(settings: {
   });
 }
 
+export function getTeacherSenderPhone(): string {
+  return loadData().teacherSenderPhone || '';
+}
+
+export function saveTeacherSenderPhone(rawPhone: string): string {
+  const clean = normalizeDigits(rawPhone || '');
+  const data = loadData();
+  saveData({
+    ...data,
+    teacherSenderPhone: clean,
+  });
+  return clean;
+}
+
 // ── Students & Results ──────────────────────────────────────────────────────
 
 function applyOverride(base: PortalStudentRecord, override?: StoredStudentOverride): PortalStudentRecord {
@@ -740,10 +837,13 @@ export function getSectionStudents(
   const deletedSet = new Set(data.deletedStudentIds);
   const list: PortalStudentRecord[] = [];
 
-  for (let roll = 1; roll <= STUDENTS_PER_SECTION; roll++) {
-    const base = buildDeterministicStudent(classLevel, section, roll);
-    if (deletedSet.has(base.id)) continue;
-    list.push(applyOverride(base, data.studentOverrides[base.id]));
+  // Only default A/B/C sections contain the pre-seeded 110 students; added sections start empty.
+  if (SECTION_LETTERS.includes(section)) {
+    for (let roll = 1; roll <= STUDENTS_PER_SECTION; roll++) {
+      const base = buildDeterministicStudent(classLevel, section, roll);
+      if (deletedSet.has(base.id)) continue;
+      list.push(applyOverride(base, data.studentOverrides[base.id]));
+    }
   }
 
   for (const custom of data.customStudents) {
@@ -766,10 +866,10 @@ export function searchStudentsAcrossSchool(
 ): PortalStudentRecord[] {
   const q = query.trim().toLowerCase();
   const classes = classFilter === 'all' ? CLASS_LEVELS : [classFilter];
-  const sections = sectionFilter === 'all' ? SECTION_LETTERS : [sectionFilter];
   const results: PortalStudentRecord[] = [];
 
   for (const cls of classes) {
+    const sections = sectionFilter === 'all' ? getSectionsForClass(cls) : [sectionFilter];
     for (const sec of sections) {
       const students = getSectionStudents(cls, sec);
       for (const st of students) {
@@ -795,7 +895,7 @@ export function getSectionStudentCount(classLevel: ClassLevel, section: SectionL
 export function getTotalSchoolStudents(): number {
   let total = 0;
   for (const cls of CLASS_LEVELS) {
-    for (const sec of SECTION_LETTERS) {
+    for (const sec of getSectionsForClass(cls)) {
       total += getSectionStudentCount(cls, sec);
     }
   }
@@ -1054,6 +1154,88 @@ export function markSectionAllPresent(
   });
 }
 
+export function markSectionAllAbsent(
+  dateKey: string,
+  classLevel: ClassLevel,
+  section: SectionLetter,
+): void {
+  const data = loadData();
+  const secKey = makeSectionKey(classLevel, section);
+  const students = getSectionStudents(classLevel, section);
+  const nextSecMap: Record<string, AttendanceMark> = {};
+  for (const st of students) {
+    nextSecMap[st.id] = 'absent';
+  }
+  const dayMap = data.attendance[dateKey] || {};
+  saveData({
+    ...data,
+    attendance: {
+      ...data.attendance,
+      [dateKey]: {
+        ...dayMap,
+        [secKey]: nextSecMap,
+      },
+    },
+  });
+}
+
+export function formatOrdinal(n: number): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  switch (n % 10) {
+    case 1:
+      return `${n}st`;
+    case 2:
+      return `${n}nd`;
+    case 3:
+      return `${n}rd`;
+    default:
+      return `${n}th`;
+  }
+}
+
+export function computeSectionPositions(
+  students: PortalStudentRecord[],
+): Record<string, { rank: number; label: string }> {
+  const scored = students.map((st) => {
+    const br = computeStudentBreakdown(st);
+    return {
+      id: st.id,
+      percentage: br.combined.percentage,
+      totalObtained: br.combined.totalObtained,
+      hasMarks: br.combined.totalMarks > 0,
+    };
+  });
+
+  scored.sort((a, b) => {
+    if (b.percentage !== a.percentage) return b.percentage - a.percentage;
+    return b.totalObtained - a.totalObtained;
+  });
+
+  const positions: Record<string, { rank: number; label: string }> = {};
+  let currentRank = 0;
+  let prevPct: number | null = null;
+  let prevObt: number | null = null;
+
+  scored.forEach((item, index) => {
+    if (
+      prevPct === null ||
+      Math.abs(item.percentage - prevPct) > 0.0001 ||
+      item.totalObtained !== prevObt
+    ) {
+      currentRank = index + 1;
+      prevPct = item.percentage;
+      prevObt = item.totalObtained;
+    }
+    positions[item.id] = {
+      rank: currentRank,
+      label: formatOrdinal(currentRank),
+    };
+  });
+
+  return positions;
+}
+
 export function getSectionAttendanceStats(
   dateKey: string,
   classLevel: ClassLevel,
@@ -1078,6 +1260,67 @@ export function getSectionAttendanceStats(
 
 // ── WhatsApp Official Letter & Absent Message Builders ──────────────────────
 
+export function formatStudentAttendanceWhatsApp(params: {
+  studentName: string;
+  classLevel: ClassLevel;
+  section: SectionLetter;
+  dateKey: string;
+  status?: AttendanceMark;
+  teacherName?: string;
+  senderPhone?: string;
+  sentByPrincipal?: boolean;
+}): string {
+  const formattedDate = formatReadableDatePK(params.dateKey);
+  const cleanTeacher = params.teacherName?.trim() || 'Class Teacher';
+  const cleanSender = normalizeDigits(params.senderPhone || '');
+  const mainLine =
+    params.status === 'present'
+      ? `Apka beta ${params.studentName} aaj hazir hai - Shangla Model School`
+      : params.status === 'absent'
+        ? `Apka beta ${params.studentName} aaj ghair hazir hai - Shangla Model School`
+        : `Apka beta ${params.studentName} ki aaj ki haziri update - Shangla Model School`;
+
+  return [
+    `From: ${cleanTeacher} - Class ${params.classLevel}-${params.section}`,
+    mainLine,
+    ``,
+    `*${SCHOOL_FULL_NAME}*`,
+    `------------------------`,
+    `Date: ${formattedDate}`,
+    `Class: ${params.classLevel} - Section ${params.section}`,
+    `Status: ${params.status === 'present' ? 'Present (Hazir)' : params.status === 'absent' ? 'Absent (Ghair Hazir)' : 'Unmarked'}`,
+    ...(cleanSender ? [`Teacher Number: ${cleanSender}`] : []),
+    ...(params.sentByPrincipal ? [``, `Sent by Principal`] : []),
+  ].join('\n');
+}
+
+export function formatSingleStudentAttendanceSms(params: {
+  studentName: string;
+  classLevel: ClassLevel;
+  section: SectionLetter;
+  dateKey: string;
+  status?: AttendanceMark;
+  teacherName?: string;
+  sentByPrincipal?: boolean;
+}): string {
+  const formattedDate = formatReadableDatePK(params.dateKey);
+  const teacher = params.teacherName?.trim() || 'Class Teacher';
+  const statusWord =
+    params.status === 'present'
+      ? 'aaj hazir hai'
+      : params.status === 'absent'
+        ? 'aaj ghair hazir hai'
+        : 'attendance update';
+
+  return [
+    `GCMHS Shangla`,
+    `${params.studentName} (${params.classLevel}-${params.section}) ${statusWord}.`,
+    `Date: ${formattedDate}`,
+    `Teacher: ${teacher}`,
+    ...(params.sentByPrincipal ? [`Sent by Principal`] : []),
+  ].join('\n');
+}
+
 export function formatSingleAbsentWhatsApp(params: {
   studentName: string;
   fatherName?: string;
@@ -1085,29 +1328,13 @@ export function formatSingleAbsentWhatsApp(params: {
   section: SectionLetter;
   dateKey: string;
 }): string {
-  const formattedDate = formatReadableDatePK(params.dateKey);
-  const parentLine = params.fatherName?.trim()
-    ? `Respected ${params.fatherName.trim()},`
-    : 'Respected Parent / Guardian,';
-
-  return [
-    `*${SCHOOL_FULL_NAME}*`,
-    `Attendance Absent Notice`,
-    `------------------------`,
-    ``,
-    `${parentLine}`,
-    ``,
-    `Student Name: *${params.studentName}*`,
-    `Class: *${params.classLevel}*`,
-    `Section: *${params.section}*`,
-    `Date: *${formattedDate}*`,
-    `Status: *Aaj Absent Hai*`,
-    ``,
-    `Aap ka beta *${params.studentName}* aaj (${formattedDate}) school se gair hazir (Absent) hai. Baraye mehrbani wajah se agah karein aur kal se baqaidgi se school bhejein.`,
-    ``,
-    `Regards,`,
-    `*Class Teacher - ${SCHOOL_FULL_NAME}*`,
-  ].join('\n');
+  return formatStudentAttendanceWhatsApp({
+    studentName: params.studentName,
+    classLevel: params.classLevel,
+    section: params.section,
+    dateKey: params.dateKey,
+    status: 'absent',
+  });
 }
 
 export function formatAllAbsentWhatsApp(params: {
@@ -1148,16 +1375,20 @@ export function formatOfficialTeacherLetter(params: {
   senderName: string;
   message: string;
   dateKey?: string;
+  senderPhone?: string;
 }): string {
   const formattedDate = formatReadableDatePK(params.dateKey);
+  const cleanSender = normalizeDigits(params.senderPhone || '');
+  const sender = params.senderName.trim() || 'Principal';
   return [
-    `*GOVERNMENT CENTENNIAL MODEL HIGH SCHOOL SHANGLA, ALPURI*`,
-    ``,
+    `*${SCHOOL_FULL_NAME}*`,
     `OFFICIAL FACULTY LETTER`,
-    `------------------------`,
-    `Date: ${formattedDate}`,
-    `To: All Respected Teachers / Faculty Members`,
+    `--------------------`,
+    `To: All Respected Teachers`,
     `From: Office of the Principal`,
+    ...(cleanSender ? [`WhatsApp: ${cleanSender}`] : []),
+    `Date: ${formattedDate}`,
+    `--------------------`,
     ``,
     `Respected Teachers,`,
     ``,
@@ -1165,10 +1396,12 @@ export function formatOfficialTeacherLetter(params: {
     ``,
     `Please acknowledge and act accordingly.`,
     ``,
+    `--------------------`,
     `Regards,`,
-    `*${params.senderName.trim() || 'Principal'}*`,
-    `Government Centennial Model High School Shangla, Alpuri`,
+    `*${sender}*`,
+    `*${SCHOOL_FULL_NAME}*`,
     `Date: ${formattedDate}`,
+    `--------------------`,
   ].join('\n');
 }
 
@@ -1177,16 +1410,20 @@ export function formatOfficialAllStudentsLetter(params: {
   message: string;
   dateKey?: string;
   scopeLabel?: string;
+  senderPhone?: string;
 }): string {
   const formattedDate = formatReadableDatePK(params.dateKey);
+  const cleanSender = normalizeDigits(params.senderPhone || '');
+  const sender = params.senderName.trim() || 'Principal';
   return [
-    `*GOVERNMENT CENTENNIAL MODEL HIGH SCHOOL SHANGLA, ALPURI*`,
-    ``,
+    `*${SCHOOL_FULL_NAME}*`,
     `OFFICIAL NOTICE - ${params.scopeLabel || 'ALL STUDENTS (CLASSES 6TH TO 10TH)'}`,
-    `------------------------`,
-    `Date: ${formattedDate}`,
-    `To: All Respected Parents & Dear Students`,
+    `--------------------`,
+    `To: All Parents & Students`,
     `From: Office of the Principal`,
+    ...(cleanSender ? [`WhatsApp: ${cleanSender}`] : []),
+    `Date: ${formattedDate}`,
+    `--------------------`,
     ``,
     `Respected Parents & Dear Students,`,
     ``,
@@ -1194,10 +1431,12 @@ export function formatOfficialAllStudentsLetter(params: {
     ``,
     `Thank you for your kind cooperation.`,
     ``,
+    `--------------------`,
     `Regards,`,
-    `*${params.senderName.trim() || 'Principal'}*`,
-    `Government Centennial Model High School Shangla, Alpuri`,
+    `*${sender}*`,
+    `*${SCHOOL_FULL_NAME}*`,
     `Date: ${formattedDate}`,
+    `--------------------`,
   ].join('\n');
 }
 
@@ -1208,16 +1447,22 @@ export function formatOfficialClassLetter(params: {
   teacherName: string;
   message: string;
   dateKey?: string;
+  senderPhone?: string;
+  sentByPrincipal?: boolean;
 }): string {
   const formattedDate = formatReadableDatePK(params.dateKey);
+  const cleanTeacher = params.teacherName.trim() || 'Class Teacher';
+  const cleanSender = normalizeDigits(params.senderPhone || '');
   return [
-    `*GOVERNMENT CENTENNIAL MODEL HIGH SCHOOL SHANGLA, ALPURI*`,
-    ``,
+    `*${SCHOOL_FULL_NAME}*`,
     `OFFICIAL CLASS LETTER`,
-    `------------------------`,
-    `Date: ${formattedDate}`,
+    `--------------------`,
     `Class: *${params.classLevel} - Section ${params.section}*`,
     `Subject: ${params.subject || 'General'}`,
+    `Teacher: *${cleanTeacher}*`,
+    ...(cleanSender ? [`WhatsApp: ${cleanSender}`] : []),
+    `Date: ${formattedDate}`,
+    `--------------------`,
     ``,
     `Respected Parents & Dear Students,`,
     ``,
@@ -1225,11 +1470,329 @@ export function formatOfficialClassLetter(params: {
     ``,
     `Thank you for your cooperation and support.`,
     ``,
+    `--------------------`,
     `Regards,`,
-    `*${params.teacherName.trim() || 'Class Teacher'}*`,
-    `Government Centennial Model High School Shangla, Alpuri`,
+    `*${cleanTeacher}*`,
+    `*${SCHOOL_FULL_NAME}*`,
     `Date: ${formattedDate}`,
+    ...(params.sentByPrincipal ? [`Sent by Principal`] : []),
+    `--------------------`,
   ].join('\n');
+}
+
+export function buildWhatsAppShareUrl(message: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+}
+
+export function formatClassAttendanceGroupShare(params: {
+  classLevel: ClassLevel;
+  section: SectionLetter;
+  teacherName?: string;
+  teacherPhone?: string;
+  dateKey: string;
+  students: PortalStudentRecord[];
+  attendanceMap: Record<string, AttendanceMark | undefined>;
+  sentByPrincipal?: boolean;
+}): string {
+  const formattedDate = formatReadableDatePK(params.dateKey);
+  const teacher = params.teacherName?.trim() || 'Class Teacher';
+  const cleanPhone = normalizeDigits(params.teacherPhone || '');
+  let presentCount = 0;
+  let absentCount = 0;
+  let unmarkedCount = 0;
+
+  const cards = params.students.map((st, idx) => {
+    const mark = params.attendanceMap[st.id];
+    if (mark === 'present') presentCount++;
+    else if (mark === 'absent') absentCount++;
+    else unmarkedCount++;
+    const emoji = mark === 'present' ? '✅' : mark === 'absent' ? '❌' : '⬜';
+    const label = mark === 'present' ? 'PRESENT' : mark === 'absent' ? 'ABSENT' : 'UNMARKED';
+    return [
+      `--------------------`,
+      `${emoji} *${idx + 1}. ${st.name}*`,
+      `👨 Father: ${st.fatherName || '-'}`,
+      `Roll No: ${String(st.rollNo).padStart(3, '0')}`,
+      `*Status: ${label}*`,
+      `--------------------`,
+    ].join('\n');
+  });
+
+  return [
+    `*${SCHOOL_FULL_NAME}*`,
+    `CLASS ATTENDANCE REPORT`,
+    `--------------------`,
+    `Class: *${params.classLevel} - Section ${params.section}*`,
+    `Teacher: *${teacher}*`,
+    ...(cleanPhone ? [`WhatsApp: ${cleanPhone}`] : []),
+    `Date: ${formattedDate}`,
+    `Total: ${params.students.length}`,
+    `Present: ${presentCount}`,
+    `Absent: ${absentCount}`,
+    ...(unmarkedCount > 0 ? [`Unmarked: ${unmarkedCount}`] : []),
+    `--------------------`,
+    ``,
+    cards.join('\n\n'),
+    ...(params.sentByPrincipal ? [``, `Sent by Principal`] : []),
+  ].join('\n');
+}
+
+export function formatClassResultsGroupShare(params: {
+  classLevel: ClassLevel;
+  section: SectionLetter;
+  teacherName?: string;
+  teacherPhone?: string;
+  dateKey: string;
+  students: PortalStudentRecord[];
+  positions: Record<string, { rank: number; label: string }>;
+  sentByPrincipal?: boolean;
+}): string {
+  const formattedDate = formatReadableDatePK(params.dateKey);
+  const teacher = params.teacherName?.trim() || 'Class Teacher';
+  const cleanPhone = normalizeDigits(params.teacherPhone || '');
+  const isSem = isSemesterClass(params.classLevel);
+
+  const cards = params.students.map((st, idx) => {
+    const br = computeStudentBreakdown(st);
+    const pos = params.positions[st.id]?.label;
+    const status = br.combined.passed ? 'PASS' : 'FAIL';
+    const lines = [
+      `--------------------`,
+      `*${idx + 1}. ${st.name}*`,
+      `👨 Father: ${st.fatherName || '-'}`,
+    ];
+
+    if (isSem) {
+      const s1 = br.sem1 ? `${br.sem1.percentage.toFixed(1)}%` : '-';
+      const s2 = br.sem2 ? `${br.sem2.percentage.toFixed(1)}%` : '-';
+      lines.push(`S1: ${s1} | S2: ${s2}`);
+    } else {
+      lines.push(`Marks: ${br.combined.totalObtained} / ${br.combined.totalMarks} | Grade: ${br.combined.grade}`);
+    }
+
+    lines.push(`*Total: ${br.combined.percentage.toFixed(1)}% - ${status}*`);
+    if (pos) {
+      lines.push(`Position: ${pos}`);
+    }
+    lines.push(`--------------------`);
+    return lines.join('\n');
+  });
+
+  return [
+    `*${SCHOOL_FULL_NAME}*`,
+    `CLASS RESULT SHEET`,
+    `--------------------`,
+    `Class: *${params.classLevel} - Section ${params.section}*`,
+    `Teacher: *${teacher}*`,
+    ...(cleanPhone ? [`WhatsApp: ${cleanPhone}`] : []),
+    `Date: ${formattedDate}`,
+    `Total Students: ${params.students.length}`,
+    `--------------------`,
+    ``,
+    cards.join('\n\n'),
+    ...(params.sentByPrincipal ? [``, `Sent by Principal`] : []),
+  ].join('\n');
+}
+
+export function formatSubjectWiseResultShare(params: {
+  studentName: string;
+  fatherName?: string;
+  rollNo?: number;
+  classLevel: ClassLevel;
+  section: SectionLetter;
+  teacherName?: string;
+  teacherPhone?: string;
+  dateKey?: string;
+  termLabel?: string;
+  subjects: SubjectMark[];
+  sentByPrincipal?: boolean;
+}): string {
+  const formattedDate = formatReadableDatePK(params.dateKey);
+  const teacher = params.teacherName?.trim() || 'Class Teacher';
+  const cleanPhone = normalizeDigits(params.teacherPhone || '');
+  const summary = computeResultSummary(params.subjects);
+  const rollLabel = params.rollNo && params.rollNo > 0 ? `${params.rollNo}. ` : '';
+  const subjectLines = params.subjects.map((s) => {
+    const obtained = Number.isFinite(s.obtained) ? Math.max(0, Math.min(100, s.obtained)) : 0;
+    return `📚 ${s.name.trim() || 'Subject'}: ${obtained}/100`;
+  });
+
+  return [
+    `*${SCHOOL_FULL_NAME}*`,
+    `Class: *${params.classLevel} - Section ${params.section}*`,
+    ...(params.termLabel ? [`Term: *${params.termLabel}*`] : []),
+    `Teacher: *${teacher}*`,
+    ...(cleanPhone ? [`WhatsApp: ${cleanPhone}`] : []),
+    `Date: ${formattedDate}`,
+    `--------------------`,
+    `*${rollLabel}${params.studentName.trim() || 'Student'}*`,
+    `👨 Father: ${params.fatherName?.trim() || '-'}`,
+    ...subjectLines,
+    `*Total: ${summary.totalObtained}/${summary.totalMarks}*`,
+    `*Percentage: ${summary.percentage.toFixed(1)}%*`,
+    `*Result: ${summary.statusLabel}*`,
+    `--------------------`,
+    ...(params.sentByPrincipal ? [``, `Sent by Principal`] : []),
+  ].join('\n');
+}
+
+export function formatIndividualAbsentLetterWhatsApp(params: {
+  studentName: string;
+  fatherName?: string;
+  classLevel: ClassLevel;
+  section: SectionLetter;
+  dateKey: string;
+  teacherName?: string;
+  teacherPhone?: string;
+  sentByPrincipal?: boolean;
+}): string {
+  const formattedDate = formatReadableDatePK(params.dateKey).replace(/\s+/g, '-');
+  const teacher = params.teacherName?.trim() || 'Class Teacher';
+  const cleanPhone = normalizeDigits(params.teacherPhone || '');
+
+  return [
+    `🏫 *Government Centennial Model High School*`,
+    ``,
+    `Assalam-o-Alaikum!`,
+    ``,
+    `Mohtaram Walid Sahab,`,
+    `Apka beta *${params.studentName.trim() || 'Student'}*`,
+    `👨 Father: ${params.fatherName?.trim() || '-'}`,
+    `Class: *${params.classLevel} - Section ${params.section}*`,
+    ``,
+    `Aaj *${formattedDate}* ko school se *Absent* hai.`,
+    `Baraye mehrbani kal school aate waqt wajah bata dein, ya is number pe rabta karein.`,
+    ``,
+    `Shukriya!`,
+    ``,
+    `*${teacher}*`,
+    ...(cleanPhone ? [`📞 ${cleanPhone}`] : []),
+    ...(params.sentByPrincipal ? [`Sent by Principal`] : []),
+  ].join('\n');
+}
+
+export interface GroupResultSharePart {
+  title: string;
+  rangeLabel: string;
+  text: string;
+  studentCount: number;
+}
+
+export function formatFullClassGroupResultParts(params: {
+  classLevel: ClassLevel;
+  section: SectionLetter;
+  teacherName?: string;
+  teacherPhone?: string;
+  dateKey?: string;
+  students: PortalStudentRecord[];
+  sentByPrincipal?: boolean;
+  splitThresholdChars?: number;
+}): GroupResultSharePart[] {
+  const formattedDate = formatReadableDatePK(params.dateKey).replace(/\s+/g, '-');
+  const teacher = params.teacherName?.trim() || 'Class Teacher';
+  const cleanPhone = normalizeDigits(params.teacherPhone || '');
+  const isSem = isSemesterClass(params.classLevel);
+  const threshold = params.splitThresholdChars ?? 2200;
+
+  const formatSubjectsLine = (list: SubjectMark[]): string =>
+    list
+      .map((s) => {
+        const total = Number.isFinite(s.total) && s.total > 0 ? s.total : 100;
+        const obtained = Number.isFinite(s.obtained)
+          ? Math.max(0, Math.min(total, s.obtained))
+          : 0;
+        return `${s.name.trim() || 'Subject'}: ${obtained}/${total}`;
+      })
+      .join(', ');
+
+  const formatStudentBlock = (st: PortalStudentRecord, displayIndex: number): string => {
+    const header = `*${displayIndex}. ${st.name}* | Father: ${st.fatherName || '-'}`;
+    if (isSem) {
+      const s1List = st.semester1 && st.semester1.length > 0 ? st.semester1 : st.subjects;
+      const s2List = st.semester2 && st.semester2.length > 0 ? st.semester2 : st.subjects;
+      const s1Sum = computeResultSummary(s1List);
+      const s2Sum = computeResultSummary(s2List);
+      const combined = computeResultSummary([...s1List, ...s2List]);
+      return [
+        header,
+        `📚 *1st Sem Subjects:*`,
+        formatSubjectsLine(s1List),
+        `*1st Total: ${s1Sum.totalObtained}/${s1Sum.totalMarks} - ${s1Sum.percentage.toFixed(1)}%*`,
+        ``,
+        `📚 *2nd Sem Subjects:*`,
+        formatSubjectsLine(s2List),
+        `*2nd Total: ${s2Sum.totalObtained}/${s2Sum.totalMarks} - ${s2Sum.percentage.toFixed(1)}%*`,
+        ``,
+        `🏆 *COMBINE RESULT: ${combined.totalObtained}/${combined.totalMarks} - ${combined.percentage.toFixed(1)}% - ${combined.statusLabel}*`,
+      ].join('\n');
+    }
+
+    const totalSum = computeResultSummary(st.subjects);
+    return [
+      header,
+      `📚 *Subjects:*`,
+      formatSubjectsLine(st.subjects),
+      ``,
+      `🏆 *COMBINE RESULT: ${totalSum.totalObtained}/${totalSum.totalMarks} - ${totalSum.percentage.toFixed(1)}% - ${totalSum.statusLabel}*`,
+    ].join('\n');
+  };
+
+  const buildPartText = (
+    slice: PortalStudentRecord[],
+    startIdx: number,
+    partMeta?: { partNo: number; totalParts: number },
+  ): string => {
+    const blocks = slice.map((st, i) => formatStudentBlock(st, startIdx + i + 1));
+    return [
+      `*${SCHOOL_FULL_NAME}*`,
+      `Class: *${params.classLevel} - Section ${params.section}*`,
+      `Teacher: *${teacher}*`,
+      ...(cleanPhone ? [`WhatsApp: ${cleanPhone}`] : []),
+      `Date: ${formattedDate}`,
+      ...(partMeta
+        ? [
+            `Part ${partMeta.partNo}/${partMeta.totalParts} (Students ${startIdx + 1} to ${startIdx + slice.length})`,
+          ]
+        : []),
+      `--------------------`,
+      ``,
+      blocks.join('\n\n--------------------\n\n'),
+      ``,
+      `--------------------`,
+      `*Sab ko Mubarak ho!*`,
+      ...(params.sentByPrincipal ? [`Sent by Principal`] : []),
+    ].join('\n');
+  };
+
+  const fullText = buildPartText(params.students, 0);
+  if (fullText.length <= threshold || params.students.length <= 1) {
+    return [
+      {
+        title: `Full Result (${params.students.length} Students)`,
+        rangeLabel: `1–${params.students.length}`,
+        text: fullText,
+        studentCount: params.students.length,
+      },
+    ];
+  }
+
+  const mid = Math.ceil(params.students.length / 2);
+  const firstHalf = params.students.slice(0, mid);
+  const secondHalf = params.students.slice(mid);
+  return [
+    {
+      title: `Part 1 of 2 (Students 1–${firstHalf.length})`,
+      rangeLabel: `1–${firstHalf.length}`,
+      text: buildPartText(firstHalf, 0, { partNo: 1, totalParts: 2 }),
+      studentCount: firstHalf.length,
+    },
+    {
+      title: `Part 2 of 2 (Students ${mid + 1}–${params.students.length})`,
+      rangeLabel: `${mid + 1}–${params.students.length}`,
+      text: buildPartText(secondHalf, mid, { partNo: 2, totalParts: 2 }),
+      studentCount: secondHalf.length,
+    },
+  ];
 }
 
 export function buildWhatsAppSendUrl(phone: string | undefined, message: string): string {
@@ -1240,6 +1803,24 @@ export function buildWhatsAppSendUrl(phone: string | undefined, message: string)
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
+export function buildSmsSendUrl(phone: string | undefined, message: string): string {
+  const digits = normalizeDigits(phone || '');
+  if (!digits) {
+    return `sms:?body=${encodeURIComponent(message)}`;
+  }
+  return `sms:${digits}?body=${encodeURIComponent(message)}`;
+}
+
+export function buildBulkSmsUrl(phones: string[], message: string): string {
+  const unique = Array.from(
+    new Set(phones.map((p) => normalizeDigits(p || '')).filter((d) => d.length >= 10)),
+  );
+  if (unique.length === 0) {
+    return `sms:?body=${encodeURIComponent(message)}`;
+  }
+  return `sms:${unique.join(',')}?body=${encodeURIComponent(message)}`;
+}
+
 export function getAllStudentsQueueEntries(): Array<{
   id: string;
   label: string;
@@ -1247,7 +1828,7 @@ export function getAllStudentsQueueEntries(): Array<{
 }> {
   const list: Array<{ id: string; label: string; phone: string }> = [];
   for (const cls of CLASS_LEVELS) {
-    for (const sec of SECTION_LETTERS) {
+    for (const sec of getSectionsForClass(cls)) {
       const students = getSectionStudents(cls, sec);
       for (const st of students) {
         list.push({
@@ -1338,74 +1919,69 @@ export function formatTeachersAttendanceSummaryWhatsApp(params: {
   const leave = params.faculty.filter((f) => params.attendanceMap[f.id] === 'leave');
   const unmarked = params.faculty.filter((f) => !params.attendanceMap[f.id]);
 
-  const summaryParts = [
+  const cards = params.faculty.map((f, idx) => {
+    const mark = params.attendanceMap[f.id];
+    const status =
+      mark === 'present'
+        ? 'PRESENT'
+        : mark === 'absent'
+          ? 'ABSENT'
+          : mark === 'leave'
+            ? 'LEAVE'
+            : 'UNMARKED';
+    return [
+      `--------------------`,
+      `*${idx + 1}. ${f.name}*`,
+      `Subject: ${f.subject}`,
+      `*Status: ${status}*`,
+      `--------------------`,
+    ].join('\n');
+  });
+
+  return [
+    `*${SCHOOL_FULL_NAME}*`,
+    `DAILY TEACHERS ATTENDANCE REPORT`,
+    `--------------------`,
+    `Date: ${formattedDate}`,
+    `Total Teachers: ${params.faculty.length}`,
     `Present: ${present.length}`,
     `Absent: ${absent.length}`,
     `Leave: ${leave.length}`,
     ...(unmarked.length > 0 ? [`Unmarked: ${unmarked.length}`] : []),
-  ];
-
-  const lines = [
-    `*${SCHOOL_FULL_NAME}*`,
-    `DAILY TEACHERS ATTENDANCE REPORT`,
-    `------------------------`,
-    `Date: *${formattedDate}*`,
-    `Total Teachers: ${params.faculty.length}`,
-    summaryParts.join(' | '),
+    `--------------------`,
     ``,
-  ];
-
-  if (present.length > 0) {
-    lines.push(`*Present Teachers (${present.length}):*`);
-    present.forEach((f, idx) => {
-      lines.push(`${idx + 1}. ${f.name} (${f.subject}) - Present`);
-    });
-    lines.push(``);
-  }
-  if (absent.length > 0) {
-    lines.push(`*Absent Teachers (${absent.length}):*`);
-    absent.forEach((f, idx) => {
-      lines.push(`${idx + 1}. ${f.name} (${f.subject}) - Aaj Absent Hai`);
-    });
-    lines.push(``);
-  }
-  if (leave.length > 0) {
-    lines.push(`*On Leave (${leave.length}):*`);
-    leave.forEach((f, idx) => {
-      lines.push(`${idx + 1}. ${f.name} (${f.subject}) - Leave`);
-    });
-    lines.push(``);
-  }
-  if (unmarked.length > 0) {
-    lines.push(`*Not Marked Yet (${unmarked.length}):*`);
-    unmarked.forEach((f, idx) => {
-      lines.push(`${idx + 1}. ${f.name} (${f.subject}) - Unmarked`);
-    });
-    lines.push(``);
-  }
-  lines.push(
-    `To: Office Clerk (For Official Record)`,
+    cards.join('\n\n'),
+    ``,
+    `--------------------`,
     `Regards,`,
     `*${params.senderName?.trim() || 'Principal'}*`,
-    SCHOOL_FULL_NAME,
-  );
-
-  return lines.join('\n');
+    `*${SCHOOL_FULL_NAME}*`,
+    `--------------------`,
+  ].join('\n');
 }
 
 export function formatSingleStudentResultWhatsApp(params: {
   student: PortalStudentRecord;
   teacherName?: string;
   dateKey?: string;
+  positionLabel?: string;
+  senderPhone?: string;
+  sentByPrincipal?: boolean;
 }): string {
-  const { student } = params;
+  const { student, positionLabel } = params;
   const formattedDate = formatReadableDatePK(params.dateKey);
   const br = computeStudentBreakdown(student);
   const teacher = params.teacherName?.trim() || 'Class Teacher';
+  const cleanSender = normalizeDigits(params.senderPhone || '');
+  const summaryLine = `${student.name} ne Exam me ${br.combined.totalObtained} / ${br.combined.totalMarks} liye${
+    positionLabel ? ` - Position ${positionLabel}` : ''
+  }`;
 
   const lines = [
-    `*GOVERNMENT CENTENNIAL MODEL HIGH SCHOOL SHANGLA, ALPURI*`,
+    `From: ${teacher} - Class ${student.classLevel}-${student.section}`,
+    summaryLine,
     ``,
+    `*GOVERNMENT CENTENNIAL MODEL HIGH SCHOOL SHANGLA, ALPURI*`,
     `OFFICIAL STUDENT RESULT CARD`,
     `------------------------`,
     `Date: ${formattedDate}`,
@@ -1413,6 +1989,8 @@ export function formatSingleStudentResultWhatsApp(params: {
     `Roll No: *${String(student.rollNo).padStart(3, '0')}*`,
     `Student Name: *${student.name}*`,
     `Father Name: *${student.fatherName || '-'}*`,
+    ...(positionLabel ? [`Position: *${positionLabel}*`] : []),
+    ...(cleanSender ? [`Teacher Number: ${cleanSender}`] : []),
     ``,
   ];
 
@@ -1442,7 +2020,40 @@ export function formatSingleStudentResultWhatsApp(params: {
     `Regards,`,
     `*${teacher}*`,
     `Government Centennial Model High School Shangla, Alpuri`,
+    ...(params.sentByPrincipal ? [``, `Sent by Principal`] : []),
   );
+
+  return lines.join('\n');
+}
+
+export function formatSingleStudentResultSms(params: {
+  student: PortalStudentRecord;
+  teacherName?: string;
+  sentByPrincipal?: boolean;
+}): string {
+  const { student } = params;
+  const br = computeStudentBreakdown(student);
+  const teacher = params.teacherName?.trim() || 'Class Teacher';
+  const status = br.combined.passed ? 'Pass' : 'Fail';
+
+  const lines = [
+    `GCMHS Shangla`,
+    `${student.name} (${student.classLevel}-${student.section})`,
+  ];
+
+  if (br.hasSemesters) {
+    const s1 = br.sem1 ? `${br.sem1.percentage.toFixed(1)}%` : '-';
+    const s2 = br.sem2 ? `${br.sem2.percentage.toFixed(1)}%` : '-';
+    lines.push(`S1: ${s1} | S2: ${s2}`);
+  } else {
+    lines.push(`Marks: ${br.combined.totalObtained}/${br.combined.totalMarks}`);
+  }
+
+  lines.push(`Total: ${br.combined.percentage.toFixed(1)}% (${status})`);
+  lines.push(`Teacher: ${teacher}`);
+  if (params.sentByPrincipal) {
+    lines.push(`Sent by Principal`);
+  }
 
   return lines.join('\n');
 }
@@ -1456,9 +2067,12 @@ export function formatSectionAllResultsWhatsApp(params: {
   teacherName?: string;
   dateKey?: string;
   term?: ResultBroadcastTerm;
+  senderPhone?: string;
+  sentByPrincipal?: boolean;
 }): string {
   const formattedDate = formatReadableDatePK(params.dateKey);
   const teacher = params.teacherName?.trim() || 'Class Teacher';
+  const cleanSender = normalizeDigits(params.senderPhone || '');
   const isSem = isSemesterClass(params.classLevel);
   const term: ResultBroadcastTerm = isSem ? params.term || 'combined' : 'combined';
   const termLabel =
@@ -1471,11 +2085,13 @@ export function formatSectionAllResultsWhatsApp(params: {
           : '';
 
   const lines = [
+    `From: ${teacher} - Class ${params.classLevel}-${params.section}`,
     `*GOVERNMENT CENTENNIAL MODEL HIGH SCHOOL SHANGLA, ALPURI*`,
     `COMPLETE RESULT SHEET — CLASS ${params.classLevel} (${params.section})${termLabel}`,
-    `────────────────────────`,
+    `------------------------`,
     `Date: ${formattedDate}`,
     `Total Students: ${params.students.length}`,
+    ...(cleanSender ? [`Teacher Number: ${cleanSender}`] : []),
     ``,
   ];
 
@@ -1504,10 +2120,11 @@ export function formatSectionAllResultsWhatsApp(params: {
 
   lines.push(
     ``,
-    `────────────────────────`,
+    `------------------------`,
     `Regards,`,
     `*${teacher}*`,
     `Government Centennial Model High School Shangla, Alpuri`,
+    ...(params.sentByPrincipal ? [``, `Sent by Principal`] : []),
   );
 
   return lines.join('\n');

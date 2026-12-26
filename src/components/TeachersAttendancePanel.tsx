@@ -5,13 +5,11 @@ import {
   Clock,
   Copy,
   Edit3,
-  ExternalLink,
   MessageCircle,
   Plus,
   RotateCcw,
   Save,
   Search,
-  Send,
   Trash2,
   UserCheck,
   UserX,
@@ -20,7 +18,7 @@ import {
 } from 'lucide-react';
 import {
   DEFAULT_PARENT_WHATSAPP,
-  buildWhatsAppSendUrl,
+  buildWhatsAppShareUrl,
   deleteFacultyContact,
   formatReadableDatePK,
   formatSingleTeacherAbsentWhatsApp,
@@ -163,12 +161,7 @@ export function TeachersAttendancePanel() {
     attendanceMap: attMap,
   });
 
-  const cleanClerkDigits = normalizeDigits(clerkPhone);
-  const encodedReport = encodeURIComponent(reportMessage);
-  const reportUrl = cleanClerkDigits
-    ? `https://wa.me/${cleanClerkDigits}?text=${encodedReport}`
-    : `https://wa.me/?text=${encodedReport}`;
-  const chooseContactUrl = `https://wa.me/?text=${encodedReport}`;
+  const shareReportUrl = buildWhatsAppShareUrl(reportMessage);
 
   const handleSaveClerkPhone = () => {
     const cleaned = normalizeDigits(clerkPhone);
@@ -209,7 +202,7 @@ export function TeachersAttendancePanel() {
                 Teachers Attendance Register
               </h2>
               <p className="text-xs text-[#6E4954]">
-                Mark faculty Present / Absent / Leave & send WhatsApp notices directly.
+                Mark faculty Present / Absent / Leave & share the complete list to your WhatsApp group.
               </p>
             </div>
           </div>
@@ -338,7 +331,7 @@ export function TeachersAttendancePanel() {
                 <th className="px-4 py-3">#</th>
                 <th className="px-4 py-3">Teacher Name</th>
                 <th className="px-4 py-3">Subject & Role</th>
-                <th className="px-4 py-3">WhatsApp</th>
+                <th className="px-4 py-3">WhatsApp Number</th>
                 <th className="px-4 py-3 text-center">Attendance</th>
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
@@ -421,17 +414,6 @@ export function TeachersAttendancePanel() {
                     </td>
                     <td className="px-4 py-2.5 text-right">
                       <div className="flex items-center justify-end gap-1.5">
-                        {isAbsent && (
-                          <a
-                            href={buildWhatsAppSendUrl(fac.whatsapp, absentMsg)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-wave inline-flex items-center gap-1 rounded-lg bg-[#16A34A] px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-[#15803D]"
-                          >
-                            <MessageCircle className="h-3.5 w-3.5" />
-                            WhatsApp
-                          </a>
-                        )}
                         <button
                           type="button"
                           onClick={() => openEditTeacher(fac)}
@@ -462,80 +444,38 @@ export function TeachersAttendancePanel() {
         </div>
       </div>
 
-      {/* Clerk WhatsApp Number + Bottom One-Click Send Report to One Person */}
+      {/* Bottom One-Click Share to WhatsApp Group */}
       <div className="sticky bottom-3 z-20 space-y-2 rounded-2xl border border-[#C0DFCE] bg-white/95 p-3 shadow-lg backdrop-blur-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div className="text-xs font-bold text-[#14532D]">
-            Send Complete Teachers Attendance to One Person (Clerk WhatsApp):
-          </div>
-          <div className="flex items-center gap-1.5">
-            <input
-              type="text"
-              value={clerkPhone}
-              onChange={(e) => setClerkPhone(e.target.value)}
-              onBlur={() => {
-                const cleaned = normalizeDigits(clerkPhone);
-                if (cleaned) savePrincipalSettings({ clerkWhatsapp: cleaned });
-              }}
-              placeholder="Clerk WhatsApp (03xx...)"
-              className="h-8 w-44 rounded-lg border border-[#C0DFCE] bg-[#F0FDF4] px-2.5 font-mono text-xs font-semibold text-[#111C16] focus:border-[#16A34A] focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={handleSaveClerkPhone}
-              className="btn-wave inline-flex h-8 items-center gap-1 rounded-lg border border-[#C0DFCE] bg-[#ECF7F1] px-2.5 text-xs font-bold text-[#09432A] hover:bg-[#DDF0E6]"
-            >
-              <Save className="h-3.5 w-3.5" />
-              Save
-            </button>
-          </div>
-        </div>
-
         <a
-          href={reportUrl}
+          href={shareReportUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => {
-            const cleaned = normalizeDigits(clerkPhone);
-            if (cleaned) savePrincipalSettings({ clerkWhatsapp: cleaned });
             showToast(
               `Opening WhatsApp with all ${stats.total} teachers' attendance (${stats.present}P / ${stats.absent}A / ${stats.leave}L).`,
             );
           }}
-          className="btn-wave flex w-full items-center justify-center gap-3 rounded-xl bg-[#16A34A] px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#15803D] sm:text-base"
+          className="btn-wave flex w-full items-center justify-center gap-3 rounded-xl bg-[#16A34A] px-6 py-4 text-sm font-bold text-white shadow-sm hover:bg-[#15803D] sm:text-base"
         >
-          <Send className="h-5 w-5" />
+          <MessageCircle className="h-5 w-5" />
           <span>
-            Send All Teachers Attendance to{' '}
-            {cleanClerkDigits ? formatPhoneDisplay(cleanClerkDigits) : 'Clerk'} — {stats.present}P /{' '}
-            {stats.absent}A / {stats.leave}L
-            {stats.unmarked > 0 ? ` / ${stats.unmarked}U` : ''}
+            Share to WhatsApp ({stats.present}P / {stats.absent}A / {stats.leave}L
+            {stats.unmarked > 0 ? ` / ${stats.unmarked}U` : ''})
           </span>
-          <ExternalLink className="h-4 w-4" />
         </a>
 
-        <div className="flex flex-wrap items-center justify-end gap-2 px-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+          <span className="text-[11px] font-semibold text-[#166534]">
+            WhatsApp khulte hi apna Group select karein — poori list ek sath chali jayegi.
+          </span>
           <button
             type="button"
             onClick={handleCopyReport}
-            className="btn-wave inline-flex items-center gap-1.5 rounded-lg border border-[#86EFAC] bg-white px-3 py-1.5 text-xs font-semibold text-[#166534] hover:bg-[#DCFCE7]"
+            className="btn-wave inline-flex items-center gap-1.5 rounded-lg border border-[#C0DFCE] bg-white px-3 py-1.5 text-xs font-semibold text-[#09432A] hover:bg-[#ECF7F1]"
           >
             {copiedReport ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-            {copiedReport ? 'Report Copied!' : 'Copy Attendance Report'}
+            {copiedReport ? 'Report Copied!' : 'Copy Report'}
           </button>
-          <a
-            href={chooseContactUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() =>
-              showToast(`Opening WhatsApp contact picker with all ${stats.total} teachers' attendance.`)
-            }
-            className="btn-wave inline-flex items-center gap-1.5 rounded-lg bg-[#0D5C3A] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09432A]"
-          >
-            <MessageCircle className="h-3.5 w-3.5" />
-            Choose Any Person on WhatsApp
-            <ExternalLink className="h-3 w-3" />
-          </a>
         </div>
       </div>
 

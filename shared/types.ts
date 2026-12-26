@@ -4,7 +4,7 @@ export type AttendanceStatus = 'present' | 'absent';
 
 export type ClassLevel = '6th' | '7th' | '8th' | '9th' | '10th';
 
-export type SectionLetter = 'A' | 'B' | 'C';
+export type SectionLetter = string;
 
 export type AuthMethod = 'password' | 'name-only';
 

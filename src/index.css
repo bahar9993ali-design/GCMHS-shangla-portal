@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Public Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -20,6 +20,65 @@
   .font-display {
     font-family: var(--font-display);
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 800;
+    font-style: italic;
+    padding-right: 0.14em;
+    background-image: linear-gradient(95deg, #db2777 0%, #7c3aed 34%, #2563eb 68%, #ea580c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(124, 58, 237, 0.12));
+  }
+}
+
+/* Explicit reusable gradient typography utilities */
+.heading-gradient {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  padding-right: 0.14em;
+  background-image: linear-gradient(95deg, #ec4899 0%, #8b5cf6 34%, #2563eb 68%, #f97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(236, 72, 153, 0.16));
+}
+
+.heading-gradient-light {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  padding-right: 0.14em;
+  background-image: linear-gradient(95deg, #f9a8d4 0%, #d8b4fe 34%, #93c5fd 68%, #fdba74 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.25));
+}
+
+.text-gradient-colorful {
+  background-image: linear-gradient(95deg, #db2777 0%, #7c3aed 40%, #2563eb 72%, #ea580c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.heading-plain {
+  font-style: normal;
+  padding-right: 0;
+  background-image: none;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  filter: none;
 }
 
 /* Smooth color-wave ripple & hover transition for interactive buttons */
@@ -87,6 +146,10 @@
 }
 
 @media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
   body {
     background-color: #ffffff !important;
   }
@@ -94,5 +157,29 @@
     border: 1px solid #d1d5db !important;
     box-shadow: none !important;
     break-inside: avoid;
+  }
+  body.dmc-print-active * {
+    visibility: hidden;
+  }
+  body.dmc-print-active .dmc-sheet,
+  body.dmc-print-active .dmc-sheet * {
+    visibility: visible;
+  }
+  body.dmc-print-active .dmc-sheet {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 210mm;
+    margin: 0 auto;
+    border-radius: 0;
+    box-shadow: none;
+    background: #ffffff;
+    overflow: visible;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
   }
 }

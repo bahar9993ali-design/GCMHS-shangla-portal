@@ -24,6 +24,7 @@ import {
   getSectionMeta,
   getSectionStudentCount,
   getSectionStudents,
+  getSectionsForClass,
   getTotalSchoolStudents,
   searchStudentsAcrossSchool,
   subscribeSchoolPortal,
@@ -383,8 +384,8 @@ export function StudentPortalView({ onLogout }: StudentPortalViewProps) {
                                 <h3 className="mt-1.5 truncate font-display text-base font-bold text-[#111C16]">
                                   {st.name}
                                 </h3>
-                                <p className="truncate text-xs text-[#52635A]">
-                                  S/O: {st.fatherName || '—'}
+                                <p className="truncate text-xs font-medium text-[#52635A]">
+                                  Father: {st.fatherName || '—'}
                                 </p>
                               </div>
                               <span
@@ -526,8 +527,8 @@ export function StudentPortalView({ onLogout }: StudentPortalViewProps) {
                           </span>
                         </div>
                         <span className={`font-mono text-xs font-semibold tabular-nums ${theme.titleText}`}>
-                          3 Sections ·{' '}
-                          {SECTION_LETTERS.reduce(
+                          {getSectionsForClass(level).length} Sections ·{' '}
+                          {getSectionsForClass(level).reduce(
                             (sum, s) => sum + getSectionStudentCount(level, s),
                             0,
                           )}{' '}
@@ -537,7 +538,7 @@ export function StudentPortalView({ onLogout }: StudentPortalViewProps) {
                     </div>
 
                     <div className="grid gap-4 md:grid-cols-3">
-                      {SECTION_LETTERS.map((sec) => {
+                      {getSectionsForClass(level).map((sec) => {
                         const count = getSectionStudentCount(level, sec);
                         const meta = getSectionMeta(level, sec);
                         return (
@@ -554,9 +555,17 @@ export function StudentPortalView({ onLogout }: StudentPortalViewProps) {
                                   <div className={`font-display text-xl font-bold ${theme.titleText}`}>
                                     {level} — Section {sec}
                                   </div>
-                                  <div className={`mt-1 truncate text-xs font-medium ${theme.mutedText}`}>
-                                    {meta.teacherName} · {meta.subject}
+                                  <div className={`mt-1 truncate text-xs font-semibold ${theme.mutedText}`}>
+                                    Teacher: {meta.teacherName}
                                   </div>
+                                  <div className="truncate text-[11px] text-[#52635A]">
+                                    Subject: {meta.subject}
+                                  </div>
+                                  {meta.teacherPhone && (
+                                    <div className="truncate font-mono text-[11px] font-semibold text-[#0B4F8C]">
+                                      Number: {meta.teacherPhone}
+                                    </div>
+                                  )}
                                 </div>
                                 {meta.photoDataUrl ? (
                                   <img
@@ -638,13 +647,18 @@ export function StudentPortalView({ onLogout }: StudentPortalViewProps) {
                               · Subject: {sectionMeta?.subject || 'General'}
                             </span>
                           </div>
+                          {sectionMeta?.teacherPhone && (
+                            <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#0B4F8C]">
+                              WhatsApp / Mobile: {sectionMeta.teacherPhone}
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
 
                     {/* Quick Section Switcher */}
-                    <div className="flex items-center gap-1 rounded-lg border border-[#DCE4DF] bg-white p-1">
-                      {SECTION_LETTERS.map((sec) => (
+                    <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[#DCE4DF] bg-white p-1">
+                      {getSectionsForClass(selectedClass).map((sec) => (
                         <button
                           key={sec}
                           type="button"
@@ -743,8 +757,8 @@ export function StudentPortalView({ onLogout }: StudentPortalViewProps) {
                                 <h3 className="mt-1.5 truncate font-display text-base font-bold text-[#111C16]">
                                   {st.name}
                                 </h3>
-                                <p className="truncate text-xs text-[#52635A]">
-                                  S/O: {st.fatherName || '—'}
+                                <p className="truncate text-xs font-medium text-[#52635A]">
+                                  Father: {st.fatherName || '—'}
                                 </p>
                               </div>
                               <span
