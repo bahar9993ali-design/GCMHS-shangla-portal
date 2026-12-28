@@ -26,21 +26,21 @@ export function PaginationBar({
   }
 
   return (
-    <div className="mt-4 flex flex-col items-start justify-between gap-4 border-t border-[#E5E7EB] pt-4 sm:flex-row sm:items-center print:hidden">
-      <div className="text-left text-xs font-medium text-[#6B7280] tabular-nums">
-        Showing <strong className="font-semibold text-[#0F5132]">{start}–{end}</strong> of{' '}
-        <strong className="font-semibold text-[#111827]">{totalItems}</strong> students · Page{' '}
-        <strong className="font-semibold text-[#0F5132]">{safePage}</strong> of {totalPages}
+    <div className="mt-4 flex flex-col items-center justify-between gap-2.5 rounded-2xl border border-[#DCE5DF] bg-white px-4 py-3 shadow-2xs sm:flex-row print:hidden">
+      <div className="text-xs font-bold text-[#52635A] tabular-nums">
+        Showing <strong className="text-[#0D5C3A]">{start}–{end}</strong> of{' '}
+        <strong className="text-[#111C16]">{totalItems}</strong> students · Page{' '}
+        <strong className="text-[#0D5C3A]">{safePage}</strong> / {totalPages}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
         <button
           type="button"
           onClick={() => onPageChange(Math.max(1, safePage - 1))}
           disabled={safePage <= 1}
-          className="btn-wave inline-flex h-9 items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-semibold text-[#111827] hover:border-[#0F5132] disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-lg border border-[#D4DFD8] bg-[#F8FAF9] px-2.5 py-1.5 text-xs font-bold text-[#183024] hover:border-[#0D5C3A] disabled:opacity-40"
         >
-          <ChevronLeft className="h-5 w-5 text-[#0F5132]" strokeWidth={1.75} />
+          <ChevronLeft className="h-3.5 w-3.5" />
           Prev
         </button>
 
@@ -49,10 +49,10 @@ export function PaginationBar({
             key={num}
             type="button"
             onClick={() => onPageChange(num)}
-            className={`btn-wave h-9 min-w-[36px] rounded-lg px-2 font-mono text-xs font-semibold tabular-nums ${
+            className={`min-w-[30px] rounded-lg px-2 py-1.5 font-mono text-xs font-extrabold tabular-nums transition-colors ${
               num === safePage
-                ? 'bg-[#0F5132] text-white border border-[#0F5132]'
-                : 'border border-[#E5E7EB] bg-white text-[#111827] hover:border-[#B9975B]'
+                ? 'bg-[#0D5C3A] text-white shadow-xs'
+                : 'border border-[#D4DFD8] bg-white text-[#334155] hover:border-[#0D5C3A] hover:bg-[#ECFDF5]'
             }`}
           >
             {num}
@@ -63,10 +63,10 @@ export function PaginationBar({
           type="button"
           onClick={() => onPageChange(Math.min(totalPages, safePage + 1))}
           disabled={safePage >= totalPages}
-          className="btn-wave inline-flex h-9 items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-semibold text-[#111827] hover:border-[#0F5132] disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-lg border border-[#D4DFD8] bg-[#F8FAF9] px-2.5 py-1.5 text-xs font-bold text-[#183024] hover:border-[#0D5C3A] disabled:opacity-40"
         >
           Next
-          <ChevronRight className="h-5 w-5 text-[#0F5132]" strokeWidth={1.75} />
+          <ChevronRight className="h-3.5 w-3.5" />
         </button>
       </div>
     </div>

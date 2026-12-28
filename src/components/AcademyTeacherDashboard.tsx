@@ -60,26 +60,26 @@ const CLASS_ACCENT: Record<
   { card: string; activeTab: string; badge: string }
 > = {
   'Class 9': {
-    card: 'border-[#B9975B] bg-[#F3F4F6] hover:border-[#B9975B]',
-    activeTab: 'bg-[#0F5132] text-white shadow-sm',
-    badge: 'text-[#B9975B]',
+    card: 'border-amber-300 bg-[#F2F6F3] hover:border-amber-300',
+    activeTab: 'bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-sm',
+    badge: 'text-[#B45309]',
   },
   'Class 10': {
-    card: 'border-[#E5E7EB] bg-[#F3F4F6] hover:border-[#0F5132]',
+    card: 'border-purple-200 bg-[#F2F6F3] hover:border-purple-400',
     activeTab:
-      'bg-[#0F5132] text-white shadow-sm',
-    badge: 'text-[#0F5132]',
+      'bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-sm',
+    badge: 'text-purple-700',
   },
   '1st Year': {
-    card: 'border-[#E5E7EB] bg-[#F3F4F6] hover:border-[#0F5132]',
-    activeTab: 'bg-[#0F5132] text-white shadow-sm',
-    badge: 'text-[#0F5132]',
+    card: 'border-purple-200 bg-[#F2F6F3] hover:border-purple-400',
+    activeTab: 'bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-sm',
+    badge: 'text-purple-700',
   },
   '2nd Year': {
-    card: 'border-[#B9975B] bg-[#F7F2E7] hover:border-[#B9975B]',
+    card: 'border-amber-300 bg-amber-50 hover:border-amber-300',
     activeTab:
-      'bg-[#B9975B] text-white shadow-sm',
-    badge: 'text-[#B9975B]',
+      'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-sm',
+    badge: 'text-[#B45309]',
   },
 };
 
@@ -378,27 +378,27 @@ export function AcademyTeacherDashboard({
   }, [draftSubjects]);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F3F4F6] text-[#111827]">
+    <div className="min-h-screen overflow-x-hidden bg-[#F2F6F3] text-[#111C16]">
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-2xl bg-[#0F5132] border border-[#B9975B] px-4 py-3 text-xs font-bold text-white shadow-md">
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-purple-700 to-blue-700 px-4 py-3 text-xs font-bold text-white shadow-md">
           <Check className="h-4 w-4 text-amber-300" />
           <span>{toast}</span>
         </div>
       )}
 
-      {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur">
+      {/* Top Navigation Bar — Dark Green with Bold Italic text */}
+      <header className="sticky top-0 z-30 border-b-2 border-[#D4AF37] bg-[#0D5C3A] text-white shadow-md">
         <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:flex-nowrap sm:gap-3 sm:px-6 sm:py-0">
           <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
               onClick={onBackHome}
-              className="btn-wave inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-bold text-[#111827] hover:border-[#0F5132] hover:text-[#0F5132] whitespace-nowrap shrink-0 sm:px-3 sm:py-2"
+              className="btn-wave inline-flex items-center gap-1.5 rounded-[20px] bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 px-3 py-1.5 text-xs font-extrabold italic text-white shadow-sm hover:opacity-95 whitespace-nowrap shrink-0 sm:px-3.5 sm:py-2"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Home
             </button>
-            <span className="heading-gradient hidden truncate text-lg sm:inline">
+            <span className="hidden truncate font-display text-lg font-black italic text-white sm:inline">
               Teacher Dashboard
             </span>
           </div>
@@ -407,15 +407,15 @@ export function AcademyTeacherDashboard({
             <button
               type="button"
               onClick={() => setShowToppersModal(true)}
-              className="btn-wave inline-flex items-center gap-1 rounded-xl border border-[#B9975B] bg-[#F7F2E7] px-2.5 py-1.5 text-xs font-extrabold text-[#0F5132] hover:opacity-90 whitespace-nowrap sm:px-3 sm:py-2"
+              className="btn-wave inline-flex items-center gap-1 rounded-[20px] bg-gradient-to-r from-orange-500 via-amber-500 to-pink-500 px-3 py-1.5 text-xs font-extrabold italic text-white shadow-sm hover:opacity-95 whitespace-nowrap sm:px-3.5 sm:py-2"
             >
-              <Trophy className="h-3.5 w-3.5 text-[#B9975B]" />
+              <Trophy className="h-3.5 w-3.5 text-[#FFE082]" />
               <span>Toppers</span>
             </button>
             <button
               type="button"
               onClick={() => setShowChangePassword(true)}
-              className="btn-wave inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] px-2.5 py-1.5 text-xs font-bold text-[#0F5132] hover:bg-[#F3F4F6] whitespace-nowrap sm:px-3 sm:py-2"
+              className="btn-wave inline-flex items-center gap-1.5 rounded-[20px] bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-3 py-1.5 text-xs font-extrabold italic text-white shadow-sm hover:opacity-95 whitespace-nowrap sm:px-3.5 sm:py-2"
             >
               <KeyRound className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Change Password</span>
@@ -423,7 +423,7 @@ export function AcademyTeacherDashboard({
             <button
               type="button"
               onClick={onOpenLegacySchoolPortal}
-              className="btn-wave inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-[#F3F4F6] px-2.5 py-1.5 text-xs font-bold text-[#0F5132] hover:bg-emerald-100 whitespace-nowrap sm:px-3 sm:py-2"
+              className="btn-wave inline-flex items-center gap-1.5 rounded-[20px] bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 px-3 py-1.5 text-xs font-extrabold italic text-white shadow-sm hover:opacity-95 whitespace-nowrap sm:px-3.5 sm:py-2"
             >
               <BookOpen className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">School Portal (6th–10th)</span>
@@ -432,7 +432,7 @@ export function AcademyTeacherDashboard({
             <button
               type="button"
               onClick={onLogout}
-              className="btn-wave inline-flex items-center gap-1 rounded-xl bg-rose-600 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-rose-700 whitespace-nowrap sm:px-3 sm:py-2"
+              className="btn-wave inline-flex items-center gap-1 rounded-[20px] bg-gradient-to-r from-orange-500 via-red-500 to-rose-600 px-3 py-1.5 text-xs font-extrabold italic text-white shadow-sm hover:opacity-95 whitespace-nowrap sm:px-3.5 sm:py-2"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Logout</span>
@@ -442,21 +442,21 @@ export function AcademyTeacherDashboard({
       </header>
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-        {/* Dashboard Hero Banner */}
-        <section className="overflow-hidden rounded-3xl bg-[#0F5132] border-b-2 border-[#B9975B] p-6 text-white shadow-md sm:p-8">
+        {/* Dashboard Hero Banner — Orange to Pink to Purple Gradient + Gold Border + 20px */}
+        <section className="overflow-hidden rounded-[20px] border-2 border-[#D4AF37] bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 p-6 text-white shadow-lg sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <div className="rounded-full bg-white p-1 shadow-md shrink-0">
                 <SchoolLogo sizeClass="h-14 w-14 sm:h-16 sm:w-16" alt={ACADEMY_NAME} />
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-[#B9975B]">
+                <p className="text-xs font-bold italic text-[#FFE082]">
                   {ACADEMY_LOCATION} · Logged in as Teacher
                 </p>
-                <h1 className="heading-gradient-light text-2xl leading-tight sm:text-3xl text-balance">
+                <h1 className="heading-plain text-2xl font-black italic leading-tight text-white sm:text-3xl text-balance">
                   {ACADEMY_NAME}
                 </h1>
-                <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#0F5132]">
+                <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold italic text-white/95">
                   <Globe className="h-3.5 w-3.5" />
                   {ACADEMY_WEBSITE}
                 </p>
@@ -466,7 +466,7 @@ export function AcademyTeacherDashboard({
             <button
               type="button"
               onClick={() => openAddModal()}
-              className="btn-wave inline-flex items-center justify-center gap-2 self-start rounded-2xl bg-[#B9975B] text-[#0A3622] px-5 py-3 text-sm font-black text-[#0A3622] shadow-lg whitespace-nowrap shrink-0 sm:self-auto"
+              className="btn-wave inline-flex items-center justify-center gap-2 self-start rounded-[20px] border border-white bg-white/20 px-5 py-3 text-sm font-black italic text-white backdrop-blur-xs hover:bg-white/30 whitespace-nowrap shrink-0 sm:self-auto"
             >
               <UserPlus className="h-4 w-4" />
               + Add New Student
@@ -476,50 +476,50 @@ export function AcademyTeacherDashboard({
 
         {/* Total Class Strength & Key Metrics */}
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border-2 border-[#B9975B] bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between text-xs font-bold text-[#B9975B]">
+          <div className="rounded-2xl border-2 border-amber-300 bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between text-xs font-bold text-[#B45309]">
               <span>Total Class Strength</span>
               <Users className="h-4 w-4" />
             </div>
             <div className="mt-2 font-mono text-3xl font-black tabular-nums text-gradient-colorful">
               {stats.totalStrength} Students
             </div>
-            <p className="mt-1 text-xs font-medium text-[#6B7280]">
+            <p className="mt-1 text-xs font-medium text-[#52635A]">
               Saved automatically in LocalStorage
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
-            <div className="text-xs font-bold text-[#0F5132]">
+          <div className="rounded-2xl border border-purple-200 bg-white p-5 shadow-sm">
+            <div className="text-xs font-bold text-purple-700">
               Classes &amp; Sections
             </div>
-            <div className="mt-2 font-mono text-3xl font-black tabular-nums text-[#0F5132]">
+            <div className="mt-2 font-mono text-3xl font-black tabular-nums text-purple-700">
               4 × 3 = 12
             </div>
-            <p className="mt-1 text-xs font-medium text-[#6B7280]">
+            <p className="mt-1 text-xs font-medium text-[#52635A]">
               9th, 10th, 1st Year, 2nd Year (A, B, C)
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
-            <div className="text-xs font-bold text-[#0F5132]">Pass Rate</div>
-            <div className="mt-2 font-mono text-3xl font-black tabular-nums text-[#0F5132]">
+          <div className="rounded-2xl border border-purple-200 bg-white p-5 shadow-sm">
+            <div className="text-xs font-bold text-purple-700">Pass Rate</div>
+            <div className="mt-2 font-mono text-3xl font-black tabular-nums text-purple-700">
               {stats.passRate.toFixed(1)}%
             </div>
-            <p className="mt-1 text-xs font-medium text-[#6B7280]">
+            <p className="mt-1 text-xs font-medium text-[#52635A]">
               {stats.passed} of {stats.totalStrength} Passed
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#B9975B] bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between text-xs font-bold text-[#B9975B]">
+          <div className="rounded-2xl border border-amber-300 bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between text-xs font-bold text-[#B45309]">
               <span>Highest Score</span>
               <Trophy className="h-4 w-4" />
             </div>
-            <div className="mt-2 font-mono text-3xl font-black tabular-nums text-[#B9975B]">
+            <div className="mt-2 font-mono text-3xl font-black tabular-nums text-[#B45309]">
               {stats.topPct.toFixed(1)}%
             </div>
-            <p className="mt-1 text-xs font-medium text-[#6B7280]">
+            <p className="mt-1 text-xs font-medium text-[#52635A]">
               Updates live on Edit / Save
             </p>
           </div>
@@ -531,7 +531,7 @@ export function AcademyTeacherDashboard({
             <h2 className="heading-gradient text-2xl">
               All Classes &amp; Sections
             </h2>
-            <span className="text-xs font-semibold text-[#6B7280]">
+            <span className="text-xs font-semibold text-[#52635A]">
               Separate student count &amp; direct Add Student button for each section
             </span>
           </div>
@@ -542,12 +542,12 @@ export function AcademyTeacherDashboard({
               return (
                 <div
                   key={cls}
-                  className="rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-xs sm:p-5"
+                  className="rounded-2xl border border-purple-200 bg-white p-4 shadow-xs sm:p-5"
                 >
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <h3 className="heading-gradient text-xl">
                       {cls}{' '}
-                      <span className="heading-plain font-mono text-sm font-bold text-[#6B7280]">
+                      <span className="heading-plain font-mono text-sm font-bold text-[#52635A]">
                         ({sectionCounts[cls] || 0} Students)
                       </span>
                     </h3>
@@ -590,7 +590,7 @@ export function AcademyTeacherDashboard({
                           <button
                             type="button"
                             onClick={() => openAddModal(cls, sec)}
-                            className="btn-wave inline-flex h-9 items-center gap-1 rounded-xl bg-white px-3 text-xs font-extrabold text-[#0F5132] shadow-xs ring-1 ring-purple-200 hover:bg-[#0F5132] hover:text-white whitespace-nowrap shrink-0"
+                            className="btn-wave inline-flex h-9 items-center gap-1 rounded-xl bg-white px-3 text-xs font-extrabold text-purple-700 shadow-xs ring-1 ring-purple-200 hover:bg-gradient-to-r from-purple-600 to-blue-600 hover:text-white whitespace-nowrap shrink-0"
                           >
                             <Plus className="h-3.5 w-3.5" />
                             Add
@@ -607,16 +607,16 @@ export function AcademyTeacherDashboard({
 
         {/* Active Section Student List */}
         <section id="academy-students-list" className="space-y-4">
-          <div className="rounded-3xl border border-[#E5E7EB] bg-white p-4 shadow-sm sm:p-6">
+          <div className="rounded-3xl border border-purple-200 bg-white p-4 shadow-sm sm:p-6">
             <div className="flex flex-col gap-4 border-b border-[#EEF2EF] pb-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <h2 className="heading-gradient text-2xl">
                   {activeClass === 'All' ? 'All Classes' : activeClass} ·{' '}
                   {activeSection === 'All' ? 'All Sections' : activeSection}
                 </h2>
-                <p className="text-xs font-semibold text-[#6B7280]">
+                <p className="text-xs font-semibold text-[#52635A]">
                   Showing{' '}
-                  <strong className="text-[#0F5132] tabular-nums">
+                  <strong className="text-purple-700 tabular-nums">
                     {filteredStudents.length}
                   </strong>{' '}
                   students — changes update Student Free Result immediately after Edit / Save
@@ -625,19 +625,19 @@ export function AcademyTeacherDashboard({
 
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative flex-1 sm:flex-none">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0F5132]" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-purple-700" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search roll or name..."
-                    className="h-10 w-full rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] pl-9 pr-3 text-xs font-semibold text-[#111827] focus:border-[#0F5132] focus:bg-white focus:outline-none sm:w-52"
+                    className="h-10 w-full rounded-xl border border-purple-200 bg-[#F2F6F3] pl-9 pr-3 text-xs font-semibold text-[#111C16] focus:border-purple-600 focus:bg-white focus:outline-none sm:w-52"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={() => openAddModal()}
-                  className="btn-wave inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#0F5132] px-4 text-xs font-extrabold text-white whitespace-nowrap"
+                  className="btn-wave inline-flex h-10 items-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 px-4 text-xs font-extrabold text-white whitespace-nowrap"
                 >
                   <UserPlus className="h-4 w-4" />
                   Add Student
@@ -648,7 +648,7 @@ export function AcademyTeacherDashboard({
             {/* Class & Section Filter Bars */}
             <div className="mt-4 flex flex-col gap-2.5">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-xs font-bold text-[#6B7280]">
+                <span className="mr-1 text-xs font-bold text-[#52635A]">
                   Class:
                 </span>
                 <button
@@ -657,7 +657,7 @@ export function AcademyTeacherDashboard({
                   className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
                     activeClass === 'All'
                       ? 'bg-[#183024] text-white'
-                      : 'bg-[#F3F4F6] text-[#334155] hover:bg-[#E2ECE6]'
+                      : 'bg-[#F2F6F3] text-[#334155] hover:bg-[#E2ECE6]'
                   }`}
                 >
                   All ({allStudents.length})
@@ -670,7 +670,7 @@ export function AcademyTeacherDashboard({
                     className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
                       activeClass === cls
                         ? CLASS_ACCENT[cls].activeTab
-                        : 'bg-[#F3F4F6] text-[#334155] hover:bg-[#E2ECE6]'
+                        : 'bg-[#F2F6F3] text-[#334155] hover:bg-[#E2ECE6]'
                     }`}
                   >
                     {cls} ({sectionCounts[cls] || 0})
@@ -679,7 +679,7 @@ export function AcademyTeacherDashboard({
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-xs font-bold text-[#6B7280]">
+                <span className="mr-1 text-xs font-bold text-[#52635A]">
                   Section:
                 </span>
                 <button
@@ -687,8 +687,8 @@ export function AcademyTeacherDashboard({
                   onClick={() => setActiveSection('All')}
                   className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
                     activeSection === 'All'
-                      ? 'bg-[#0F5132] text-white'
-                      : 'bg-[#F3F4F6] text-[#334155] hover:bg-[#E2ECE6]'
+                      ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white'
+                      : 'bg-[#F2F6F3] text-[#334155] hover:bg-[#E2ECE6]'
                   }`}
                 >
                   All Sections
@@ -705,8 +705,8 @@ export function AcademyTeacherDashboard({
                       onClick={() => setActiveSection(sec)}
                       className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
                         activeSection === sec
-                          ? 'bg-[#0F5132] text-white'
-                          : 'bg-[#F3F4F6] text-[#334155] hover:bg-[#E2ECE6]'
+                          ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white'
+                          : 'bg-[#F2F6F3] text-[#334155] hover:bg-[#E2ECE6]'
                       }`}
                     >
                       {sec} ({secCount})
@@ -718,14 +718,14 @@ export function AcademyTeacherDashboard({
 
             {/* Student Cards */}
             {filteredStudents.length === 0 ? (
-              <div className="mt-6 rounded-2xl border border-dashed border-[#E5E7EB] p-10 text-center">
-                <p className="text-sm font-semibold text-[#6B7280]">
+              <div className="mt-6 rounded-2xl border border-dashed border-purple-200 p-10 text-center">
+                <p className="text-sm font-semibold text-[#52635A]">
                   No students matched in this section.
                 </p>
                 <button
                   type="button"
                   onClick={() => openAddModal()}
-                  className="btn-wave mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#0F5132] px-4 py-2 text-xs font-bold text-white"
+                  className="btn-wave mt-3 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 px-4 py-2 text-xs font-bold text-white"
                 >
                   <Plus className="h-4 w-4" />
                   Add First Student
@@ -741,7 +741,7 @@ export function AcademyTeacherDashboard({
                   return (
                     <article
                       key={st.id}
-                      className="card-wave flex flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-[#FCFEFD] p-4 shadow-xs"
+                      className="card-wave flex flex-col justify-between rounded-2xl border border-purple-200 bg-[#FCFEFD] p-4 shadow-xs"
                     >
                       <div className="space-y-3">
                         <div className="flex items-start justify-between gap-2">
@@ -752,18 +752,18 @@ export function AcademyTeacherDashboard({
                             <p className="text-xs font-semibold text-[#475569]">
                               Father: {st.fatherName || '—'}
                             </p>
-                            <p className="mt-0.5 text-xs font-bold text-[#0F5132]">
+                            <p className="mt-0.5 text-xs font-bold text-purple-700">
                               Roll #{st.rollNo} · {st.classLevel} · {st.section}
                             </p>
                           </div>
 
                           <div className="shrink-0 text-right">
-                            <div className="font-mono text-xl font-black tabular-nums text-[#0F5132]">
+                            <div className="font-mono text-xl font-black tabular-nums text-purple-700">
                               {res.percentage.toFixed(1)}%
                             </div>
                             <div
                               className={`text-xs font-black ${
-                                res.passed ? 'text-[#0F5132]' : 'text-rose-700'
+                                res.passed ? 'text-purple-700' : 'text-rose-700'
                               }`}
                             >
                               Grade {res.grade} · {res.statusLabel}
@@ -786,14 +786,14 @@ export function AcademyTeacherDashboard({
                               <div className="truncate font-semibold text-[#475569]">
                                 {sub.name}
                               </div>
-                              <div className="font-mono font-extrabold tabular-nums text-[#111827]">
+                              <div className="font-mono font-extrabold tabular-nums text-[#111C16]">
                                 {sub.obtained}/{sub.total}
                               </div>
                             </div>
                           ))}
                         </div>
 
-                        <div className="flex items-center justify-between rounded-xl border border-[#B9975B] bg-[#F7F2E7] px-3 py-2 text-xs font-extrabold text-[#0F5132]">
+                        <div className="flex items-center justify-between rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-extrabold text-purple-700">
                           <span>
                             Total: {res.obtained} / {res.total}
                           </span>
@@ -809,7 +809,7 @@ export function AcademyTeacherDashboard({
                           <button
                             type="button"
                             onClick={() => openEditModal(st)}
-                            className="btn-wave inline-flex items-center gap-1 rounded-xl bg-[#0F5132] px-3 py-1.5 text-xs font-bold text-white"
+                            className="btn-wave inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 px-3 py-1.5 text-xs font-bold text-white"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
                             Edit
@@ -818,7 +818,7 @@ export function AcademyTeacherDashboard({
                           <button
                             type="button"
                             onClick={() => openAcademyStudentDmc(st)}
-                            className="btn-wave inline-flex items-center gap-1 rounded-xl border border-[#B9975B] bg-[#F7F2E7] px-3 py-1.5 text-xs font-bold text-[#0F5132] hover:bg-[#EFE6D2]"
+                            className="btn-wave inline-flex items-center gap-1 rounded-xl border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-purple-700 hover:bg-[#EFE6D2]"
                           >
                             <FileText className="h-3.5 w-3.5" />
                             DMC
@@ -847,7 +847,7 @@ export function AcademyTeacherDashboard({
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(null)}
-                              className="rounded-lg border border-[#D1D5DB] px-2 py-1 text-[11px] font-bold text-[#475569]"
+                              className="rounded-lg border border-[#CBD5E1] px-2 py-1 text-[11px] font-bold text-[#475569]"
                             >
                               Cancel
                             </button>
@@ -889,8 +889,8 @@ export function AcademyTeacherDashboard({
           role="dialog"
           aria-modal="true"
         >
-          <div className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[#E5E7EB] bg-white shadow-md">
-            <div className="h-2 w-full bg-[#0F5132] shrink-0" />
+          <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-purple-200 bg-white shadow-md">
+            <div className="h-2 w-full bg-gradient-to-r from-purple-600 to-blue-600 shrink-0" />
 
             <div className="flex items-center justify-between border-b border-[#EEF2EF] px-5 py-4 shrink-0">
               <h2 className="heading-gradient text-2xl">
@@ -900,7 +900,7 @@ export function AcademyTeacherDashboard({
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Close modal"
-                className="rounded-xl p-2 text-[#6B7280] hover:bg-[#F3F4F6]"
+                className="rounded-xl p-2 text-[#52635A] hover:bg-[#F2F6F3]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -913,7 +913,7 @@ export function AcademyTeacherDashboard({
               {/* Identity Fields */}
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <label className="block text-xs font-bold text-[#111827]">
+                  <label className="block text-xs font-bold text-[#111C16]">
                     Student Name *
                   </label>
                   <input
@@ -921,12 +921,12 @@ export function AcademyTeacherDashboard({
                     value={draftName}
                     onChange={(e) => setDraftName(e.target.value)}
                     placeholder="e.g. Sohail Khan"
-                    className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-3 text-sm font-semibold focus:border-[#0F5132] focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F2F6F3] px-3 text-sm font-semibold focus:border-purple-600 focus:bg-white focus:outline-none"
                     required
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-bold text-[#111827]">
+                  <label className="block text-xs font-bold text-[#111C16]">
                     Father Name
                   </label>
                   <input
@@ -934,11 +934,11 @@ export function AcademyTeacherDashboard({
                     value={draftFather}
                     onChange={(e) => setDraftFather(e.target.value)}
                     placeholder="e.g. Muhammad Khan"
-                    className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-3 text-sm font-semibold focus:border-[#0F5132] focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F2F6F3] px-3 text-sm font-semibold focus:border-purple-600 focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-bold text-[#111827]">
+                  <label className="block text-xs font-bold text-[#111C16]">
                     Roll No *
                   </label>
                   <input
@@ -946,13 +946,13 @@ export function AcademyTeacherDashboard({
                     value={draftRollNo}
                     onChange={(e) => setDraftRollNo(e.target.value)}
                     placeholder="e.g. 930"
-                    className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-3 font-mono text-sm font-bold focus:border-[#0F5132] focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F2F6F3] px-3 font-mono text-sm font-bold focus:border-purple-600 focus:bg-white focus:outline-none"
                     required
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1">
-                    <label className="block text-xs font-bold text-[#111827]">
+                    <label className="block text-xs font-bold text-[#111C16]">
                       Class
                     </label>
                     <select
@@ -960,7 +960,7 @@ export function AcademyTeacherDashboard({
                       onChange={(e) =>
                         handleDraftClassChange(e.target.value as AcademyClass)
                       }
-                      className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-2 text-xs font-bold focus:border-[#0F5132] focus:bg-white focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F2F6F3] px-2 text-xs font-bold focus:border-purple-600 focus:bg-white focus:outline-none"
                     >
                       {ACADEMY_CLASSES.map((c) => (
                         <option key={c} value={c}>
@@ -970,7 +970,7 @@ export function AcademyTeacherDashboard({
                     </select>
                   </div>
                   <div className="space-y-1">
-                    <label className="block text-xs font-bold text-[#111827]">
+                    <label className="block text-xs font-bold text-[#111C16]">
                       Section
                     </label>
                     <select
@@ -978,7 +978,7 @@ export function AcademyTeacherDashboard({
                       onChange={(e) =>
                         setDraftSection(e.target.value as AcademySection)
                       }
-                      className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-2 text-xs font-bold focus:border-[#0F5132] focus:bg-white focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F2F6F3] px-2 text-xs font-bold focus:border-purple-600 focus:bg-white focus:outline-none"
                     >
                       {ACADEMY_SECTIONS.map((s) => (
                         <option key={s} value={s}>
@@ -999,7 +999,7 @@ export function AcademyTeacherDashboard({
                   {draftSubjects.map((sub, idx) => (
                     <div
                       key={sub.id}
-                      className="flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] p-2.5"
+                      className="flex items-center gap-2 rounded-xl border border-purple-200 bg-[#F2F6F3] p-2.5"
                     >
                       <input
                         type="text"
@@ -1009,7 +1009,7 @@ export function AcademyTeacherDashboard({
                           next[idx] = { ...sub, name: e.target.value };
                           setDraftSubjects(next);
                         }}
-                        className="h-9 min-w-0 flex-1 rounded-lg border border-[#D1D5DB] bg-white px-2 text-xs font-bold text-[#111827] focus:border-[#0F5132] focus:outline-none"
+                        className="h-9 min-w-0 flex-1 rounded-lg border border-[#CBD5E1] bg-white px-2 text-xs font-bold text-[#111C16] focus:border-purple-600 focus:outline-none"
                         placeholder="Subject"
                       />
                       <input
@@ -1026,9 +1026,9 @@ export function AcademyTeacherDashboard({
                           next[idx] = { ...sub, obtained: val };
                           setDraftSubjects(next);
                         }}
-                        className="h-9 w-16 rounded-lg border border-[#D1D5DB] bg-white px-2 text-center font-mono text-xs font-black text-[#0F5132] focus:border-[#0F5132] focus:outline-none"
+                        className="h-9 w-16 rounded-lg border border-[#CBD5E1] bg-white px-2 text-center font-mono text-xs font-black text-purple-700 focus:border-purple-600 focus:outline-none"
                       />
-                      <span className="font-mono text-[11px] font-bold text-[#6B7280]">
+                      <span className="font-mono text-[11px] font-bold text-[#52635A]">
                         /{sub.total || 100}
                       </span>
                     </div>
@@ -1037,7 +1037,7 @@ export function AcademyTeacherDashboard({
               </div>
 
               {/* Live Result Preview */}
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[#B9975B] bg-[#F7F2E7] px-4 py-3 text-[#0F5132]">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[#EAB308] bg-gradient-to-r from-[#FEF9C3] via-[#FEF3C7] to-[#FDE68A] px-4 py-3 text-purple-700">
                 <span className="font-mono text-sm font-black tabular-nums">
                   Obtained: {draftPreview.obtained} / {draftPreview.total}
                 </span>
@@ -1053,20 +1053,20 @@ export function AcademyTeacherDashboard({
                 </div>
               )}
 
-              <div className="sticky-keyboard-bar -mx-5 -mb-5 flex flex-col-reverse gap-2 px-5 py-3 sm:flex-row">
+              <div className="flex flex-col-reverse gap-2.5 border-t border-[#EEF2EF] pt-4 sm:flex-row">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="btn-wave inline-flex h-11 flex-1 items-center justify-center rounded-lg border border-[#D1D5DB] bg-white text-sm font-semibold text-[#111827] hover:bg-[#F3F4F6]"
+                  className="inline-flex h-11 flex-1 items-center justify-center rounded-xl border border-[#CBD5E1] bg-white text-sm font-bold text-[#334155] hover:bg-[#F2F6F3]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="btn-wave inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-[#0F5132] text-sm font-semibold text-white hover:bg-[#0A3622]"
+                  className="btn-wave inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 via-purple-600 via-blue-600 to-orange-500 text-sm font-extrabold text-white shadow-md"
                 >
-                  <Save className="h-5 w-5" strokeWidth={1.75} />
-                  Save Student
+                  <Save className="h-4 w-4" />
+                  SAVE STUDENT
                 </button>
               </div>
             </form>

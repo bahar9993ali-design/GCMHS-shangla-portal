@@ -3,7 +3,6 @@ import {
   BookOpen,
   CheckCircle2,
   GraduationCap,
-  Loader2,
   MessageCircle,
   Save,
   Trophy,
@@ -53,7 +52,6 @@ export function EditStudentResultModal({
     student.sem2.map((s) => ({ ...s })),
   );
   const [formError, setFormError] = useState('');
-  const [saving, setSaving] = useState(false);
 
   const sem1Summary = useMemo(() => computeSummary(sem1), [sem1]);
   const sem2Summary = useMemo(() => computeSummary(sem2), [sem2]);
@@ -76,7 +74,6 @@ export function EditStudentResultModal({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (saving) return;
     if (!isValidStudentName(name)) {
       setFormError('Please sahi likhein — enter a valid Student Name (2–80 characters).');
       return;
@@ -92,18 +89,14 @@ export function EditStudentResultModal({
       return;
     }
     setFormError('');
-    setSaving(true);
-    setTimeout(() => {
-      onSave({
-        ...student,
-        name: name.trim(),
-        fatherName: fatherName.trim(),
-        parentWhatsapp: parentWhatsapp.trim(),
-        sem1: sem1.map((s) => ({ ...s, obtained: Math.round(Number(s.obtained) || 0), total: 100 })),
-        sem2: sem2.map((s) => ({ ...s, obtained: Math.round(Number(s.obtained) || 0), total: 100 })),
-      });
-      setSaving(false);
-    }, 150);
+    onSave({
+      ...student,
+      name: name.trim(),
+      fatherName: fatherName.trim(),
+      parentWhatsapp: parentWhatsapp.trim(),
+      sem1: sem1.map((s) => ({ ...s, obtained: Math.round(Number(s.obtained) || 0), total: 100 })),
+      sem2: sem2.map((s) => ({ ...s, obtained: Math.round(Number(s.obtained) || 0), total: 100 })),
+    });
   };
 
   const previewWhatsappUrl = buildWhatsAppShareUrl(
@@ -123,53 +116,52 @@ export function EditStudentResultModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-2 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#091811]/65 p-3 sm:p-5 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="edit-student-modal-title"
     >
       <form
         onSubmit={handleSubmit}
-        className="gcmhs-fade-in flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-2xl"
+        className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#C9D7CF] bg-white shadow-2xl"
       >
-        {/* Header — Deep Green #0F5132 + Gold bottom rule */}
-        <div className="flex shrink-0 items-center justify-between gap-4 border-b-2 border-[#B9975B] bg-[#0F5132] px-6 py-4 text-white">
-          <div className="min-w-0 text-left">
+        {/* Top Banner */}
+        <div className="flex items-center justify-between border-b border-[#E3EAE6] bg-[#0D5C3A] px-5 py-4 text-white">
+          <div className="min-w-0">
             <h2
               id="edit-student-modal-title"
-              className="truncate text-lg font-bold text-white"
+              className="heading-gradient-light text-lg tracking-tight truncate"
             >
-              Edit Marks — Roll #{String(student.rollNo).padStart(2, '0')}
+              Edit Student &amp; 10 Subjects — Roll #{String(student.rollNo).padStart(2, '0')}
             </h2>
-            <p className="text-xs text-[#E5E7EB]">
-              Class {student.classLevel} {student.section} · Max 100 per subject
+            <p className="text-xs text-[#CDE7DA]">
+              Class {student.classLevel} {student.section} · Total = 100 each · Percentage auto-calculates
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close editor"
-            className="btn-wave flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white hover:bg-white/15"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15"
           >
-            <X className="h-6 w-6" strokeWidth={1.75} />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Scrollable Content — flattened without nested bordered cards */}
-        <div className="portal-scroll flex-1 space-y-6 overflow-y-auto px-6 py-6 text-left">
+        {/* Scrollable Content */}
+        <div className="portal-scroll flex-1 space-y-5 overflow-y-auto p-5">
           {formError && (
             <div
               role="alert"
-              className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-[#991B1B]"
+              className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-extrabold text-rose-700"
             >
               {formError}
             </div>
           )}
-
           {/* Student Details */}
-          <div className="grid gap-4 border-b border-[#E5E7EB] pb-6 sm:grid-cols-3">
-            <div className="space-y-2">
-              <label className="block text-xs font-semibold text-[#111827]">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-[#183024]">
                 Student Name
               </label>
               <input
@@ -177,22 +169,22 @@ export function EditStudentResultModal({
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="h-10 w-full rounded-lg border border-[#D1D5DB] bg-[#F3F4F6] px-3 text-sm font-semibold text-[#111827] focus:border-[#0F5132] focus:bg-white focus:outline-none"
+                className="h-10 w-full rounded-lg border border-[#CED9D2] bg-white px-3 text-sm font-semibold text-[#111C16] focus:border-[#0D5C3A] focus:outline-none"
               />
             </div>
-            <div className="space-y-2">
-              <label className="block text-xs font-semibold text-[#111827]">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-[#183024]">
                 Father Name
               </label>
               <input
                 type="text"
                 value={fatherName}
                 onChange={(e) => setFatherName(e.target.value)}
-                className="h-10 w-full rounded-lg border border-[#D1D5DB] bg-[#F3F4F6] px-3 text-sm text-[#111827] focus:border-[#0F5132] focus:bg-white focus:outline-none"
+                className="h-10 w-full rounded-lg border border-[#CED9D2] bg-white px-3 text-sm text-[#111C16] focus:border-[#0D5C3A] focus:outline-none"
               />
             </div>
-            <div className="space-y-2">
-              <label className="block text-xs font-semibold text-[#111827]">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-[#183024]">
                 Parent WhatsApp
               </label>
               <input
@@ -200,30 +192,32 @@ export function EditStudentResultModal({
                 value={parentWhatsapp}
                 onChange={(e) => setParentWhatsapp(e.target.value)}
                 placeholder="03XX-XXXXXXX"
-                className="h-10 w-full rounded-lg border border-[#D1D5DB] bg-[#F3F4F6] px-3 font-mono text-sm text-[#111827] focus:border-[#0F5132] focus:bg-white focus:outline-none"
+                className="h-10 w-full rounded-lg border border-[#CED9D2] bg-white px-3 font-mono text-sm text-[#111C16] focus:border-[#0D5C3A] focus:outline-none"
               />
             </div>
           </div>
 
-          {/* 1st Semester — space + hairline divider instead of nested card boxes */}
-          <section className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-2">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#0F5132]">
-                <BookOpen className="h-6 w-6 text-[#0F5132]" strokeWidth={1.75} />
-                <span>{hasSem ? '1st Semester' : 'Subject Marks'}</span>
+          {/* 1st Semester (or Annual for 9th/10th) — Halka Neela */}
+          <section className="space-y-3 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#1E3A8A]">
+                <BookOpen className="h-4 w-4 text-[#2563EB]" />
+                <span>
+                  {hasSem ? '1st Semester (10 Subjects)' : '10 Subjects Marks'}
+                </span>
               </div>
-              <span className="font-mono text-xs font-semibold tabular-nums text-[#6B7280]">
-                {sem1Summary.obtained}/{sem1Summary.total} · {sem1Summary.percentage.toFixed(1)}%
+              <span className="font-mono text-xs font-bold tabular-nums text-[#1E40AF]">
+                Total: {sem1Summary.obtained}/{sem1Summary.total} = {sem1Summary.percentage.toFixed(1)}%
               </span>
             </div>
 
-            <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+            <div className="grid gap-2 sm:grid-cols-2">
               {sem1.map((sub, idx) => (
                 <div
                   key={sub.id}
-                  className="flex items-center gap-2 border-b border-[#E5E7EB] py-2"
+                  className="flex items-center gap-2 rounded-lg border border-[#BFDBFE] bg-white p-1.5"
                 >
-                  <span className="w-5 shrink-0 font-mono text-xs text-[#6B7280]">
+                  <span className="w-5 shrink-0 text-right font-mono text-xs font-semibold text-[#3B82F6]">
                     {idx + 1}.
                   </span>
                   <input
@@ -232,7 +226,7 @@ export function EditStudentResultModal({
                     onChange={(e) => updateRow('sem1', idx, { name: e.target.value })}
                     placeholder={defaultNames[idx]}
                     aria-label={`Subject ${idx + 1} Name`}
-                    className="h-9 min-w-0 flex-1 rounded bg-transparent px-2 text-sm font-medium text-[#111827] focus:bg-[#F3F4F6] focus:outline-none"
+                    className="h-8 min-w-0 flex-1 rounded px-1.5 text-sm font-medium text-[#111C16] focus:bg-[#EFF6FF] focus:outline-none"
                   />
                   <div className="flex shrink-0 items-center gap-1">
                     <input
@@ -249,35 +243,35 @@ export function EditStudentResultModal({
                         updateRow('sem1', idx, { obtained: clamped });
                       }}
                       aria-label={`${sub.name} Marks`}
-                      className="h-9 w-14 rounded-lg border border-[#D1D5DB] bg-[#F3F4F6] text-center font-mono text-sm font-bold tabular-nums text-[#0F5132] focus:border-[#0F5132] focus:bg-white focus:outline-none"
+                      className="h-8 w-14 rounded-md border border-[#93C5FD] bg-[#F8FAFC] text-center font-mono text-sm font-bold tabular-nums text-[#1E3A8A] focus:border-[#2563EB] focus:bg-white focus:outline-none"
                     />
-                    <span className="font-mono text-xs text-[#6B7280]">/100</span>
+                    <span className="font-mono text-xs text-[#64748B]">/100</span>
                   </div>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* 2nd Semester */}
+          {/* 2nd Semester — Halka Sabz (6th, 7th, 8th) */}
           {hasSem && (
-            <section className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-2">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#0F5132]">
-                  <GraduationCap className="h-6 w-6 text-[#B9975B]" strokeWidth={1.75} />
-                  <span>2nd Semester</span>
+            <section className="space-y-3 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#064E3B]">
+                  <GraduationCap className="h-4 w-4 text-[#059669]" />
+                  <span>2nd Semester (10 Subjects)</span>
                 </div>
-                <span className="font-mono text-xs font-semibold tabular-nums text-[#6B7280]">
-                  {sem2Summary.obtained}/{sem2Summary.total} · {sem2Summary.percentage.toFixed(1)}%
+                <span className="font-mono text-xs font-bold tabular-nums text-[#047857]">
+                  Total: {sem2Summary.obtained}/{sem2Summary.total} = {sem2Summary.percentage.toFixed(1)}%
                 </span>
               </div>
 
-              <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+              <div className="grid gap-2 sm:grid-cols-2">
                 {sem2.map((sub, idx) => (
                   <div
                     key={sub.id}
-                    className="flex items-center gap-2 border-b border-[#E5E7EB] py-2"
+                    className="flex items-center gap-2 rounded-lg border border-[#A7F3D0] bg-white p-1.5"
                   >
-                    <span className="w-5 shrink-0 font-mono text-xs text-[#6B7280]">
+                    <span className="w-5 shrink-0 text-right font-mono text-xs font-semibold text-[#10B981]">
                       {idx + 1}.
                     </span>
                     <input
@@ -286,7 +280,7 @@ export function EditStudentResultModal({
                       onChange={(e) => updateRow('sem2', idx, { name: e.target.value })}
                       placeholder={defaultNames[idx]}
                       aria-label={`2nd Semester Subject ${idx + 1} Name`}
-                      className="h-9 min-w-0 flex-1 rounded bg-transparent px-2 text-sm font-medium text-[#111827] focus:bg-[#F3F4F6] focus:outline-none"
+                      className="h-8 min-w-0 flex-1 rounded px-1.5 text-sm font-medium text-[#111C16] focus:bg-[#ECFDF5] focus:outline-none"
                     />
                     <div className="flex shrink-0 items-center gap-1">
                       <input
@@ -303,9 +297,9 @@ export function EditStudentResultModal({
                           updateRow('sem2', idx, { obtained: clamped });
                         }}
                         aria-label={`2nd Semester ${sub.name} Marks`}
-                        className="h-9 w-14 rounded-lg border border-[#D1D5DB] bg-[#F3F4F6] text-center font-mono text-sm font-bold tabular-nums text-[#0F5132] focus:border-[#0F5132] focus:bg-white focus:outline-none"
+                        className="h-8 w-14 rounded-md border border-[#6EE7B7] bg-[#F8FAFC] text-center font-mono text-sm font-bold tabular-nums text-[#064E3B] focus:border-[#059669] focus:bg-white focus:outline-none"
                       />
-                      <span className="font-mono text-xs text-[#6B7280]">/100</span>
+                      <span className="font-mono text-xs text-[#64748B]">/100</span>
                     </div>
                   </div>
                 ))}
@@ -313,31 +307,32 @@ export function EditStudentResultModal({
             </section>
           )}
 
-          {/* Combined Summary Strip — Deep Green + Gold accent */}
-          <section className="flex flex-wrap items-center justify-between gap-4 rounded-[12px] border border-[#B9975B] bg-[#F7F2E7] px-4 py-4">
-            <div className="flex items-center gap-4">
-              <Trophy className="h-6 w-6 text-[#B9975B]" strokeWidth={1.75} />
+          {/* Combine Result Summary — Golden / Peela BOLD */}
+          <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#EAB308] bg-gradient-to-r from-[#FEF9C3] via-[#FEF08A] to-[#FDE68A] px-5 py-4 text-[#713F12]">
+            <div className="flex items-center gap-2.5">
+              <Trophy className="h-5 w-5 text-[#A16207]" />
               <div>
-                <div className="text-xs font-semibold text-[#6B7280]">
-                  {hasSem ? 'Combined Result' : 'Total Result'}
+                <div className="text-xs font-bold tracking-wide text-[#854D0E]">
+                  {hasSem ? 'Combine Result' : 'Total Result'}
                 </div>
-                <div className="font-mono text-lg font-bold tabular-nums text-[#0F5132]">
-                  {combineSummary.obtained}/{combineSummary.total} · {combineSummary.percentage.toFixed(1)}%
+                <div className="font-mono text-lg font-extrabold tabular-nums text-[#422006]">
+                  {combineSummary.obtained}/{combineSummary.total} = {combineSummary.percentage.toFixed(1)}%
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 text-sm font-bold">
-              <span className="text-[#111827]">Grade {combineSummary.grade}</span>
+            <div className="flex items-center gap-3 text-sm font-extrabold">
+              <span className="text-[#713F12]">Grade {combineSummary.grade}</span>
+              <span aria-hidden="true" className="text-[#CA8A04]">·</span>
               <span
-                className={`inline-flex items-center gap-1.5 ${
-                  combineSummary.passed ? 'text-[#0F5132]' : 'text-[#991B1B]'
+                className={`inline-flex items-center gap-1 ${
+                  combineSummary.passed ? 'text-[#14532D]' : 'text-[#991B1B]'
                 }`}
               >
                 {combineSummary.passed ? (
-                  <CheckCircle2 className="h-6 w-6" strokeWidth={1.75} />
+                  <CheckCircle2 className="h-4 w-4" />
                 ) : (
-                  <XCircle className="h-6 w-6" strokeWidth={1.75} />
+                  <XCircle className="h-4 w-4" />
                 )}
                 {combineSummary.statusLabel}
               </span>
@@ -345,36 +340,31 @@ export function EditStudentResultModal({
           </section>
         </div>
 
-        {/* Keyboard-aware sticky footer */}
-        <div className="sticky-keyboard-bar flex flex-wrap items-center justify-between gap-2 px-6 py-4">
+        {/* Footer Actions */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E3EAE6] bg-[#F8FAF9] px-5 py-3.5">
           <a
             href={previewWhatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-wave inline-flex h-10 items-center gap-2 rounded-lg border border-[#0F5132] bg-white px-4 text-xs font-semibold text-[#0F5132] hover:bg-[#F3F4F6] whitespace-nowrap"
+            className="btn-wave inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#1EB858] whitespace-nowrap"
           >
-            <MessageCircle className="h-5 w-5" strokeWidth={1.75} />
-            Share WhatsApp
+            <MessageCircle className="h-4 w-4" />
+            Share on WhatsApp
           </a>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="btn-wave h-10 rounded-lg border border-[#E5E7EB] bg-white px-4 text-xs font-semibold text-[#111827] hover:bg-[#F3F4F6] whitespace-nowrap"
+              className="btn-wave rounded-lg border border-[#CED9D2] bg-white px-4 py-2.5 text-xs font-semibold text-[#183024] hover:bg-[#EEF2EF] whitespace-nowrap"
             >
               Cancel
             </button>
             <button
               type="submit"
-              disabled={saving}
-              className="btn-wave inline-flex h-10 items-center gap-2 rounded-lg bg-[#0F5132] px-5 text-xs font-semibold text-white hover:bg-[#0A3622] whitespace-nowrap"
+              className="btn-wave inline-flex items-center gap-1.5 rounded-lg bg-[#0D5C3A] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#09432A] whitespace-nowrap"
             >
-              {saving ? (
-                <Loader2 className="h-5 w-5 animate-spin" strokeWidth={1.75} />
-              ) : (
-                <Save className="h-5 w-5" strokeWidth={1.75} />
-              )}
-              {saving ? 'Saving…' : 'Save Changes'}
+              <Save className="h-4 w-4" />
+              Save Changes
             </button>
           </div>
         </div>

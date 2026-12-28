@@ -1,25 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "Plus Jakarta Sans", "Public Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  --color-gcmhs-green: #0f5132;
-  --color-gcmhs-green-dark: #0a3622;
-  --color-gcmhs-gold: #b9975b;
-  --color-gcmhs-gold-soft: #f7f2e7;
-  --color-gcmhs-surface: #ffffff;
-  --color-gcmhs-bg: #f3f4f6;
-  --color-gcmhs-border: #e5e7eb;
-  --color-gcmhs-muted: #6b7280;
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
-    background-color: #f3f4f6;
-    color: #111827;
+    background-color: #f4f7f5;
+    color: #111c16;
   }
 
   h1,
@@ -30,71 +21,55 @@
     font-family: var(--font-display);
   }
 
-  /* Clean, dignified, non-italic Deep Green typography (no rainbow gradients) */
   h1,
   h2,
   h3,
   h4 {
-    font-weight: 700;
-    font-style: normal;
-    color: #0f5132;
-    letter-spacing: -0.015em;
-    background-image: none;
-    -webkit-text-fill-color: currentColor;
-  }
-
-  /* Keep focused inputs visible above virtual keyboard and sticky bars */
-  input,
-  select,
-  textarea,
-  button {
-    scroll-margin-top: 96px;
-    scroll-margin-bottom: 120px;
-  }
-
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible,
-  button:focus-visible,
-  a:focus-visible {
-    outline: 2px solid #0f5132;
-    outline-offset: 2px;
-  }
-
-  /* Unified icon family stroke consistency */
-  svg.lucide {
-    stroke-width: 1.75;
-    flex-shrink: 0;
+    font-weight: 800;
+    font-style: italic;
+    padding-right: 0.14em;
+    background-image: linear-gradient(95deg, #db2777 0%, #7c3aed 34%, #2563eb 68%, #ea580c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(124, 58, 237, 0.12));
   }
 }
 
-/* Keep existing helper class names working with the new Deep Green & Gold system */
+/* Explicit reusable gradient typography utilities */
 .heading-gradient {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-style: normal;
-  color: #0f5132;
-  background-image: none;
-  -webkit-text-fill-color: currentColor;
-  filter: none;
-  padding-right: 0;
+  font-weight: 800;
+  font-style: italic;
+  padding-right: 0.14em;
+  background-image: linear-gradient(95deg, #ec4899 0%, #8b5cf6 34%, #2563eb 68%, #f97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(236, 72, 153, 0.16));
 }
 
 .heading-gradient-light {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-style: normal;
-  color: #ffffff;
-  background-image: none;
-  -webkit-text-fill-color: currentColor;
-  filter: none;
-  padding-right: 0;
+  font-weight: 900;
+  font-style: italic;
+  padding-right: 0.14em;
+  background-image: linear-gradient(95deg, #f9a8d4 0%, #d8b4fe 34%, #93c5fd 68%, #fdba74 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.25));
 }
 
 .text-gradient-colorful {
-  color: #0f5132;
-  background-image: none;
-  -webkit-text-fill-color: currentColor;
+  background-image: linear-gradient(95deg, #db2777 0%, #7c3aed 40%, #2563eb 72%, #ea580c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .heading-plain {
@@ -106,66 +81,53 @@
   filter: none;
 }
 
-/* Consistent 4:3 thumbnail with 12px corner radius */
-.gcmhs-thumb {
-  aspect-ratio: 4 / 3;
-  border-radius: 12px;
-  object-fit: cover;
-}
-
-/* Standard 24px icon utility */
-.gcmhs-icon {
-  width: 24px;
-  height: 24px;
-  stroke-width: 1.75;
-}
-
-/* Keyboard-aware sticky action bar for forms and modals */
-.sticky-keyboard-bar {
-  position: sticky;
-  bottom: 0;
-  z-index: 20;
-  background-color: #ffffff;
-  border-top: 1px solid #e5e7eb;
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
-}
-
-/* Subtle tactile press and hover feedback on all interactive buttons */
+/* Smooth color-wave ripple & hover transition for interactive buttons */
 .btn-wave {
   position: relative;
   overflow: hidden;
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease,
-    box-shadow 160ms ease,
-    opacity 160ms ease;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.btn-wave::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.42) 0%, rgba(201, 162, 63, 0.18) 45%, transparent 72%);
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1), opacity 520ms ease;
 }
 
 .btn-wave:hover {
-  box-shadow: 0 2px 8px -2px rgba(15, 81, 50, 0.2);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -8px rgba(13, 92, 58, 0.35);
 }
 
 .btn-wave:active {
-  transform: scale(0.975);
+  transform: scale(0.98);
 }
 
-.btn-wave:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-  transform: none;
+.btn-wave:active::after {
+  transform: scale(2.4);
+  opacity: 1;
+  transition: transform 0ms, opacity 0ms;
 }
 
-/* Subtle flat hover border shift without heavy floating shadows */
+/* Card hover wave glow */
 .card-wave {
-  transition: border-color 160ms ease,
-    background-color 160ms ease,
-    box-shadow 160ms ease;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
 }
 
 .card-wave:hover {
-  border-color: #b9975b;
-  box-shadow: 0 2px 10px -4px rgba(15, 81, 50, 0.14);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(17, 28, 22, 0.2);
 }
 
 .portal-scroll::-webkit-scrollbar {
@@ -173,30 +135,14 @@
   height: 7px;
 }
 .portal-scroll::-webkit-scrollbar-track {
-  background: #f3f4f6;
+  background: #f1f5f3;
 }
 .portal-scroll::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c5d4cb;
   border-radius: 9999px;
 }
 .portal-scroll::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
-}
-
-/* Gentle fade-in for modals, views, and feedback banners */
-@keyframes gcmhs-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.gcmhs-fade-in {
-  animation: gcmhs-fade-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: #9db4a7;
 }
 
 @media print {

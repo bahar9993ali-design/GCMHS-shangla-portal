@@ -90,34 +90,39 @@ const CLASS_BAND_STYLES: Record<
   { heading: string; button: string; activeBg: string; countText: string }
 > = {
   '6th': {
-    heading: 'text-[#0F5132]',
-    button: 'border-[#E5E7EB] bg-[#F3F4F6] hover:border-[#0F5132] hover:bg-white',
-    activeBg: 'bg-[#0F5132]',
-    countText: 'text-[#6B7280]',
+    heading: 'text-blue-700',
+    button:
+      'border-2 border-[#D4AF37]/70 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white hover:opacity-95 shadow-md',
+    activeBg: 'bg-blue-700',
+    countText: 'text-[#FFE082]',
   },
   '7th': {
-    heading: 'text-[#0F5132]',
-    button: 'border-[#E5E7EB] bg-[#F3F4F6] hover:border-[#0F5132] hover:bg-white',
-    activeBg: 'bg-[#0F5132]',
-    countText: 'text-[#6B7280]',
+    heading: 'text-teal-700',
+    button:
+      'border-2 border-[#D4AF37]/70 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white hover:opacity-95 shadow-md',
+    activeBg: 'bg-teal-700',
+    countText: 'text-[#FFE082]',
   },
   '8th': {
-    heading: 'text-[#0F5132]',
-    button: 'border-[#E5E7EB] bg-[#F3F4F6] hover:border-[#0F5132] hover:bg-white',
-    activeBg: 'bg-[#0F5132]',
-    countText: 'text-[#6B7280]',
+    heading: 'text-purple-700',
+    button:
+      'border-2 border-[#D4AF37] bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 text-white hover:opacity-95 shadow-md',
+    activeBg: 'bg-purple-700',
+    countText: 'text-[#FFE082]',
   },
   '9th': {
-    heading: 'text-[#0F5132]',
-    button: 'border-[#B9975B]/50 bg-[#F7F2E7] hover:border-[#0F5132] hover:bg-white',
-    activeBg: 'bg-[#0F5132]',
-    countText: 'text-[#6B7280]',
+    heading: 'text-red-700',
+    button:
+      'border-2 border-[#D4AF37]/70 bg-gradient-to-r from-orange-500 via-red-500 to-rose-600 text-white hover:opacity-95 shadow-md',
+    activeBg: 'bg-red-700',
+    countText: 'text-[#FFE082]',
   },
   '10th': {
-    heading: 'text-[#0F5132]',
-    button: 'border-[#B9975B]/50 bg-[#F7F2E7] hover:border-[#0F5132] hover:bg-white',
-    activeBg: 'bg-[#0F5132]',
-    countText: 'text-[#6B7280]',
+    heading: 'text-pink-700',
+    button:
+      'border-2 border-[#D4AF37]/70 bg-gradient-to-r from-pink-600 via-fuchsia-600 to-purple-700 text-white hover:opacity-95 shadow-md',
+    activeBg: 'bg-pink-700',
+    countText: 'text-[#FFE082]',
   },
 };
 
@@ -652,16 +657,16 @@ export function FinalResultsApp() {
   const podiumStyles = [
     {
       container:
-        'bg-[#F7F2E7] border-[#B9975B] text-[#0F5132]',
+        'bg-[#FEF9C3] border-[#FDE68A] text-[#0D5C3A]',
       label: '1st Position',
       emoji: '🥇',
       muted: 'text-[#854D0E]',
-      pct: 'text-[#0F5132]',
+      pct: 'text-[#0D5C3A]',
       Icon: Trophy,
     },
     {
       container:
-        'bg-[#F3F4F6] border-[#94A3B8] text-[#0F172A]',
+        'bg-[#F8FAF9] border-[#94A3B8] text-[#0F172A]',
       label: '2nd Position',
       emoji: '🥈',
       muted: 'text-[#475569]',
@@ -670,7 +675,7 @@ export function FinalResultsApp() {
     },
     {
       container:
-        'bg-[#F7F2E7] border-[#FB923C] text-[#431407]',
+        'bg-[#FEF9C3] border-[#FB923C] text-[#431407]',
       label: '3rd Position',
       emoji: '🥉',
       muted: 'text-[#9A3412]',
@@ -692,17 +697,17 @@ export function FinalResultsApp() {
   }, [roomData, attendanceMap]);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F3F4F6] text-[#111827]">
+    <div className="min-h-screen overflow-x-hidden bg-[#F8FAF9] text-[#111C16]">
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#0F5132] px-4 py-3 text-xs font-semibold text-white shadow-md print:hidden">
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-[#DCE5DF] bg-[#0D5C3A] px-4 py-3 text-xs font-semibold text-white shadow-lg print:hidden">
           <Check className="h-4 w-4 text-[#6EE7B7]" />
           <span>{toast}</span>
         </div>
       )}
 
-      {/* Clean Mobile-Fit Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur print:hidden">
+      {/* Dark Green Top Navigation Bar — Bold Italic Text */}
+      <header className="sticky top-0 z-30 border-b-2 border-[#D4AF37] bg-[#073320] text-white shadow-md print:hidden">
         <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:h-16 sm:flex-nowrap sm:gap-4 sm:px-6 sm:py-0">
           <button
             type="button"
@@ -710,7 +715,7 @@ export function FinalResultsApp() {
             className="flex min-w-0 items-center gap-2 text-left shrink-0"
           >
             <SchoolLogo sizeClass="h-8 w-8 sm:h-9 sm:w-9" alt="GCMHS Shangla Logo" />
-            <span className="font-display text-sm font-extrabold tracking-tight text-[#0F5132] whitespace-nowrap sm:text-base">
+            <span className="font-display text-sm font-black italic tracking-tight text-white whitespace-nowrap sm:text-base">
               GCMHS Shangla
             </span>
           </button>
@@ -719,37 +724,37 @@ export function FinalResultsApp() {
             <button
               type="button"
               onClick={() => setShowToppersModal(true)}
-              className="btn-wave inline-flex items-center gap-1 rounded-lg border border-[#B9975B] bg-[#F7F2E7] px-2.5 py-1.5 text-[11px] font-extrabold text-[#0F5132] hover:opacity-90 whitespace-nowrap sm:px-3 sm:py-2 sm:text-xs"
+              className="btn-wave inline-flex items-center gap-1 rounded-[20px] bg-gradient-to-r from-orange-500 via-amber-500 to-pink-500 px-3 py-1.5 text-[11px] font-extrabold italic text-white shadow-sm hover:opacity-95 whitespace-nowrap sm:px-3.5 sm:py-2 sm:text-xs"
             >
-              <Trophy className="h-3.5 w-3.5 text-[#B9975B]" />
+              <Trophy className="h-3.5 w-3.5 text-[#FFE082]" />
               <span>Toppers</span>
             </button>
             <button
               type="button"
               onClick={() => window.print()}
-              className="btn-wave inline-flex items-center gap-1 rounded-lg bg-[#0F5132] px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-[#0A3622] whitespace-nowrap sm:px-3.5 sm:py-2 sm:text-xs"
+              className="btn-wave inline-flex items-center gap-1 rounded-[20px] bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 px-3 py-1.5 text-[11px] font-extrabold italic text-white shadow-sm hover:opacity-95 whitespace-nowrap sm:px-3.5 sm:py-2 sm:text-xs"
             >
               <Printer className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Print</span>
             </button>
           </div>
 
-          <nav className="flex w-full min-w-0 items-center gap-1.5 border-t border-[#EEF2EF] pt-1.5 text-xs font-semibold sm:order-2 sm:w-auto sm:border-t-0 sm:pt-0 sm:gap-3 sm:text-sm">
+          <nav className="flex w-full min-w-0 items-center gap-1.5 border-t border-white/15 pt-1.5 text-xs font-bold italic sm:order-2 sm:w-auto sm:border-t-0 sm:pt-0 sm:gap-3 sm:text-sm">
             <button
               type="button"
               onClick={goDashboard}
               className={`whitespace-nowrap shrink-0 transition-colors ${
                 !activeClass
-                  ? 'text-[#0F5132]'
-                  : 'text-[#6B7280] hover:text-[#111827]'
+                  ? 'text-[#FFE082]'
+                  : 'text-white/85 hover:text-white'
               }`}
             >
               Dashboard
             </button>
             {activeClass && activeSection && (
               <>
-                <span aria-hidden="true" className="text-[#CBD5E1] shrink-0">/</span>
-                <span className="min-w-0 truncate font-bold text-[#111827]">
+                <span aria-hidden="true" className="text-white/40 shrink-0">/</span>
+                <span className="min-w-0 truncate font-extrabold italic text-white">
                   Class {activeClass} {activeSection}
                 </span>
               </>
@@ -761,38 +766,38 @@ export function FinalResultsApp() {
       {/* ═══════════════════ VIEW 1: CLEAN DASHBOARD ═══════════════════ */}
       {!activeClass || !activeSection ? (
         <main className="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
-          {/* School Welcome Banner */}
-          <section className="overflow-hidden rounded-2xl bg-[#0F5132] border-b-2 border-[#B9975B] p-6 text-white shadow-lg sm:p-8">
+          {/* School Welcome Banner — Beautiful Gradient + Gold Border + 20px */}
+          <section className="overflow-hidden rounded-[20px] border-2 border-[#D4AF37] bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 p-6 text-white shadow-lg sm:p-8">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
-                <div className="rounded-full bg-white/95 p-1 shadow-md shrink-0">
+                <div className="rounded-full bg-white/95 p-1 shadow-lg shrink-0">
                   <SchoolLogo sizeClass="h-14 w-14 sm:h-16 sm:w-16" alt={SCHOOL_TITLE} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-[#CBE6D8]">{SCHOOL_SUBTITLE}</p>
-                  <h1 className="heading-gradient-light text-2xl leading-tight tracking-tight sm:text-3xl text-balance">
+                  <p className="text-xs font-bold italic text-white">{SCHOOL_SUBTITLE}</p>
+                  <h1 className="heading-plain text-2xl font-black italic leading-tight tracking-tight text-white sm:text-3xl text-balance">
                     {SCHOOL_TITLE}
                   </h1>
-                  <p className="mt-1 text-sm font-semibold text-[#FDE68A]">
+                  <p className="mt-1 text-sm font-bold italic text-[#FFE082]">
                     Teacher Portal Dashboard · Select any Class to open its Teacher Room
                   </p>
                 </div>
               </div>
               <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
                 <div className="text-left sm:text-right">
-                  <div className="font-mono text-2xl font-extrabold tabular-nums text-white">
+                  <div className="font-mono text-2xl font-extrabold italic tabular-nums text-white">
                     15 Classes
                   </div>
-                  <div className="text-xs text-[#CBE6D8]">
+                  <div className="text-xs font-bold italic text-[#FFE082]">
                     6th to 10th · Sections A, B, C
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowToppersModal(true)}
-                  className="btn-wave inline-flex items-center gap-1.5 rounded-xl bg-[#B9975B] px-4 py-2 text-xs font-black text-[#0F5132] shadow-md whitespace-nowrap"
+                  className="btn-wave inline-flex items-center gap-1.5 rounded-[20px] border border-white bg-white/20 px-4 py-2 text-xs font-extrabold italic text-white backdrop-blur-xs hover:bg-white/30 whitespace-nowrap"
                 >
-                  <Trophy className="h-4 w-4" />
+                  <Trophy className="h-4 w-4 text-[#FFE082]" />
                   Top 10 School Toppers
                 </button>
               </div>
@@ -800,24 +805,24 @@ export function FinalResultsApp() {
           </section>
 
           {/* ALL SCHOOL LETTER — Principal Message Box */}
-          <section className="rounded-2xl border border-[#B9975B]/60 bg-white p-5 shadow-sm sm:p-6">
+          <section className="rounded-2xl border border-[#FDE68A]/60 bg-white p-5 shadow-sm sm:p-6">
             <div className="flex flex-col gap-2 border-b border-[#EEF2EF] pb-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF3C7] text-[#92400E]">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="font-display text-lg font-extrabold text-[#111827]">
+                  <h2 className="font-display text-lg font-extrabold text-[#111C16]">
                     ALL SCHOOL LETTER — Principal Message
                   </h2>
-                  <p className="text-xs text-[#6B7280]">
+                  <p className="text-xs text-[#52635A]">
                     Choose a ready letter, select target classes or All School, and share on WhatsApp.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
-                <label className="text-xs font-semibold text-[#6B7280] whitespace-nowrap">
+                <label className="text-xs font-semibold text-[#52635A] whitespace-nowrap">
                   Principal:
                 </label>
                 <input
@@ -828,7 +833,7 @@ export function FinalResultsApp() {
                     savePrincipalName(e.target.value);
                   }}
                   placeholder="Principal Name"
-                  className="h-9 w-44 rounded-lg border border-[#E5E7EB] bg-[#F3F4F6] px-2.5 text-xs font-bold text-[#111827] focus:border-[#0D5C3A] focus:bg-white focus:outline-none"
+                  className="h-9 w-44 rounded-lg border border-[#DCE5DF] bg-[#F8FAF9] px-2.5 text-xs font-bold text-[#111C16] focus:border-[#0D5C3A] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -851,8 +856,8 @@ export function FinalResultsApp() {
                       onClick={() => handlePickPreset(item.key)}
                       className={`btn-wave rounded-xl border px-4 py-2 text-xs font-bold whitespace-nowrap ${
                         active
-                          ? 'border-[#0D5C3A] bg-[#0F5132] text-white'
-                          : 'border-[#E5E7EB] bg-[#F3F4F6] text-[#111827] hover:border-[#0D5C3A] hover:bg-[#F3F4F6]'
+                          ? 'border-[#0D5C3A] bg-[#0D5C3A] text-white'
+                          : 'border-[#DCE5DF] bg-[#F8FAF9] text-[#111C16] hover:border-[#0D5C3A] hover:bg-[#F8FAF9]'
                       }`}
                     >
                       {item.emoji} {item.label}
@@ -864,7 +869,7 @@ export function FinalResultsApp() {
               {/* Target Classes Picker */}
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-bold text-[#111827]">Send To:</span>
+                  <span className="text-xs font-bold text-[#111C16]">Send To:</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -873,13 +878,13 @@ export function FinalResultsApp() {
                     }}
                     className={`rounded-lg border px-3 py-1.5 text-xs font-bold whitespace-nowrap ${
                       targetAllSchool
-                        ? 'border-[#0D5C3A] bg-[#0F5132] text-white'
-                        : 'border-[#E5E7EB] bg-white text-[#6B7280] hover:bg-[#F3F4F6]'
+                        ? 'border-[#0D5C3A] bg-[#0D5C3A] text-white'
+                        : 'border-[#DCE5DF] bg-white text-[#52635A] hover:bg-[#F8FAF9]'
                     }`}
                   >
                     All School (6th–10th)
                   </button>
-                  <span className="text-[11px] text-[#6B7280]">or pick specific classes:</span>
+                  <span className="text-[11px] text-[#52635A]">or pick specific classes:</span>
                 </div>
 
                 <div className="flex flex-wrap gap-1.5">
@@ -893,7 +898,7 @@ export function FinalResultsApp() {
                         className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap ${
                           checked
                             ? 'border-[#D97706] bg-[#FEF3C7] text-[#78350F]'
-                            : 'border-[#E2E8F0] bg-[#F3F4F6] text-[#475569] hover:border-[#0D5C3A]'
+                            : 'border-[#E2E8F0] bg-[#F8FAF9] text-[#475569] hover:border-[#0D5C3A]'
                         }`}
                       >
                         {checked ? '✓ ' : ''}{btn.label}
@@ -909,14 +914,14 @@ export function FinalResultsApp() {
                 onChange={(e) => setSchoolLetterText(e.target.value)}
                 rows={4}
                 placeholder="Write your message here..."
-                className="w-full rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] p-3.5 text-sm leading-relaxed text-[#111827] focus:border-[#0D5C3A] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#DCE5DF] bg-[#F8FAF9] p-3.5 text-sm leading-relaxed text-[#111C16] focus:border-[#0D5C3A] focus:bg-white focus:outline-none"
               />
 
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="text-xs text-[#6B7280]">
-                  To: <strong className="text-[#111827]">{principalLetterTargetLabel}</strong>
+                <div className="text-xs text-[#52635A]">
+                  To: <strong className="text-[#111C16]">{principalLetterTargetLabel}</strong>
                   <span aria-hidden="true" className="mx-1.5">·</span>
-                  Signed: <strong className="text-[#0F5132]">{principalName || 'Principal'}</strong>
+                  Signed: <strong className="text-[#0D5C3A]">{principalName || 'Principal'}</strong>
                 </div>
 
                 <a
@@ -936,10 +941,10 @@ export function FinalResultsApp() {
           {/* All 15 Classes Grid (6th A/B/C .. 10th A/B/C) */}
           <section className="space-y-5">
             <div className="flex items-baseline justify-between gap-2">
-              <h2 className="font-display text-xl font-extrabold tracking-tight text-[#111827]">
+              <h2 className="font-display text-xl font-extrabold tracking-tight text-[#111C16]">
                 All Classes &amp; Sections
               </h2>
-              <span className="text-xs font-medium text-[#6B7280]">
+              <span className="text-xs font-medium text-[#52635A]">
                 Click any class to open its Teacher Room
               </span>
             </div>
@@ -951,13 +956,13 @@ export function FinalResultsApp() {
                 return (
                   <div
                     key={cls}
-                    className="rounded-2xl border border-[#E5E7EB] bg-white p-4 sm:p-5"
+                    className="rounded-2xl border border-[#DCE5DF] bg-white p-4 sm:p-5"
                   >
                     <div className="mb-3 flex items-baseline justify-between">
                       <h3 className={`font-display text-base font-extrabold ${style.heading}`}>
                         Class {cls}
                       </h3>
-                      <span className="text-xs font-medium text-[#6B7280]">
+                      <span className="text-xs font-medium text-[#52635A]">
                         {cls === '6th' || cls === '7th' || cls === '8th'
                           ? '1st & 2nd Semester'
                           : 'Board Class (10 Subjects)'}
@@ -970,24 +975,24 @@ export function FinalResultsApp() {
                           key={btn.key}
                           type="button"
                           onClick={() => openClassRoom(btn.classLevel, btn.section)}
-                          className={`card-wave flex items-center justify-between rounded-xl border p-4 text-left transition-colors ${style.button}`}
+                          className={`card-wave flex items-center justify-between rounded-[20px] p-4 text-left transition-all ${style.button}`}
                         >
                           <div className="min-w-0 space-y-0.5">
-                            <div className={`font-display text-xl font-extrabold ${style.heading}`}>
+                            <div className="font-display text-xl font-black italic text-white">
                               {btn.label}
                             </div>
-                            <div className="truncate text-xs font-semibold text-[#334155]">
+                            <div className="truncate text-xs font-bold italic text-[#FFE082]">
                               👨‍🏫 {btn.teacherName}
                             </div>
-                            <div className="text-[11px] font-medium text-[#6B7280]">
+                            <div className="text-[11px] font-bold italic text-white/90">
                               {btn.subject}
                             </div>
                           </div>
                           <div className="shrink-0 text-right">
-                            <div className={`font-mono text-lg font-extrabold tabular-nums ${style.countText}`}>
+                            <div className={`font-mono text-lg font-black italic tabular-nums ${style.countText}`}>
                               {btn.studentCount}
                             </div>
-                            <div className="text-[11px] font-semibold text-[#6B7280]">
+                            <div className="text-[11px] font-bold italic text-white/90">
                               Students
                             </div>
                           </div>
@@ -1009,30 +1014,30 @@ export function FinalResultsApp() {
               <button
                 type="button"
                 onClick={goDashboard}
-                className="btn-wave inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-bold text-[#111827] hover:border-[#0D5C3A] hover:text-[#0F5132]"
+                className="btn-wave inline-flex items-center gap-1.5 rounded-lg border border-[#DCE5DF] bg-white px-3 py-1.5 text-xs font-bold text-[#111C16] hover:border-[#0D5C3A] hover:text-[#0D5C3A]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Back to Dashboard
               </button>
             </div>
 
-            {/* Teacher Room Top Header Bar */}
-            <section className="overflow-hidden rounded-2xl bg-[#0F5132] border-b-2 border-[#B9975B] p-5 text-white shadow-lg sm:p-7 print-card">
+            {/* Teacher Room Class Card — Orange to Pink to Purple Gradient, Gold Border, 20px Radius */}
+            <section className="overflow-hidden rounded-[20px] border-2 border-[#D4AF37] bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 p-5 text-white shadow-lg sm:p-7 print-card">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
-                  <p className="text-xs font-medium text-[#CBE6D8]">{SCHOOL_TITLE}</p>
-                  <h1 className="heading-gradient-light text-2xl tracking-tight sm:text-3xl">
+                  <p className="text-xs font-bold italic text-white">{SCHOOL_TITLE}</p>
+                  <h1 className="heading-plain text-3xl font-black italic tracking-tight text-white sm:text-4xl">
                     Class: {activeClass} {activeSection}
                   </h1>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-[#FDE68A]">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-bold italic text-[#FFE082]">
                     <span>Teacher: {roomData.meta.teacherName}</span>
-                    <span aria-hidden="true" className="text-white/40">|</span>
+                    <span aria-hidden="true" className="text-white/60">|</span>
                     <span>Total Students: {roomData.students.length} / {MAX_STUDENTS_PER_SECTION}</span>
-                    <span aria-hidden="true" className="text-white/40">|</span>
-                    <span className="text-[#CBE6D8]">Subject: {roomData.meta.subject}</span>
+                    <span aria-hidden="true" className="text-white/60">|</span>
+                    <span>Subject: {roomData.meta.subject}</span>
                     {roomData.meta.teacherPhone && (
                       <>
-                        <span aria-hidden="true" className="text-white/40">|</span>
+                        <span aria-hidden="true" className="text-white/60">|</span>
                         <span className="font-mono text-xs text-white">
                           📞 {roomData.meta.teacherPhone}
                         </span>
@@ -1044,7 +1049,7 @@ export function FinalResultsApp() {
                 <button
                   type="button"
                   onClick={openEditClassInfo}
-                  className="btn-wave inline-flex items-center justify-center gap-1.5 self-start rounded-xl border border-white/25 bg-white/15 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/25 whitespace-nowrap shrink-0 sm:self-auto print:hidden"
+                  className="btn-wave inline-flex items-center justify-center gap-1.5 self-start rounded-[20px] border border-white bg-white/20 px-4 py-2.5 text-xs font-extrabold italic text-white backdrop-blur-xs hover:bg-white/30 whitespace-nowrap shrink-0 sm:self-auto print:hidden"
                 >
                   <Settings2 className="h-4 w-4" />
                   Edit Class Info
@@ -1053,7 +1058,7 @@ export function FinalResultsApp() {
             </section>
 
             {/* Primary 4 Buttons Strip — Clean 2x2 Grid on Mobile, Zero Clipping */}
-            <section className="rounded-2xl border border-[#E5E7EB] bg-white p-3 shadow-xs sm:p-3.5 print:hidden">
+            <section className="rounded-2xl border border-[#DCE5DF] bg-white p-3 shadow-xs sm:p-3.5 print:hidden">
               <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
                 <button
                   type="button"
@@ -1063,8 +1068,8 @@ export function FinalResultsApp() {
                   }}
                   className={`btn-wave inline-flex min-w-0 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2.5 text-xs font-extrabold sm:px-5 sm:py-3 sm:text-sm sm:whitespace-nowrap ${
                     roomTab === 'result'
-                      ? 'bg-[#B9975B] text-[#0F5132] shadow-sm ring-1 ring-[#B9975B]'
-                      : 'border border-[#B9975B] bg-[#FFFBEB] text-[#92400E] hover:bg-[#FEF3C7]'
+                      ? 'bg-gradient-to-r from-[#D97706] to-[#EAB308] text-[#422006] shadow-sm ring-2 ring-[#FDE68A]'
+                      : 'border border-[#FDE68A] bg-[#FFFBEB] text-[#92400E] hover:bg-[#FEF3C7]'
                   }`}
                 >
                   <Trophy className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
@@ -1079,8 +1084,8 @@ export function FinalResultsApp() {
                   }}
                   className={`btn-wave inline-flex min-w-0 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2.5 text-xs font-extrabold sm:px-5 sm:py-3 sm:text-sm sm:whitespace-nowrap ${
                     roomTab === 'subjects'
-                      ? 'bg-[#0F5132] text-white shadow-sm ring-1 ring-[#B9975B]'
-                      : 'border border-[#E5E7EB] bg-[#F3F4F6] text-[#0F5132] hover:bg-[#DBEAFE]'
+                      ? 'bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] text-white shadow-sm ring-2 ring-[#BFDBFE]'
+                      : 'border border-[#DCE5DF] bg-[#F8FAF9] text-[#0D5C3A] hover:bg-[#DBEAFE]'
                   }`}
                 >
                   <BookOpen className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
@@ -1095,8 +1100,8 @@ export function FinalResultsApp() {
                   }}
                   className={`btn-wave inline-flex min-w-0 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold sm:px-3.5 sm:py-2.5 sm:whitespace-nowrap ${
                     roomTab === 'attendance'
-                      ? 'bg-[#0F5132] text-white'
-                      : 'border border-[#E5E7EB] bg-[#F3F4F6] text-[#334155] hover:border-[#0D5C3A] hover:text-[#0F5132]'
+                      ? 'bg-[#0D5C3A] text-white'
+                      : 'border border-[#DCE5DF] bg-[#F8FAF9] text-[#334155] hover:border-[#0D5C3A] hover:text-[#0D5C3A]'
                   }`}
                 >
                   <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />
@@ -1114,8 +1119,8 @@ export function FinalResultsApp() {
                   }}
                   className={`btn-wave inline-flex min-w-0 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold sm:px-3.5 sm:py-2.5 sm:whitespace-nowrap ${
                     roomTab === 'letter'
-                      ? 'bg-[#0F5132] text-white'
-                      : 'border border-[#E5E7EB] bg-[#F3F4F6] text-[#334155] hover:border-[#0D5C3A] hover:text-[#0F5132]'
+                      ? 'bg-[#0D5C3A] text-white'
+                      : 'border border-[#DCE5DF] bg-[#F8FAF9] text-[#334155] hover:border-[#0D5C3A] hover:text-[#0D5C3A]'
                   }`}
                 >
                   <Mail className="h-3.5 w-3.5 shrink-0" />
@@ -1125,7 +1130,7 @@ export function FinalResultsApp() {
                 <button
                   type="button"
                   onClick={openEditClassInfo}
-                  className="btn-wave col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] px-3.5 py-2 text-xs font-bold text-[#334155] hover:border-[#0D5C3A] hover:text-[#0F5132] sm:col-span-1 sm:ml-auto sm:whitespace-nowrap"
+                  className="btn-wave col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#DCE5DF] bg-[#F8FAF9] px-3.5 py-2 text-xs font-bold text-[#334155] hover:border-[#0D5C3A] hover:text-[#0D5C3A] sm:col-span-1 sm:ml-auto sm:whitespace-nowrap"
                 >
                   <Edit3 className="h-3.5 w-3.5 shrink-0" />
                   Edit Class Info
@@ -1157,8 +1162,8 @@ export function FinalResultsApp() {
                         ? roomData.students.length > 0 &&
                           roomData.students.every((st) => selectedSet.has(st.id))
                         : allVisibleSelected)
-                        ? 'border-[#0D5C3A] bg-[#0F5132] text-white'
-                        : 'border-[#E5E7EB] bg-white text-[#14532D] hover:border-[#0D5C3A]'
+                        ? 'border-[#0D5C3A] bg-[#0D5C3A] text-white'
+                        : 'border-[#DCE5DF] bg-white text-[#14532D] hover:border-[#0D5C3A]'
                     }`}
                   >
                     <Check className="h-3.5 w-3.5" />
@@ -1242,10 +1247,10 @@ export function FinalResultsApp() {
             </section>
 
             {/* Subgroup Filter + 9-by-9 Batch Selection Strip (Available in ALL 4 Tabs) */}
-            <section className="space-y-3 rounded-2xl border border-[#E5E7EB] bg-white p-3.5 print:hidden">
+            <section className="space-y-3 rounded-2xl border border-[#DCE5DF] bg-white p-3.5 print:hidden">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 inline-flex items-center gap-1 text-xs font-bold text-[#6B7280]">
+                  <span className="mr-1 inline-flex items-center gap-1 text-xs font-bold text-[#52635A]">
                     <Users className="h-3.5 w-3.5" />
                     Subgroups:
                   </span>
@@ -1284,7 +1289,7 @@ export function FinalResultsApp() {
                       className={`rounded-lg px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition-colors sm:px-3 ${
                         selectedBatchIndex === null && subgroup === g.id
                           ? g.activeCls
-                          : 'bg-[#F3F4F6] text-[#334155] hover:bg-[#E2ECE6]'
+                          : 'bg-[#F8FAF9] text-[#334155] hover:bg-[#E2ECE6]'
                       }`}
                     >
                       {g.label}
@@ -1325,13 +1330,13 @@ export function FinalResultsApp() {
                     )}
 
                   <div className="relative w-full sm:w-auto">
-                    <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7280]" />
+                    <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#52635A]" />
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search student..."
-                      className="h-8 w-full rounded-lg border border-[#E5E7EB] bg-[#F3F4F6] pl-8 pr-2.5 text-xs text-[#111827] focus:border-[#0D5C3A] focus:bg-white focus:outline-none sm:w-44"
+                      className="h-8 w-full rounded-lg border border-[#DCE5DF] bg-[#F8FAF9] pl-8 pr-2.5 text-xs text-[#111C16] focus:border-[#0D5C3A] focus:bg-white focus:outline-none sm:w-44"
                     />
                   </div>
                 </div>
@@ -1340,7 +1345,7 @@ export function FinalResultsApp() {
               {/* 9-by-9 Batch Selector Row (Hidden in Letter tab — Letter uses All Selection only) */}
               {roomTab !== 'letter' && studentBatches.length > 0 && (
                 <div className="border-t border-[#EEF2EF] pt-2.5">
-                  <div className="mb-1.5 text-[11px] font-bold text-[#6B7280]">
+                  <div className="mb-1.5 text-[11px] font-bold text-[#52635A]">
                     Select 9-by-9 Groups (Result, Subjects Marks &amp; Attendance):
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -1357,8 +1362,8 @@ export function FinalResultsApp() {
                           }}
                           className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold tabular-nums whitespace-nowrap transition-colors ${
                             active
-                              ? 'border-[#0D5C3A] bg-[#0F5132] text-white shadow-xs'
-                              : 'border-[#E5E7EB] bg-[#F3F4F6] text-[#111827] hover:border-[#0D5C3A] hover:bg-[#F3F4F6]'
+                              ? 'border-[#0D5C3A] bg-[#0D5C3A] text-white shadow-xs'
+                              : 'border-[#DCE5DF] bg-[#F8FAF9] text-[#111C16] hover:border-[#0D5C3A] hover:bg-[#F8FAF9]'
                           }`}
                         >
                           {batch.label}
@@ -1376,7 +1381,7 @@ export function FinalResultsApp() {
                 {/* 3 Toppers Podium */}
                 {toppers.length > 0 && subgroup === 'all' && !searchQuery && (
                   <section className="space-y-3">
-                    <h2 className="font-display text-lg font-extrabold text-[#111827]">
+                    <h2 className="font-display text-lg font-extrabold text-[#111C16]">
                       Top 3 Position Holders — Class {activeClass} {activeSection}
                     </h2>
                     <div className="grid gap-4 md:grid-cols-3">
@@ -1421,8 +1426,8 @@ export function FinalResultsApp() {
 
                 {/* Summary-Only Student Result Cards */}
                 {visibleStudents.length === 0 ? (
-                  <div className="rounded-2xl border border-[#E5E7EB] bg-white p-10 text-center">
-                    <p className="text-sm font-semibold text-[#6B7280]">
+                  <div className="rounded-2xl border border-[#DCE5DF] bg-white p-10 text-center">
+                    <p className="text-sm font-semibold text-[#52635A]">
                       No students in this group yet.
                     </p>
                     <button
@@ -1431,7 +1436,7 @@ export function FinalResultsApp() {
                         setSubgroup('all');
                         setSearchQuery('');
                       }}
-                      className="btn-wave mt-3 rounded-lg bg-[#0F5132] px-4 py-2 text-xs font-bold text-white"
+                      className="btn-wave mt-3 rounded-lg bg-[#0D5C3A] px-4 py-2 text-xs font-bold text-white"
                     >
                       Show All Students
                     </button>
@@ -1456,7 +1461,7 @@ export function FinalResultsApp() {
                           key={st.id}
                           id={`student-card-${st.id}`}
                           className={`print-card overflow-hidden rounded-2xl border bg-white shadow-sm transition-colors ${
-                            isChecked ? 'border-[#16A34A] ring-2 ring-[#BBF7D0]' : 'border-[#E5E7EB]'
+                            isChecked ? 'border-[#16A34A] ring-2 ring-[#BBF7D0]' : 'border-[#DCE5DF]'
                           }`}
                         >
                           {/* Card Header: Checkbox, Bold Name | Father, School, Class | Teacher */}
@@ -1470,21 +1475,21 @@ export function FinalResultsApp() {
                                 className="mt-1.5 h-5 w-5 shrink-0 cursor-pointer accent-[#16A34A] print:hidden"
                               />
                               <div className="space-y-1">
-                                <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-[#111827] sm:text-2xl">
+                                <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-[#111C16] sm:text-2xl">
                                   👦 {st.name}{' '}
                                   <span className="font-sans text-sm font-semibold normal-case text-[#475569]">
                                     | 👨 {st.fatherName || '—'}
                                   </span>
                                 </h3>
                                 <p className="text-xs font-medium text-[#334155]">
-                                  🏫 School Name: <strong className="text-[#0F5132]">{SCHOOL_TITLE}</strong>
+                                  🏫 School Name: <strong className="text-[#0D5C3A]">{SCHOOL_TITLE}</strong>
                                 </p>
                                 <p className="text-xs font-semibold text-[#475569] tabular-nums">
-                                  📚 Class: <strong className="text-[#111827]">{st.classLevel} {st.section}</strong>
+                                  📚 Class: <strong className="text-[#111C16]">{st.classLevel} {st.section}</strong>
                                   <span aria-hidden="true" className="mx-1.5">|</span>
-                                  👨‍🏫 Teacher: <strong className="text-[#111827]">{roomData.meta.teacherName}</strong>
+                                  👨‍🏫 Teacher: <strong className="text-[#111C16]">{roomData.meta.teacherName}</strong>
                                   <span aria-hidden="true" className="mx-1.5">|</span>
-                                  <span className="text-[#0F5132]">Roll #{String(st.rollNo).padStart(2, '0')} · Pos {pos?.label || '—'}</span>
+                                  <span className="text-[#0D5C3A]">Roll #{String(st.rollNo).padStart(2, '0')} · Pos {pos?.label || '—'}</span>
                                   {attendanceMap[st.id] === 'absent' && (
                                     <span className="ml-2 font-bold text-[#DC2626]">· Absent Today</span>
                                   )}
@@ -1496,7 +1501,7 @@ export function FinalResultsApp() {
                               <button
                                 type="button"
                                 onClick={() => setEditingStudent(st)}
-                                className="btn-wave inline-flex items-center gap-1.5 rounded-lg border border-[#C9D7CF] bg-[#F3F4F6] px-3 py-2 text-xs font-bold text-[#111827] hover:border-[#0D5C3A] hover:bg-[#F3F4F6] hover:text-[#0F5132] whitespace-nowrap"
+                                className="btn-wave inline-flex items-center gap-1.5 rounded-lg border border-[#C9D7CF] bg-[#F8FAF9] px-3 py-2 text-xs font-bold text-[#111C16] hover:border-[#0D5C3A] hover:bg-[#F8FAF9] hover:text-[#0D5C3A] whitespace-nowrap"
                               >
                                 <Edit3 className="h-3.5 w-3.5" />
                                 Edit
@@ -1504,7 +1509,7 @@ export function FinalResultsApp() {
                               <button
                                 type="button"
                                 onClick={() => openStudentDmc(st)}
-                                className="btn-wave inline-flex items-center gap-1.5 rounded-lg border border-[#B9975B] bg-[#F7F2E7] px-3 py-2 text-xs font-bold text-[#0F5132] hover:border-[#CA8A04] hover:bg-[#EFE6D2] whitespace-nowrap"
+                                className="btn-wave inline-flex items-center gap-1.5 rounded-lg border border-[#FDE68A] bg-[#FEF9C3] px-3 py-2 text-xs font-bold text-[#0D5C3A] hover:border-[#CA8A04] hover:bg-[#FEF08A] whitespace-nowrap"
                               >
                                 <FileText className="h-3.5 w-3.5" />
                                 DMC
@@ -1529,9 +1534,9 @@ export function FinalResultsApp() {
                             {res.hasSemesters ? (
                               <>
                                 {/* 1st Semester Summary — Halka Neela */}
-                                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] px-4 py-3 text-sm font-bold text-[#0F5132]">
+                                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DCE5DF] bg-[#F8FAF9] px-4 py-3 text-sm font-bold text-[#0D5C3A]">
                                   <span className="inline-flex items-center gap-2">
-                                    <BookOpen className="h-4 w-4 text-[#0F5132]" />
+                                    <BookOpen className="h-4 w-4 text-[#0D5C3A]" />
                                     1st Semester Result:
                                   </span>
                                   <span className="font-mono text-base font-extrabold tabular-nums text-[#172554]">
@@ -1540,7 +1545,7 @@ export function FinalResultsApp() {
                                 </div>
 
                                 {/* 2nd Semester Summary — Halka Sabz */}
-                                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] px-4 py-3 text-sm font-bold text-[#0F5132]">
+                                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DCE5DF] bg-[#F8FAF9] px-4 py-3 text-sm font-bold text-[#0D5C3A]">
                                   <span className="inline-flex items-center gap-2">
                                     <GraduationCap className="h-4 w-4 text-[#059669]" />
                                     2nd Semester Result:
@@ -1551,9 +1556,9 @@ export function FinalResultsApp() {
                                 </div>
                               </>
                             ) : (
-                              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] px-4 py-3 text-sm font-bold text-[#0F5132]">
+                              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DCE5DF] bg-[#F8FAF9] px-4 py-3 text-sm font-bold text-[#0D5C3A]">
                                 <span className="inline-flex items-center gap-2">
-                                  <BookOpen className="h-4 w-4 text-[#0F5132]" />
+                                  <BookOpen className="h-4 w-4 text-[#0D5C3A]" />
                                   10 Subjects Summary:
                                 </span>
                                 <span className="font-mono text-base font-extrabold tabular-nums text-[#172554]">
@@ -1563,20 +1568,20 @@ export function FinalResultsApp() {
                             )}
 
                             {/* COMBINE RESULT — Golden / Peela, BIG & BOLD */}
-                            <div className="flex flex-col gap-2.5 rounded-xl border-2 border-[#B9975B] bg-[#F7F2E7] px-5 py-4 text-[#0F5132] shadow-xs sm:flex-row sm:items-center sm:justify-between">
+                            <div className="flex flex-col gap-2.5 rounded-xl border-2 border-[#FDE68A] bg-[#FEF9C3] px-5 py-4 text-[#0D5C3A] shadow-xs sm:flex-row sm:items-center sm:justify-between">
                               <div className="flex items-center gap-3">
                                 <Trophy className="h-6 w-6 shrink-0 text-[#A16207]" />
                                 <div>
                                   <div className="text-xs font-extrabold tracking-wide text-[#854D0E]">
                                     {res.hasSemesters ? 'COMBINE RESULT' : 'FINAL RESULT'}
                                   </div>
-                                  <div className="font-mono text-xl font-extrabold tabular-nums text-[#0F5132] sm:text-2xl">
+                                  <div className="font-mono text-xl font-extrabold tabular-nums text-[#0D5C3A] sm:text-2xl">
                                     Obtained {res.combine.obtained} / Total {res.combine.total} = {res.combine.percentage.toFixed(1)}%
                                   </div>
                                 </div>
                               </div>
                               <div className="flex items-center gap-3 text-base font-extrabold">
-                                <span className="text-[#0F5132]">GRADE {res.combine.grade}</span>
+                                <span className="text-[#0D5C3A]">GRADE {res.combine.grade}</span>
                                 <span aria-hidden="true" className="text-[#CA8A04]">-</span>
                                 <span
                                   className={`inline-flex items-center gap-1.5 ${
@@ -1619,8 +1624,8 @@ export function FinalResultsApp() {
                 <div className="space-y-5">
                   {/* Semester Switcher (for 6th, 7th, 8th) */}
                   {hasSem && (
-                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E5E7EB] bg-white p-3.5">
-                      <span className="text-xs font-extrabold text-[#111827]">
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE5DF] bg-white p-3.5">
+                      <span className="text-xs font-extrabold text-[#111C16]">
                         Select Semester Subjects:
                       </span>
                       <div className="flex flex-wrap items-center gap-2">
@@ -1633,7 +1638,7 @@ export function FinalResultsApp() {
                           className={`btn-wave inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap ${
                             !isSem2
                               ? 'bg-[#1D4ED8] text-white shadow-xs'
-                              : 'border border-[#E5E7EB] bg-[#F3F4F6] text-[#0F5132] hover:bg-[#DBEAFE]'
+                              : 'border border-[#DCE5DF] bg-[#F8FAF9] text-[#0D5C3A] hover:bg-[#DBEAFE]'
                           }`}
                         >
                           <BookOpen className="h-3.5 w-3.5" />
@@ -1648,7 +1653,7 @@ export function FinalResultsApp() {
                           className={`btn-wave inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold whitespace-nowrap ${
                             isSem2
                               ? 'bg-[#059669] text-white shadow-xs'
-                              : 'border border-[#E5E7EB] bg-[#F3F4F6] text-[#0F5132] hover:bg-[#D1FAE5]'
+                              : 'border border-[#DCE5DF] bg-[#F8FAF9] text-[#0D5C3A] hover:bg-[#D1FAE5]'
                           }`}
                         >
                           <GraduationCap className="h-3.5 w-3.5" />
@@ -1659,8 +1664,8 @@ export function FinalResultsApp() {
                   )}
 
                   {visibleStudents.length === 0 ? (
-                    <div className="rounded-2xl border border-[#E5E7EB] bg-white p-10 text-center">
-                      <p className="text-sm font-semibold text-[#6B7280]">
+                    <div className="rounded-2xl border border-[#DCE5DF] bg-white p-10 text-center">
+                      <p className="text-sm font-semibold text-[#52635A]">
                         No students in this group yet.
                       </p>
                       <button
@@ -1669,7 +1674,7 @@ export function FinalResultsApp() {
                           setSubgroup('all');
                           setSearchQuery('');
                         }}
-                        className="btn-wave mt-3 rounded-lg bg-[#0F5132] px-4 py-2 text-xs font-bold text-white"
+                        className="btn-wave mt-3 rounded-lg bg-[#0D5C3A] px-4 py-2 text-xs font-bold text-white"
                       >
                         Show All Students
                       </button>
@@ -1704,10 +1709,10 @@ export function FinalResultsApp() {
                               isInlineEditing
                                 ? isSem2
                                   ? 'border-[#059669] ring-2 ring-[#A7F3D0]'
-                                  : 'border-[#2563EB] ring-1 ring-[#B9975B]'
+                                  : 'border-[#2563EB] ring-2 ring-[#BFDBFE]'
                                 : isChecked
                                   ? 'border-[#16A34A] ring-2 ring-[#BBF7D0]'
-                                  : 'border-[#E5E7EB]'
+                                  : 'border-[#DCE5DF]'
                             }`}
                           >
                             {/* Card Header */}
@@ -1721,7 +1726,7 @@ export function FinalResultsApp() {
                                   className="mt-1.5 h-5 w-5 shrink-0 cursor-pointer accent-[#16A34A] print:hidden"
                                 />
                                 <div className="space-y-1">
-                                  <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-[#111827] sm:text-2xl">
+                                  <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-[#111C16] sm:text-2xl">
                                     👦 {st.name}{' '}
                                     <span className="font-sans text-sm font-semibold normal-case text-[#475569]">
                                       | 👨 {st.fatherName || '—'}
@@ -1730,11 +1735,11 @@ export function FinalResultsApp() {
                                   <p className="text-xs font-semibold text-[#475569] tabular-nums">
                                     🏫 {SCHOOL_TITLE}
                                     <span aria-hidden="true" className="mx-1.5">|</span>
-                                    📚 Class: <strong className="text-[#111827]">{st.classLevel} {st.section}</strong>
+                                    📚 Class: <strong className="text-[#111C16]">{st.classLevel} {st.section}</strong>
                                     <span aria-hidden="true" className="mx-1.5">|</span>
-                                    👨‍🏫 Teacher: <strong className="text-[#111827]">{roomData.meta.teacherName}</strong>
+                                    👨‍🏫 Teacher: <strong className="text-[#111C16]">{roomData.meta.teacherName}</strong>
                                     <span aria-hidden="true" className="mx-1.5">|</span>
-                                    <span className="text-[#0F5132]">Roll #{String(st.rollNo).padStart(2, '0')}</span>
+                                    <span className="text-[#0D5C3A]">Roll #{String(st.rollNo).padStart(2, '0')}</span>
                                   </p>
                                 </div>
                               </div>
@@ -1742,7 +1747,7 @@ export function FinalResultsApp() {
                               {hasSem && (
                                 <span
                                   className={`text-xs font-extrabold ${
-                                    isSem2 ? 'text-[#0F5132]' : 'text-[#0F5132]'
+                                    isSem2 ? 'text-[#0D5C3A]' : 'text-[#0D5C3A]'
                                   }`}
                                 >
                                   {isSem2 ? '2nd Semester' : '1st Semester'}
@@ -1755,8 +1760,8 @@ export function FinalResultsApp() {
                               <div
                                 className={`rounded-xl border p-4 ${
                                   isSem2
-                                    ? 'border-[#E5E7EB] bg-[#F3F4F6]'
-                                    : 'border-[#E5E7EB] bg-[#F3F4F6]'
+                                    ? 'border-[#DCE5DF] bg-[#F8FAF9]'
+                                    : 'border-[#DCE5DF] bg-[#F8FAF9]'
                                 }`}
                               >
                                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -1765,7 +1770,7 @@ export function FinalResultsApp() {
                                       <div
                                         key={sub.id}
                                         className={`flex items-center gap-1.5 rounded-lg border bg-white p-1.5 ${
-                                          isSem2 ? 'border-[#B9975B]' : 'border-[#D1D5DB]'
+                                          isSem2 ? 'border-[#FDE68A]' : 'border-[#CBD5E1]'
                                         }`}
                                       >
                                         <span className="w-4 shrink-0 text-right font-mono text-[11px] font-bold text-[#64748B]">
@@ -1782,7 +1787,7 @@ export function FinalResultsApp() {
                                             )
                                           }
                                           aria-label={`Subject ${idx + 1} Name`}
-                                          className="h-8 min-w-0 flex-1 rounded px-1.5 text-xs font-semibold text-[#111827] focus:bg-[#F3F4F6] focus:outline-none"
+                                          className="h-8 min-w-0 flex-1 rounded px-1.5 text-xs font-semibold text-[#111C16] focus:bg-[#F8FAF9] focus:outline-none"
                                         />
                                         <input
                                           type="number"
@@ -1807,8 +1812,8 @@ export function FinalResultsApp() {
                                           aria-label={`${sub.name} Marks`}
                                           className={`h-8 w-12 shrink-0 rounded-md border bg-[#F8FAFC] text-center font-mono text-xs font-extrabold tabular-nums focus:bg-white focus:outline-none ${
                                             isSem2
-                                              ? 'border-[#B9975B] text-[#0F5132] focus:border-[#059669]'
-                                              : 'border-[#D1D5DB] text-[#0F5132] focus:border-[#2563EB]'
+                                              ? 'border-[#FDE68A] text-[#0D5C3A] focus:border-[#059669]'
+                                              : 'border-[#CBD5E1] text-[#0D5C3A] focus:border-[#2563EB]'
                                           }`}
                                         />
                                         <span className="font-mono text-[11px] text-[#64748B]">/100</span>
@@ -1817,12 +1822,12 @@ export function FinalResultsApp() {
                                       <div
                                         key={sub.id}
                                         className={`flex items-center justify-between border-b pb-1.5 text-sm ${
-                                          isSem2 ? 'border-[#E5E7EB]' : 'border-[#E5E7EB]'
+                                          isSem2 ? 'border-[#DCE5DF]' : 'border-[#DCE5DF]'
                                         }`}
                                       >
                                         <span
                                           className={`truncate pr-2 font-semibold ${
-                                            isSem2 ? 'text-[#0F5132]' : 'text-[#0F5132]'
+                                            isSem2 ? 'text-[#0D5C3A]' : 'text-[#0D5C3A]'
                                           }`}
                                         >
                                           {sub.name}
@@ -1843,8 +1848,8 @@ export function FinalResultsApp() {
                                 <div
                                   className={`mt-3 flex flex-wrap items-center justify-between gap-2 border-t pt-2.5 text-sm font-extrabold ${
                                     isSem2
-                                      ? 'border-[#B9975B] text-[#0F5132]'
-                                      : 'border-[#D1D5DB] text-[#0F5132]'
+                                      ? 'border-[#FDE68A] text-[#0D5C3A]'
+                                      : 'border-[#CBD5E1] text-[#0D5C3A]'
                                   }`}
                                 >
                                   <span className="font-mono tabular-nums">
@@ -1869,8 +1874,8 @@ export function FinalResultsApp() {
                                   }
                                   className={`btn-wave inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-bold whitespace-nowrap ${
                                     isInlineEditing
-                                      ? 'border-[#D1D5DB] bg-[#F3F4F6] text-[#475569] hover:bg-[#E2E8F0]'
-                                      : 'border-[#C9D7CF] bg-white text-[#111827] hover:border-[#0D5C3A] hover:bg-[#F3F4F6] hover:text-[#0F5132]'
+                                      ? 'border-[#CBD5E1] bg-[#F8FAF9] text-[#475569] hover:bg-[#E2E8F0]'
+                                      : 'border-[#C9D7CF] bg-white text-[#111C16] hover:border-[#0D5C3A] hover:bg-[#F8FAF9] hover:text-[#0D5C3A]'
                                   }`}
                                 >
                                   {isInlineEditing ? (
@@ -1898,8 +1903,8 @@ export function FinalResultsApp() {
                                   }}
                                   className={`btn-wave inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold text-white whitespace-nowrap ${
                                     isInlineEditing
-                                      ? 'bg-[#0F5132] hover:bg-[#0A3622] shadow-xs'
-                                      : 'bg-[#0F5132]/85 hover:bg-[#0F5132]'
+                                      ? 'bg-[#0D5C3A] hover:bg-[#09432A] shadow-xs'
+                                      : 'bg-[#0D5C3A]/85 hover:bg-[#0D5C3A]'
                                   }`}
                                 >
                                   <Save className="h-3.5 w-3.5" />
@@ -1909,7 +1914,7 @@ export function FinalResultsApp() {
                                 <button
                                   type="button"
                                   onClick={() => openStudentDmc(st)}
-                                  className="btn-wave inline-flex items-center gap-1.5 rounded-lg border border-[#B9975B] bg-[#F7F2E7] px-3.5 py-2 text-xs font-bold text-[#0F5132] hover:bg-[#EFE6D2] whitespace-nowrap"
+                                  className="btn-wave inline-flex items-center gap-1.5 rounded-lg border border-[#FDE68A] bg-[#FEF9C3] px-3.5 py-2 text-xs font-bold text-[#0D5C3A] hover:bg-[#FEF08A] whitespace-nowrap"
                                 >
                                   <FileText className="h-3.5 w-3.5" />
                                   DMC
@@ -1949,23 +1954,23 @@ export function FinalResultsApp() {
             {/* ── TAB 2: ATTENDANCE (Present / Absent + Absent Letter) ── */}
             {roomTab === 'attendance' && (
               <section className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E5E7EB] bg-white p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE5DF] bg-white p-4">
                   <div className="flex flex-wrap items-center gap-3">
-                    <label className="inline-flex items-center gap-2 text-xs font-bold text-[#111827]">
-                      <Calendar className="h-4 w-4 text-[#0F5132]" />
+                    <label className="inline-flex items-center gap-2 text-xs font-bold text-[#111C16]">
+                      <Calendar className="h-4 w-4 text-[#0D5C3A]" />
                       <input
                         type="date"
                         value={dateKey}
                         onChange={(e) => setDateKey(e.target.value)}
-                        className="h-9 rounded-lg border border-[#E5E7EB] bg-[#F3F4F6] px-2.5 text-xs font-semibold text-[#111827] focus:border-[#0D5C3A] focus:outline-none"
+                        className="h-9 rounded-lg border border-[#DCE5DF] bg-[#F8FAF9] px-2.5 text-xs font-semibold text-[#111C16] focus:border-[#0D5C3A] focus:outline-none"
                       />
                     </label>
                     <div className="flex items-center gap-2 text-xs font-bold tabular-nums">
-                      <span className="text-[#0F5132]">Present: {attCounts.present}</span>
+                      <span className="text-[#0D5C3A]">Present: {attCounts.present}</span>
                       <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
                       <span className="text-[#DC2626]">Absent: {attCounts.absent}</span>
                       <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
-                      <span className="text-[#6B7280]">Unmarked: {attCounts.unmarked}</span>
+                      <span className="text-[#52635A]">Unmarked: {attCounts.unmarked}</span>
                     </div>
                   </div>
 
@@ -1977,7 +1982,7 @@ export function FinalResultsApp() {
                         setDataVersion((v) => v + 1);
                         showToast('All students marked Present.');
                       }}
-                      className="btn-wave rounded-lg bg-[#0F5132] px-3 py-2 text-xs font-bold text-white hover:bg-[#0A3622]"
+                      className="btn-wave rounded-lg bg-[#0D5C3A] px-3 py-2 text-xs font-bold text-white hover:bg-[#09432A]"
                     >
                       Mark All Present
                     </button>
@@ -1995,11 +2000,11 @@ export function FinalResultsApp() {
                   </div>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
+                <div className="overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white">
                   <div className="overflow-x-auto">
                     <table className="w-full min-w-[760px] border-collapse text-left text-sm">
                       <thead>
-                        <tr className="border-b border-[#E2E8F0] bg-[#F3F4F6] text-xs font-bold text-[#334155]">
+                        <tr className="border-b border-[#E2E8F0] bg-[#F8FAF9] text-xs font-bold text-[#334155]">
                           <th className="w-10 px-3 py-3 text-center">✓</th>
                           <th className="px-3 py-3">Roll</th>
                           <th className="px-4 py-3">Student &amp; Father Name</th>
@@ -2052,12 +2057,12 @@ export function FinalResultsApp() {
                                   className="h-4 w-4 cursor-pointer accent-[#16A34A]"
                                 />
                               </td>
-                              <td className="px-3 py-3 font-mono text-xs font-bold tabular-nums text-[#6B7280]">
+                              <td className="px-3 py-3 font-mono text-xs font-bold tabular-nums text-[#52635A]">
                                 #{String(st.rollNo).padStart(2, '0')}
                               </td>
                               <td className="px-4 py-3">
-                                <div className="font-bold text-[#111827]">{st.name}</div>
-                                <div className="text-xs text-[#6B7280]">
+                                <div className="font-bold text-[#111C16]">{st.name}</div>
+                                <div className="text-xs text-[#52635A]">
                                   Father: {st.fatherName || '—'}
                                 </div>
                               </td>
@@ -2076,7 +2081,7 @@ export function FinalResultsApp() {
                                     );
                                     setDataVersion((v) => v + 1);
                                   }}
-                                  className="h-9 w-36 rounded-lg border border-[#E5E7EB] bg-white px-2.5 font-mono text-xs font-semibold text-[#111827] focus:border-[#0D5C3A] focus:outline-none"
+                                  className="h-9 w-36 rounded-lg border border-[#DCE5DF] bg-white px-2.5 font-mono text-xs font-semibold text-[#111C16] focus:border-[#0D5C3A] focus:outline-none"
                                 />
                               </td>
                               <td className="px-4 py-3">
@@ -2095,8 +2100,8 @@ export function FinalResultsApp() {
                                     }}
                                     className={`btn-wave inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold ${
                                       isPresent
-                                        ? 'bg-[#0F5132] text-white'
-                                        : 'border border-[#E5E7EB] bg-white text-[#6B7280] hover:border-[#0D5C3A]'
+                                        ? 'bg-[#0D5C3A] text-white'
+                                        : 'border border-[#DCE5DF] bg-white text-[#52635A] hover:border-[#0D5C3A]'
                                     }`}
                                   >
                                     <UserCheck className="h-3.5 w-3.5" />
@@ -2117,7 +2122,7 @@ export function FinalResultsApp() {
                                     className={`btn-wave inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold ${
                                       isAbsent
                                         ? 'bg-[#DC2626] text-white'
-                                        : 'border border-[#E5E7EB] bg-white text-[#6B7280] hover:border-[#DC2626]'
+                                        : 'border border-[#DCE5DF] bg-white text-[#52635A] hover:border-[#DC2626]'
                                     }`}
                                   >
                                     <UserX className="h-3.5 w-3.5" />
@@ -2147,7 +2152,7 @@ export function FinalResultsApp() {
                                   <button
                                     type="button"
                                     onClick={() => setEditingStudent(st)}
-                                    className="btn-wave inline-flex items-center gap-1 rounded-lg border border-[#C9D7CF] bg-[#F3F4F6] px-2.5 py-1.5 text-xs font-bold text-[#111827] hover:border-[#0D5C3A]"
+                                    className="btn-wave inline-flex items-center gap-1 rounded-lg border border-[#C9D7CF] bg-[#F8FAF9] px-2.5 py-1.5 text-xs font-bold text-[#111C16] hover:border-[#0D5C3A]"
                                   >
                                     <Edit3 className="h-3 w-3" />
                                     Edit
@@ -2156,7 +2161,7 @@ export function FinalResultsApp() {
                                   <button
                                     type="button"
                                     onClick={() => openStudentDmc(st)}
-                                    className="btn-wave inline-flex items-center gap-1 rounded-lg border border-[#B9975B] bg-[#F7F2E7] px-2.5 py-1.5 text-xs font-bold text-[#0F5132] hover:bg-[#EFE6D2]"
+                                    className="btn-wave inline-flex items-center gap-1 rounded-lg border border-[#FDE68A] bg-[#FEF9C3] px-2.5 py-1.5 text-xs font-bold text-[#0D5C3A] hover:bg-[#FEF08A]"
                                   >
                                     <FileText className="h-3 w-3" />
                                     DMC
@@ -2226,7 +2231,7 @@ export function FinalResultsApp() {
                       ].join('\n');
 
               return (
-                <section className="space-y-4 rounded-2xl border border-[#E5E7EB] bg-white p-5 sm:p-6">
+                <section className="space-y-4 rounded-2xl border border-[#DCE5DF] bg-white p-5 sm:p-6">
                   <div className="flex flex-wrap items-center gap-2">
                     {(
                       [
@@ -2241,8 +2246,8 @@ export function FinalResultsApp() {
                         onClick={() => setClassLetterKind(k.id)}
                         className={`btn-wave rounded-xl px-4 py-2 text-xs font-bold whitespace-nowrap ${
                           classLetterKind === k.id
-                            ? 'bg-[#0F5132] text-white'
-                            : 'border border-[#E5E7EB] bg-[#F3F4F6] text-[#334155] hover:border-[#0D5C3A]'
+                            ? 'bg-[#0D5C3A] text-white'
+                            : 'border border-[#DCE5DF] bg-[#F8FAF9] text-[#334155] hover:border-[#0D5C3A]'
                         }`}
                       >
                         {k.label}
@@ -2251,11 +2256,11 @@ export function FinalResultsApp() {
                   </div>
 
                   {classLetterKind === 'exam' && (
-                    <div className="grid gap-3 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] p-4 sm:grid-cols-2">
+                    <div className="grid gap-3 rounded-xl border border-[#DCE5DF] bg-[#F8FAF9] p-4 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="exam-letter-date"
-                          className="mb-1 block text-xs font-bold text-[#111827]"
+                          className="mb-1 block text-xs font-bold text-[#111C16]"
                         >
                           Exam Date
                         </label>
@@ -2271,13 +2276,13 @@ export function FinalResultsApp() {
                               subject: examLetterSubject,
                             });
                           }}
-                          className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm font-semibold text-[#111827] focus:border-[#0D5C3A] focus:outline-none"
+                          className="h-10 w-full rounded-lg border border-[#DCE5DF] bg-white px-3 text-sm font-semibold text-[#111C16] focus:border-[#0D5C3A] focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="exam-letter-subject"
-                          className="mb-1 block text-xs font-bold text-[#111827]"
+                          className="mb-1 block text-xs font-bold text-[#111C16]"
                         >
                           Subject
                         </label>
@@ -2294,7 +2299,7 @@ export function FinalResultsApp() {
                             });
                           }}
                           placeholder="Enter subject (e.g. Mathematics)"
-                          className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm font-semibold text-[#111827] focus:border-[#0D5C3A] focus:outline-none"
+                          className="h-10 w-full rounded-lg border border-[#DCE5DF] bg-white px-3 text-sm font-semibold text-[#111C16] focus:border-[#0D5C3A] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -2306,7 +2311,7 @@ export function FinalResultsApp() {
                       onChange={(e) => setCustomClassLetter(e.target.value)}
                       rows={4}
                       placeholder="Write your class message here..."
-                      className="w-full rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] p-3.5 text-sm text-[#111827] focus:border-[#0D5C3A] focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-[#DCE5DF] bg-[#F8FAF9] p-3.5 text-sm text-[#111C16] focus:border-[#0D5C3A] focus:bg-white focus:outline-none"
                     />
                   )}
 
@@ -2321,7 +2326,7 @@ export function FinalResultsApp() {
                               type="date"
                               value={dateKey}
                               onChange={(e) => setDateKey(e.target.value)}
-                              className="h-9 rounded-lg border border-[#FCA5A5] bg-white px-2.5 text-xs font-bold text-[#111827] focus:border-[#DC2626] focus:outline-none"
+                              className="h-9 rounded-lg border border-[#FCA5A5] bg-white px-2.5 text-xs font-bold text-[#111C16] focus:border-[#DC2626] focus:outline-none"
                             />
                           </label>
                           <span className="text-xs font-extrabold text-[#991B1B]">
@@ -2357,13 +2362,13 @@ export function FinalResultsApp() {
                           <p className="mt-2 text-sm font-extrabold text-[#7F1D1D]">
                             No Absent Students on {dateKey}
                           </p>
-                          <p className="mt-1 text-xs font-medium text-[#6B7280]">
+                          <p className="mt-1 text-xs font-medium text-[#52635A]">
                             Mark any student Absent in the Attendance tab and they will appear here automatically with their parent WhatsApp number.
                           </p>
                           <button
                             type="button"
                             onClick={() => setRoomTab('attendance')}
-                            className="btn-wave mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#0F5132] px-4 py-2 text-xs font-bold text-white hover:bg-[#0A3622]"
+                            className="btn-wave mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#0D5C3A] px-4 py-2 text-xs font-bold text-white hover:bg-[#09432A]"
                           >
                             <ClipboardCheck className="h-3.5 w-3.5" />
                             Open Attendance
@@ -2397,12 +2402,12 @@ export function FinalResultsApp() {
                                     <span className="font-mono text-xs font-extrabold text-[#DC2626]">
                                       {idx + 1}. Roll #{String(st.rollNo).padStart(2, '0')}
                                     </span>
-                                    <span className="font-display text-base font-extrabold text-[#111827]">
+                                    <span className="font-display text-base font-extrabold text-[#111C16]">
                                       {st.name}
                                     </span>
                                   </div>
-                                  <div className="text-xs font-semibold text-[#6B7280]">
-                                    Father: <strong className="text-[#111827]">{st.fatherName || '—'}</strong>
+                                  <div className="text-xs font-semibold text-[#52635A]">
+                                    Father: <strong className="text-[#111C16]">{st.fatherName || '—'}</strong>
                                   </div>
                                 </div>
 
@@ -2432,7 +2437,7 @@ export function FinalResultsApp() {
                                       className={`h-9 w-full rounded-lg border px-2.5 font-mono text-xs font-bold focus:outline-none sm:w-44 ${
                                         cleanDigits
                                           ? 'border-[#86EFAC] bg-[#F0FDF4] text-[#14532D] focus:border-[#16A34A]'
-                                          : 'border-[#F59E0B] bg-[#FFFBEB] text-[#78350F] placeholder:font-sans placeholder:font-bold placeholder:text-[#B9975B] focus:border-[#D97706]'
+                                          : 'border-[#F59E0B] bg-[#FFFBEB] text-[#78350F] placeholder:font-sans placeholder:font-bold placeholder:text-[#B45309] focus:border-[#D97706]'
                                       }`}
                                     />
                                     <button
@@ -2453,7 +2458,7 @@ export function FinalResultsApp() {
                                         setDataVersion((v) => v + 1);
                                         showToast(`Saved WhatsApp number for ${st.name}.`);
                                       }}
-                                      className="btn-wave h-9 shrink-0 rounded-lg border border-[#E5E7EB] bg-[#F3F4F6] px-2.5 text-xs font-bold text-[#111827] hover:border-[#0D5C3A] whitespace-nowrap"
+                                      className="btn-wave h-9 shrink-0 rounded-lg border border-[#DCE5DF] bg-[#F8FAF9] px-2.5 text-xs font-bold text-[#111C16] hover:border-[#0D5C3A] whitespace-nowrap"
                                     >
                                       Save
                                     </button>
@@ -2503,7 +2508,7 @@ export function FinalResultsApp() {
                   )}
 
                   <div>
-                    <div className="mb-1.5 text-xs font-bold text-[#6B7280]">
+                    <div className="mb-1.5 text-xs font-bold text-[#52635A]">
                       {classLetterKind === 'absent'
                         ? 'Absent Notice Message Preview (Sample)'
                         : 'WhatsApp Message Preview'}
@@ -2521,15 +2526,15 @@ export function FinalResultsApp() {
                           : letterPreview
                       }
                       rows={classLetterKind === 'absent' ? 7 : 11}
-                      className="w-full rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] p-3.5 font-mono text-xs leading-relaxed text-[#111827] focus:outline-none"
+                      className="w-full rounded-xl border border-[#DCE5DF] bg-[#F8FAF9] p-3.5 font-mono text-xs leading-relaxed text-[#111C16] focus:outline-none"
                     />
                   </div>
 
                   {classLetterKind !== 'absent' && (
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EEF2EF] pt-3">
-                      <span className="text-xs font-bold text-[#6B7280]">
+                      <span className="text-xs font-bold text-[#52635A]">
                         All Selection:{' '}
-                        <strong className="text-[#0F5132]">
+                        <strong className="text-[#0D5C3A]">
                           {targetStudents.length} / {roomData.students.length} Students
                         </strong>{' '}
                         (1 click sends all together in 1 WhatsApp message)
@@ -2562,7 +2567,7 @@ export function FinalResultsApp() {
         )
       )}
 
-      <footer className="mt-10 border-t border-[#E5E7EB] bg-white py-5 text-center text-xs text-[#6B7280] print:hidden">
+      <footer className="mt-10 border-t border-[#DCE5DF] bg-white py-5 text-center text-xs text-[#52635A] print:hidden">
         {SCHOOL_TITLE} · {SCHOOL_SUBTITLE}
       </footer>
 
@@ -2584,8 +2589,8 @@ export function FinalResultsApp() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[#C9D7CF] bg-white shadow-md">
-            <div className="flex items-center justify-between bg-[#0F5132] px-5 py-4 text-white">
+          <div className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[#C9D7CF] bg-white shadow-lg">
+            <div className="flex items-center justify-between bg-[#0D5C3A] px-5 py-4 text-white">
               <h2 className="heading-gradient-light text-lg">
                 Edit Class Info — {activeClass} {activeSection}
               </h2>
@@ -2601,7 +2606,7 @@ export function FinalResultsApp() {
             <div className="portal-scroll flex-1 space-y-6 overflow-y-auto p-5">
               <form onSubmit={handleSaveClassInfo} className="space-y-3">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#111827]">
+                  <label className="mb-1 block text-xs font-semibold text-[#111C16]">
                     Teacher Name
                   </label>
                   <input
@@ -2609,23 +2614,23 @@ export function FinalResultsApp() {
                     required
                     value={draftTeacherName}
                     onChange={(e) => setDraftTeacherName(e.target.value)}
-                    className="h-10 w-full rounded-lg border border-[#E5E7EB] px-3 text-sm font-semibold focus:border-[#0D5C3A] focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[#DCE5DF] px-3 text-sm font-semibold focus:border-[#0D5C3A] focus:outline-none"
                   />
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#111827]">
+                    <label className="mb-1 block text-xs font-semibold text-[#111C16]">
                       Subject
                     </label>
                     <input
                       type="text"
                       value={draftSubject}
                       onChange={(e) => setDraftSubject(e.target.value)}
-                      className="h-10 w-full rounded-lg border border-[#E5E7EB] px-3 text-sm focus:border-[#0D5C3A] focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-[#DCE5DF] px-3 text-sm focus:border-[#0D5C3A] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#111827]">
+                    <label className="mb-1 block text-xs font-semibold text-[#111C16]">
                       Teacher WhatsApp
                     </label>
                     <input
@@ -2633,13 +2638,13 @@ export function FinalResultsApp() {
                       value={draftTeacherPhone}
                       onChange={(e) => setDraftTeacherPhone(e.target.value)}
                       placeholder="03XX-XXXXXXX"
-                      className="h-10 w-full rounded-lg border border-[#E5E7EB] px-3 font-mono text-sm focus:border-[#0D5C3A] focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-[#DCE5DF] px-3 font-mono text-sm focus:border-[#0D5C3A] focus:outline-none"
                     />
                   </div>
                 </div>
                 <button
                   type="submit"
-                  className="btn-wave inline-flex items-center gap-1.5 rounded-lg bg-[#0F5132] px-4 py-2 text-xs font-bold text-white hover:bg-[#0A3622]"
+                  className="btn-wave inline-flex items-center gap-1.5 rounded-lg bg-[#0D5C3A] px-4 py-2 text-xs font-bold text-white hover:bg-[#09432A]"
                 >
                   <Save className="h-3.5 w-3.5" />
                   Save Class Info
@@ -2647,8 +2652,8 @@ export function FinalResultsApp() {
               </form>
 
               <div className="border-t border-[#E2E8F0] pt-5">
-                <h3 className="mb-3 flex items-center gap-1.5 text-sm font-bold text-[#111827]">
-                  <UserPlus className="h-4 w-4 text-[#0F5132]" />
+                <h3 className="mb-3 flex items-center gap-1.5 text-sm font-bold text-[#111C16]">
+                  <UserPlus className="h-4 w-4 text-[#0D5C3A]" />
                   Add New Student
                 </h3>
                 <form onSubmit={handleAddStudent} className="space-y-3">
@@ -2659,14 +2664,14 @@ export function FinalResultsApp() {
                       value={newStudentName}
                       onChange={(e) => setNewStudentName(e.target.value)}
                       placeholder="Student Name"
-                      className="h-9 rounded-lg border border-[#E5E7EB] px-3 text-xs focus:border-[#0D5C3A] focus:outline-none"
+                      className="h-9 rounded-lg border border-[#DCE5DF] px-3 text-xs focus:border-[#0D5C3A] focus:outline-none"
                     />
                     <input
                       type="text"
                       value={newStudentFather}
                       onChange={(e) => setNewStudentFather(e.target.value)}
                       placeholder="Father Name"
-                      className="h-9 rounded-lg border border-[#E5E7EB] px-3 text-xs focus:border-[#0D5C3A] focus:outline-none"
+                      className="h-9 rounded-lg border border-[#DCE5DF] px-3 text-xs focus:border-[#0D5C3A] focus:outline-none"
                     />
                   </div>
                   <div className="flex gap-2">
@@ -2675,7 +2680,7 @@ export function FinalResultsApp() {
                       value={newStudentPhone}
                       onChange={(e) => setNewStudentPhone(e.target.value)}
                       placeholder="Parent WhatsApp (optional)"
-                      className="h-9 flex-1 rounded-lg border border-[#E5E7EB] px-3 font-mono text-xs focus:border-[#0D5C3A] focus:outline-none"
+                      className="h-9 flex-1 rounded-lg border border-[#DCE5DF] px-3 font-mono text-xs focus:border-[#0D5C3A] focus:outline-none"
                     />
                     <button
                       type="submit"
@@ -2689,16 +2694,16 @@ export function FinalResultsApp() {
 
               {roomData.students.length > 0 && (
                 <div className="border-t border-[#E2E8F0] pt-4">
-                  <div className="mb-2 text-xs font-bold text-[#6B7280]">
+                  <div className="mb-2 text-xs font-bold text-[#52635A]">
                     Manage Students ({roomData.students.length} / {MAX_STUDENTS_PER_SECTION})
                   </div>
                   <div className="max-h-40 space-y-1 overflow-y-auto pr-1">
                     {roomData.students.map((st) => (
                       <div
                         key={st.id}
-                        className="flex items-center justify-between rounded-lg bg-[#F3F4F6] px-3 py-1.5 text-xs"
+                        className="flex items-center justify-between rounded-lg bg-[#F8FAF9] px-3 py-1.5 text-xs"
                       >
-                        <span className="truncate font-semibold text-[#111827]">
+                        <span className="truncate font-semibold text-[#111C16]">
                           #{st.rollNo} {st.name}
                         </span>
                         <button

@@ -962,14 +962,14 @@ export function DmcPrintModal({ dmc, onClose }: DmcPrintModalProps) {
       <div className="my-auto flex max-h-[96vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border-2 border-[#D4AF37] bg-white shadow-2xl">
         {/* Top Action Bar (hidden when printing) */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#D4AF37] bg-[#0F5132] px-4 py-3 text-white print:hidden">
-          <span className="font-serif text-sm font-black tracking-wide text-[#F6E08B]">
+          <span className="text-sm font-black italic tracking-wide text-[#FFE082]">
             DMC — {dmc.studentName} (Roll #{dmc.rollNo})
           </span>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleSaveMarks}
-              className="btn-wave inline-flex items-center gap-1.5 rounded-lg bg-[#198754] px-3 py-1.5 text-xs font-extrabold text-white ring-1 ring-[#F6E08B]/60 hover:bg-[#146C43] whitespace-nowrap"
+              className="btn-wave inline-flex items-center gap-1.5 rounded-[20px] bg-gradient-to-r from-emerald-500 via-green-600 to-teal-600 px-3.5 py-1.5 text-xs font-extrabold italic text-white border border-white/40 hover:opacity-95 whitespace-nowrap"
             >
               <Save className="h-3.5 w-3.5" />
               Save Marks
@@ -977,7 +977,7 @@ export function DmcPrintModal({ dmc, onClose }: DmcPrintModalProps) {
             <button
               type="button"
               onClick={handleResetMarks}
-              className="btn-wave inline-flex items-center gap-1.5 rounded-lg border border-[#F6E08B]/60 bg-white/10 px-2.5 py-1.5 text-xs font-bold text-[#F6E08B] hover:bg-white/20 whitespace-nowrap"
+              className="btn-wave inline-flex items-center gap-1.5 rounded-[20px] border border-white/60 bg-white/20 px-3 py-1.5 text-xs font-bold italic text-white hover:bg-white/30 whitespace-nowrap"
               title="Reset to class record marks"
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -986,7 +986,7 @@ export function DmcPrintModal({ dmc, onClose }: DmcPrintModalProps) {
             <button
               type="button"
               onClick={() => downloadDmcFile(dmc, rows)}
-              className="btn-wave inline-flex items-center gap-1.5 rounded-lg bg-[#D4AF37] px-3 py-1.5 text-xs font-extrabold text-[#0A3622] hover:bg-[#F6E08B] whitespace-nowrap"
+              className="btn-wave inline-flex items-center gap-1.5 rounded-[20px] bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 px-3.5 py-1.5 text-xs font-extrabold italic text-white border border-[#D4AF37] hover:opacity-95 whitespace-nowrap"
             >
               <Download className="h-3.5 w-3.5" />
               Download DMC
@@ -994,7 +994,7 @@ export function DmcPrintModal({ dmc, onClose }: DmcPrintModalProps) {
             <button
               type="button"
               onClick={printOnlyDmc}
-              className="btn-wave inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-extrabold text-[#0F5132] hover:bg-[#E6F2EA] whitespace-nowrap"
+              className="btn-wave inline-flex items-center gap-1.5 rounded-[20px] bg-gradient-to-r from-pink-500 via-purple-600 to-blue-600 px-3.5 py-1.5 text-xs font-extrabold italic text-white border border-white/40 hover:opacity-95 whitespace-nowrap"
             >
               <Printer className="h-3.5 w-3.5" />
               Print DMC
@@ -1003,7 +1003,7 @@ export function DmcPrintModal({ dmc, onClose }: DmcPrintModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Close DMC"
-              className="rounded-lg p-1.5 text-white/90 hover:bg-white/15"
+              className="rounded-[20px] border border-white/50 bg-white/15 p-1.5 text-white hover:bg-white/25"
             >
               <X className="h-4 w-4" />
             </button>
