@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { RefreshCw, RotateCcw, ShieldAlert } from 'lucide-react';
+import { Download, RefreshCw, ShieldAlert } from 'lucide-react';
+import { downloadPortalBackup } from '../utils/backupStore';
 
 interface AppErrorBoundaryProps {
   children: ReactNode;
@@ -8,6 +9,7 @@ interface AppErrorBoundaryProps {
 interface AppErrorBoundaryState {
   hasError: boolean;
   errorMessage: string;
+  backupMessage: string;
 }
 
 export class AppErrorBoundary extends Component<
@@ -17,9 +19,10 @@ export class AppErrorBoundary extends Component<
   public state: AppErrorBoundaryState = {
     hasError: false,
     errorMessage: '',
+    backupMessage: '',
   };
 
-  public static getDerivedStateFromError(error: Error): AppErrorBoundaryState {
+  public static getDerivedStateFromError(error: Error): Partial<AppErrorBoundaryState> {
     return {
       hasError: true,
       errorMessage: error?.message || 'Unexpected display error occurred.',
@@ -39,16 +42,9 @@ export class AppErrorBoundary extends Component<
     window.location.reload();
   };
 
-  private handleResetCacheAndReload = (): void => {
-    try {
-      window.localStorage.removeItem('gcmhs_smart_brain_academy_v1');
-      window.localStorage.removeItem('gcmhs_final_results_v1');
-      window.localStorage.removeItem('gcmhs_teacher_auth_v2');
-      document.body.classList.remove('dmc-print-active');
-    } catch {
-      // ignore
-    }
-    window.location.reload();
+  private handleBackup = (): void => {
+    const res = downloadPortalBackup();
+    this.setState({ backupMessage: res.message });
   };
 
   public render(): ReactNode {
@@ -66,11 +62,16 @@ export class AppErrorBoundary extends Component<
             GCMHS Portal — Recovery
           </h1>
           <p className="mt-2 text-sm text-[#475569]">
-            A temporary display error happened. Press reload to restore the portal.
+            A temporary display error happened. Your saved data is safe in this browser. Press Reload to continue.
           </p>
           {this.state.errorMessage && (
             <p className="mt-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 font-mono text-xs text-[#64748B] break-words">
               {this.state.errorMessage}
+            </p>
+          )}
+          {this.state.backupMessage && (
+            <p className="mt-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800">
+              {this.state.backupMessage}
             </p>
           )}
           <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
@@ -84,11 +85,11 @@ export class AppErrorBoundary extends Component<
             </button>
             <button
               type="button"
-              onClick={this.handleResetCacheAndReload}
+              onClick={this.handleBackup}
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm font-bold text-[#334155] hover:bg-[#F8FAFC]"
             >
-              <RotateCcw className="h-4 w-4" />
-              Reset Cache & Reload
+              <Download className="h-4 w-4" />
+              Download Backup
             </button>
           </div>
         </div>

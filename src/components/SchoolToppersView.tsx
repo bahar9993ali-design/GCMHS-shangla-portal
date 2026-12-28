@@ -395,24 +395,24 @@ export function SchoolToppersView({
   const podiumConfigs = [
     {
       badge: '1st POSITION',
-      card: 'border-2 border-[#EAB308] bg-gradient-to-br from-[#FEF9C3] via-[#FDE68A] to-[#FEF3C7] text-[#422006] shadow-lg',
-      iconBg: 'bg-gradient-to-br from-[#F59E0B] to-[#D97706] text-white',
+      card: 'border-2 border-[#B9975B] bg-[#F7F2E7] text-[#0F5132] shadow-lg',
+      iconBg: 'bg-[#B9975B] text-white',
       accentText: 'text-[#854D0E]',
-      pctText: 'text-[#713F12]',
+      pctText: 'text-[#0F5132]',
       Icon: Crown,
     },
     {
       badge: '2nd POSITION',
-      card: 'border-2 border-[#94A3B8] bg-gradient-to-br from-[#F8FAFC] via-[#E2E8F0] to-[#F1F5F9] text-[#0F172A] shadow-md',
-      iconBg: 'bg-gradient-to-br from-[#64748B] to-[#475569] text-white',
+      card: 'border-2 border-[#94A3B8] bg-[#F3F4F6] text-[#0F172A] shadow-md',
+      iconBg: 'bg-[#6B7280] text-white',
       accentText: 'text-[#475569]',
       pctText: 'text-[#1E293B]',
       Icon: Medal,
     },
     {
       badge: '3rd POSITION',
-      card: 'border-2 border-[#EA580C]/70 bg-gradient-to-br from-[#FFF7ED] via-[#FED7AA] to-[#FFEDD5] text-[#431407] shadow-md',
-      iconBg: 'bg-gradient-to-br from-[#EA580C] to-[#C2410C] text-white',
+      card: 'border-2 border-[#EA580C]/70 bg-[#F7F2E7] text-[#431407] shadow-md',
+      iconBg: 'bg-[#0F5132] text-white',
       accentText: 'text-[#9A3412]',
       pctText: 'text-[#7C2D12]',
       Icon: Award,
@@ -427,18 +427,18 @@ export function SchoolToppersView({
       aria-label="Top 10 School Toppers"
     >
       {toast && (
-        <div className="fixed bottom-5 right-5 z-[70] flex items-center gap-2 rounded-xl border border-[#A7F3D0] bg-[#0D5C3A] px-4 py-3 text-xs font-bold text-white shadow-xl">
+        <div className="fixed bottom-5 right-5 z-[70] flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#0F5132] px-4 py-3 text-xs font-bold text-white shadow-md">
           <Check className="h-4 w-4 text-[#6EE7B7]" />
           <span>{toast}</span>
         </div>
       )}
 
-      <div className="flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border-2 border-[#EAB308]/70 bg-[#F8FAF9] shadow-2xl">
+      <div className="flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border-2 border-[#B9975B]/70 bg-[#F3F4F6] shadow-md">
         {/* Top Banner */}
-        <div className="bg-gradient-to-r from-[#4C1D95] via-[#1E3A8A] to-[#9D174D] px-4 py-4 text-white sm:px-6 sm:py-5 shrink-0">
+        <div className="bg-[#0F5132] border-b-2 border-[#B9975B] px-4 py-4 text-white sm:px-6 sm:py-5 shrink-0">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FDE047] to-[#D97706] text-[#422006] shadow-md sm:h-12 sm:w-12">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#B9975B] text-[#0F5132] shadow-md sm:h-12 sm:w-12">
                 <Trophy className="h-6 w-6 sm:h-7 sm:w-7" />
               </div>
               <div className="min-w-0">
@@ -463,7 +463,7 @@ export function SchoolToppersView({
         </div>
 
         {/* Filter Bar + Share */}
-        <div className="flex flex-col gap-3 border-b border-[#DCE5DF] bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 shrink-0">
+        <div className="flex flex-col gap-3 border-b border-[#E5E7EB] bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 shrink-0">
           <div className="flex flex-wrap items-center gap-1.5">
             {TOPPER_FILTERS.map((item) => {
               const active = filter === item;
@@ -474,8 +474,8 @@ export function SchoolToppersView({
                   onClick={() => setFilter(item)}
                   className={`rounded-lg px-2.5 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors ${
                     active
-                      ? 'bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 text-white shadow-xs'
-                      : 'border border-[#D4DFD8] bg-[#F8FAF9] text-[#334155] hover:border-purple-400 hover:bg-purple-50'
+                      ? 'bg-[#0F5132] text-white shadow-xs'
+                      : 'border border-[#E5E7EB] bg-[#F3F4F6] text-[#334155] hover:border-[#0F5132] hover:bg-[#F3F4F6]'
                   }`}
                 >
                   {item}
@@ -498,7 +498,7 @@ export function SchoolToppersView({
         {/* Scrollable Content */}
         <div className="portal-scroll flex-1 space-y-6 overflow-y-auto p-4 sm:p-6">
           {top10.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center text-sm font-semibold text-[#64756B]">
+            <div className="rounded-2xl border border-dashed border-[#D1D5DB] bg-white p-10 text-center text-sm font-semibold text-[#6B7280]">
               No students found for {filter}.
             </div>
           ) : (
@@ -575,7 +575,7 @@ export function SchoolToppersView({
                   </h3>
 
                   {/* Desktop Table */}
-                  <div className="hidden overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white shadow-xs sm:block">
+                  <div className="hidden overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-xs sm:block">
                     <div className="overflow-x-auto">
                       <table className="w-full border-collapse text-left text-sm">
                         <thead>
@@ -594,27 +594,27 @@ export function SchoolToppersView({
                           {rest.map((entry, idx) => {
                             const rank = idx + 4;
                             return (
-                              <tr key={entry.uid} className="hover:bg-[#F8FAF9]">
-                                <td className="px-4 py-3 font-mono text-xs font-black text-purple-700">
+                              <tr key={entry.uid} className="hover:bg-[#F3F4F6]">
+                                <td className="px-4 py-3 font-mono text-xs font-black text-[#0F5132]">
                                   {formatOrdinal(rank)}
                                 </td>
-                                <td className="px-4 py-3 font-bold text-[#111C16]">
+                                <td className="px-4 py-3 font-bold text-[#111827]">
                                   {entry.name}
                                 </td>
                                 <td className="px-4 py-3 text-xs font-medium text-[#475569]">
                                   {entry.fatherName || '—'}
                                 </td>
-                                <td className="px-4 py-3 text-xs font-bold text-[#1D4ED8]">
+                                <td className="px-4 py-3 text-xs font-bold text-[#0F5132]">
                                   {entry.classLabel} ({entry.sectionLabel})
                                 </td>
-                                <td className="px-4 py-3 text-right font-mono text-xs font-bold tabular-nums text-[#111C16]">
+                                <td className="px-4 py-3 text-right font-mono text-xs font-bold tabular-nums text-[#111827]">
                                   {entry.obtained} / {entry.total}
                                 </td>
-                                <td className="px-4 py-3 text-right font-mono text-xs font-black tabular-nums text-[#0D5C3A]">
+                                <td className="px-4 py-3 text-right font-mono text-xs font-black tabular-nums text-[#0F5132]">
                                   {entry.percentage.toFixed(2)}%
                                 </td>
                                 <td className="px-4 py-3 text-center">
-                                  <span className="inline-block rounded-lg bg-[#ECFDF5] px-2.5 py-0.5 text-xs font-black text-[#065F46]">
+                                  <span className="inline-block rounded-lg bg-[#F3F4F6] px-2.5 py-0.5 text-xs font-black text-[#0F5132]">
                                     {entry.grade}
                                   </span>
                                 </td>
@@ -623,7 +623,7 @@ export function SchoolToppersView({
                                     <button
                                       type="button"
                                       onClick={() => openEditTopper(entry)}
-                                      className="btn-wave inline-flex items-center gap-1 rounded-lg border border-purple-300 bg-purple-50 px-2.5 py-1 text-xs font-extrabold text-purple-800 hover:bg-purple-600 hover:text-white"
+                                      className="btn-wave inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-[#F3F4F6] px-2.5 py-1 text-xs font-extrabold text-[#0F5132] hover:bg-[#0F5132] hover:text-white"
                                     >
                                       <Edit3 className="h-3 w-3" />
                                       Edit
@@ -645,31 +645,31 @@ export function SchoolToppersView({
                       return (
                         <div
                           key={entry.uid}
-                          className="rounded-2xl border border-[#DCE5DF] bg-white p-3.5 shadow-xs"
+                          className="rounded-2xl border border-[#E5E7EB] bg-white p-3.5 shadow-xs"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <div className="text-[11px] font-black text-purple-700">
+                              <div className="text-[11px] font-black text-[#0F5132]">
                                 {formatOrdinal(rank)} Position
                               </div>
-                              <div className="truncate text-sm font-extrabold text-[#111C16]">
+                              <div className="truncate text-sm font-extrabold text-[#111827]">
                                 {entry.name}
                               </div>
-                              <div className="truncate text-xs font-medium text-[#52635A]">
+                              <div className="truncate text-xs font-medium text-[#6B7280]">
                                 Father: {entry.fatherName || '—'}
                               </div>
-                              <div className="mt-0.5 text-[11px] font-bold text-[#1D4ED8]">
+                              <div className="mt-0.5 text-[11px] font-bold text-[#0F5132]">
                                 {entry.classLabel} · {entry.sectionLabel} · Roll #{entry.rollNo}
                               </div>
                             </div>
                             <div className="shrink-0 text-right">
-                              <div className="font-mono text-base font-black tabular-nums text-[#0D5C3A]">
+                              <div className="font-mono text-base font-black tabular-nums text-[#0F5132]">
                                 {entry.percentage.toFixed(2)}%
                               </div>
                               <div className="font-mono text-[11px] font-bold tabular-nums text-[#475569]">
                                 {entry.obtained} / {entry.total}
                               </div>
-                              <span className="mt-0.5 inline-block rounded-md bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-black text-[#065F46]">
+                              <span className="mt-0.5 inline-block rounded-md bg-[#F3F4F6] px-2 py-0.5 text-[10px] font-black text-[#0F5132]">
                                 Grade {entry.grade}
                               </span>
                             </div>
@@ -679,7 +679,7 @@ export function SchoolToppersView({
                               <button
                                 type="button"
                                 onClick={() => openEditTopper(entry)}
-                                className="btn-wave inline-flex items-center gap-1 rounded-lg border border-purple-300 bg-purple-50 px-3 py-1 text-xs font-extrabold text-purple-800 hover:bg-purple-600 hover:text-white"
+                                className="btn-wave inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-[#F3F4F6] px-3 py-1 text-xs font-extrabold text-[#0F5132] hover:bg-[#0F5132] hover:text-white"
                               >
                                 <Edit3 className="h-3 w-3" />
                                 Edit
@@ -705,8 +705,8 @@ export function SchoolToppersView({
           aria-modal="true"
           aria-label="Edit Topper Details"
         >
-          <div className="flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-purple-200 bg-white shadow-2xl">
-            <div className="h-2 w-full bg-gradient-to-r from-pink-500 via-purple-600 to-amber-500 shrink-0" />
+          <div className="flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-[#E5E7EB] bg-white shadow-md">
+            <div className="h-2 w-full bg-[#B9975B] shrink-0" />
             <div className="flex items-center justify-between border-b border-[#EEF2EF] px-5 py-3.5 shrink-0">
               <h3 className="heading-gradient text-lg">
                 Edit Topper Record
@@ -715,7 +715,7 @@ export function SchoolToppersView({
                 type="button"
                 onClick={() => setEditingEntry(null)}
                 aria-label="Close edit topper modal"
-                className="rounded-lg p-1.5 text-[#64756B] hover:bg-[#F2F6F3]"
+                className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F3F4F6]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -726,7 +726,7 @@ export function SchoolToppersView({
               className="portal-scroll flex-1 space-y-3.5 overflow-y-auto p-5"
             >
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#183024]">
+                <label className="mb-1 block text-xs font-bold text-[#111827]">
                   Student Name *
                 </label>
                 <input
@@ -734,25 +734,25 @@ export function SchoolToppersView({
                   required
                   value={draftName}
                   onChange={(e) => setDraftName(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAF9] px-3 text-sm font-bold text-[#111C16] focus:border-purple-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-3 text-sm font-bold text-[#111827] focus:border-[#0F5132] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#183024]">
+                <label className="mb-1 block text-xs font-bold text-[#111827]">
                   Father Name
                 </label>
                 <input
                   type="text"
                   value={draftFather}
                   onChange={(e) => setDraftFather(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAF9] px-3 text-sm font-semibold text-[#111C16] focus:border-purple-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-3 text-sm font-semibold text-[#111827] focus:border-[#0F5132] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#183024]">
+                  <label className="mb-1 block text-xs font-bold text-[#111827]">
                     Class
                   </label>
                   {editingEntry.source === 'school' ? (
@@ -769,7 +769,7 @@ export function SchoolToppersView({
                         setDraftTotal(nextMax);
                         setDraftObtained(Math.round(pct * nextMax));
                       }}
-                      className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAF9] px-2 text-xs font-bold focus:border-purple-600 focus:bg-white focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-2 text-xs font-bold focus:border-[#0F5132] focus:bg-white focus:outline-none"
                     >
                       {RESULT_CLASSES.map((c) => (
                         <option key={c} value={c}>
@@ -783,7 +783,7 @@ export function SchoolToppersView({
                       onChange={(e) =>
                         setDraftAcademyClass(e.target.value as AcademyClass)
                       }
-                      className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAF9] px-2 text-xs font-bold focus:border-purple-600 focus:bg-white focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-2 text-xs font-bold focus:border-[#0F5132] focus:bg-white focus:outline-none"
                     >
                       {ACADEMY_CLASSES.map((c) => (
                         <option key={c} value={c}>
@@ -795,7 +795,7 @@ export function SchoolToppersView({
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#183024]">
+                  <label className="mb-1 block text-xs font-bold text-[#111827]">
                     Section
                   </label>
                   {editingEntry.source === 'school' ? (
@@ -804,7 +804,7 @@ export function SchoolToppersView({
                       onChange={(e) =>
                         setDraftSchoolSection(e.target.value as ResultSection)
                       }
-                      className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAF9] px-2 text-xs font-bold focus:border-purple-600 focus:bg-white focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-2 text-xs font-bold focus:border-[#0F5132] focus:bg-white focus:outline-none"
                     >
                       {RESULT_SECTIONS.map((s) => (
                         <option key={s} value={s}>
@@ -818,7 +818,7 @@ export function SchoolToppersView({
                       onChange={(e) =>
                         setDraftAcademySection(e.target.value as AcademySection)
                       }
-                      className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAF9] px-2 text-xs font-bold focus:border-purple-600 focus:bg-white focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-2 text-xs font-bold focus:border-[#0F5132] focus:bg-white focus:outline-none"
                     >
                       {ACADEMY_SECTIONS.map((s) => (
                         <option key={s} value={s}>
@@ -830,21 +830,21 @@ export function SchoolToppersView({
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#183024]">
+                  <label className="mb-1 block text-xs font-bold text-[#111827]">
                     Roll No
                   </label>
                   <input
                     type="text"
                     value={draftRollNo}
                     onChange={(e) => setDraftRollNo(e.target.value)}
-                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAF9] px-2.5 font-mono text-xs font-bold focus:border-purple-600 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-2.5 font-mono text-xs font-bold focus:border-[#0F5132] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#183024]">
+                  <label className="mb-1 block text-xs font-bold text-[#111827]">
                     Obtained Marks
                   </label>
                   <input
@@ -853,11 +853,11 @@ export function SchoolToppersView({
                     max={draftTotal}
                     value={draftObtained}
                     onChange={(e) => handleObtainedChange(e.target.value)}
-                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAF9] px-3 font-mono text-sm font-black text-[#0D5C3A] focus:border-purple-600 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-3 font-mono text-sm font-black text-[#0F5132] focus:border-[#0F5132] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#183024]">
+                  <label className="mb-1 block text-xs font-bold text-[#111827]">
                     Total Marks
                   </label>
                   <input
@@ -866,14 +866,14 @@ export function SchoolToppersView({
                     value={draftTotal}
                     onChange={(e) => handleTotalChange(e.target.value)}
                     disabled={editingEntry.source === 'school'}
-                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAF9] px-3 font-mono text-sm font-bold text-[#334155] disabled:opacity-65 focus:border-purple-600 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-3 font-mono text-sm font-bold text-[#334155] disabled:opacity-65 focus:border-[#0F5132] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#183024]">
+                  <label className="mb-1 block text-xs font-bold text-[#111827]">
                     Percentage (%)
                   </label>
                   <input
@@ -883,17 +883,17 @@ export function SchoolToppersView({
                     max={100}
                     value={draftPercentage}
                     onChange={(e) => handlePercentageChange(e.target.value)}
-                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAF9] px-3 font-mono text-sm font-black text-[#1D4ED8] focus:border-purple-600 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-3 font-mono text-sm font-black text-[#0F5132] focus:border-[#0F5132] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#183024]">
+                  <label className="mb-1 block text-xs font-bold text-[#111827]">
                     Grade
                   </label>
                   <select
                     value={draftGrade}
                     onChange={(e) => handleGradeChange(e.target.value)}
-                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAF9] px-3 text-sm font-black text-[#713F12] focus:border-purple-600 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#D1D5DB] bg-[#F3F4F6] px-3 text-sm font-black text-[#0F5132] focus:border-[#0F5132] focus:bg-white focus:outline-none"
                   >
                     {GRADE_OPTIONS.map((g) => (
                       <option key={g} value={g}>
@@ -904,23 +904,23 @@ export function SchoolToppersView({
                 </div>
               </div>
 
-              <p className="rounded-xl border border-[#EAB308]/50 bg-[#FEF9C3]/70 px-3 py-2 text-[11px] font-semibold text-[#713F12]">
+              <p className="rounded-xl border border-[#B9975B]/50 bg-[#F7F2E7]/70 px-3 py-2 text-[11px] font-semibold text-[#0F5132]">
                 Saving updates the real student record — changes show immediately on both Teacher and Student pages.
               </p>
 
-              <div className="flex items-center gap-2 pt-1">
+              <div className="sticky-keyboard-bar -mx-5 -mb-5 flex items-center gap-2 px-5 py-3">
                 <button
                   type="button"
                   onClick={() => setEditingEntry(null)}
-                  className="inline-flex h-10 flex-1 items-center justify-center rounded-xl border border-[#CBD5E1] bg-white text-xs font-bold text-[#334155] hover:bg-[#F2F6F3]"
+                  className="btn-wave inline-flex h-10 flex-1 items-center justify-center rounded-lg border border-[#D1D5DB] bg-white text-xs font-semibold text-[#111827] hover:bg-[#F3F4F6]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="btn-wave inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 text-xs font-extrabold text-white shadow-sm"
+                  className="btn-wave inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[#0F5132] text-xs font-semibold text-white hover:bg-[#0A3622]"
                 >
-                  <Save className="h-4 w-4" />
+                  <Save className="h-5 w-5" strokeWidth={1.75} />
                   Save Changes
                 </button>
               </div>

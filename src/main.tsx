@@ -10,6 +10,18 @@ try {
   // ignore
 }
 
+if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    try {
+      navigator.serviceWorker.register('/sw.js').catch(() => {
+        // ignore service worker registration errors in restricted iframes
+      });
+    } catch {
+      // ignore
+    }
+  });
+}
+
 const rootEl = document.getElementById('root');
 if (rootEl) {
   createRoot(rootEl).render(
@@ -20,4 +32,3 @@ if (rootEl) {
     </StrictMode>,
   );
 }
-

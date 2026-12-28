@@ -8,19 +8,28 @@ interface SchoolLogoProps {
   alt?: string;
 }
 
+/**
+ * Consistent 4:3 aspect ratio and 12px corner radius across the entire portal.
+ */
 export function SchoolLogo({
-  sizeClass = 'h-10 w-10',
+  sizeClass = 'w-14',
   alt = 'GCMHS Shangla Logo',
 }: SchoolLogoProps) {
   const [failed, setFailed] = useState(false);
 
+  // Strip conflicting height classes if passed as legacy square utilities so 4:3 ratio stays uniform
+  const widthToken = sizeClass
+    .split(/\s+/)
+    .filter((tok) => !/^((sm|md|lg|xl):)?h-/.test(tok))
+    .join(' ');
+
   if (failed) {
     return (
       <div
-        className={`flex shrink-0 items-center justify-center rounded-full border-2 border-[#C9A23F] bg-[#0D5C3A] text-white ${sizeClass}`}
+        className={`flex shrink-0 aspect-[4/3] items-center justify-center rounded-[12px] border border-[#B9975B] bg-[#0F5132] text-[#FFFFFF] ${widthToken || 'w-14'}`}
         aria-label={alt}
       >
-        <ShieldCheck className="h-1/2 w-1/2 text-[#F5D67B]" />
+        <ShieldCheck className="h-6 w-6 text-[#B9975B]" strokeWidth={1.75} />
       </div>
     );
   }
@@ -30,7 +39,7 @@ export function SchoolLogo({
       src={GCMHS_LOGO_URL}
       alt={alt}
       onError={() => setFailed(true)}
-      className={`shrink-0 rounded-full object-cover ${sizeClass}`}
+      className={`shrink-0 aspect-[4/3] rounded-[12px] border border-[#E5E7EB] bg-white object-cover ${widthToken || 'w-14'}`}
     />
   );
 }

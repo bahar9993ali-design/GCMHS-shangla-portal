@@ -76,13 +76,13 @@ const STUDENT_CLASSES: StudentClassChoice[] = [
 const STUDENT_SECTIONS: ResultSection[] = ['A', 'B', 'C'];
 
 const SUBJECT_CARD_STYLES = [
-  'border-pink-200 bg-pink-50/75 text-pink-900',
-  'border-purple-200 bg-purple-50/75 text-purple-900',
-  'border-blue-200 bg-blue-50/75 text-blue-900',
-  'border-orange-200 bg-orange-50/75 text-orange-900',
-  'border-emerald-200 bg-emerald-50/75 text-emerald-900',
-  'border-indigo-200 bg-indigo-50/75 text-indigo-900',
-  'border-amber-200 bg-amber-50/75 text-amber-900',
+  'border-[#B9975B] bg-[#F7F2E7]/75 text-[#B9975B]',
+  'border-[#E5E7EB] bg-[#F3F4F6]/75 text-[#0F5132]',
+  'border-[#E5E7EB] bg-[#F3F4F6]/75 text-[#0F5132]',
+  'border-[#B9975B] bg-[#F7F2E7]/75 text-[#B9975B]',
+  'border-[#E5E7EB] bg-[#F3F4F6]/75 text-emerald-900',
+  'border-indigo-200 bg-indigo-50/75 text-[#0F5132]',
+  'border-amber-200 bg-[#F7F2E7]/75 text-amber-900',
   'border-rose-200 bg-rose-50/75 text-rose-900',
 ];
 
@@ -473,14 +473,14 @@ export function AcademyStudentResultView({
   }, [selectedClass, selectedSection]);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F2F6F3] text-[#111C16]">
+    <div className="min-h-screen overflow-x-hidden bg-[#F3F4F6] text-[#111827]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#DCE5DF] bg-white/95 backdrop-blur print:hidden">
+      <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur print:hidden">
         <div className="mx-auto flex min-h-14 max-w-5xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:h-16 sm:flex-nowrap sm:gap-4 sm:px-6 sm:py-0">
           <button
             type="button"
             onClick={onBackHome}
-            className="btn-wave inline-flex items-center gap-1.5 rounded-xl border border-[#D4DFD8] bg-white px-2.5 py-1.5 text-xs font-bold text-[#183024] hover:border-purple-500 hover:text-purple-700 whitespace-nowrap shrink-0 sm:px-3.5 sm:py-2"
+            className="btn-wave inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-bold text-[#111827] hover:border-[#0F5132] hover:text-[#0F5132] whitespace-nowrap shrink-0 sm:px-3.5 sm:py-2"
           >
             <ArrowLeft className="h-4 w-4" />
             Back
@@ -494,24 +494,24 @@ export function AcademyStudentResultView({
             <button
               type="button"
               onClick={() => setShowToppersModal(true)}
-              className="btn-wave inline-flex items-center gap-1 rounded-xl border border-[#EAB308] bg-gradient-to-r from-[#FEF9C3] to-[#FDE68A] px-2.5 py-1.5 text-[11px] font-extrabold text-[#713F12] hover:from-[#FEF08A] hover:to-[#FCD34D] whitespace-nowrap sm:px-3 sm:py-2 sm:text-xs"
+              className="btn-wave inline-flex items-center gap-1 rounded-xl border border-[#B9975B] bg-[#F7F2E7] px-2.5 py-1.5 text-[11px] font-extrabold text-[#0F5132] hover:opacity-90 whitespace-nowrap sm:px-3 sm:py-2 sm:text-xs"
             >
-              <Trophy className="h-3.5 w-3.5 text-[#B45309]" />
+              <Trophy className="h-3.5 w-3.5 text-[#B9975B]" />
               <span>Toppers</span>
             </button>
             <button
               type="button"
               onClick={handleDmcButtonClick}
-              className="btn-wave inline-flex items-center gap-1.5 rounded-xl border-2 border-[#D4AF37] bg-[#0C234B] px-3 py-1.5 text-[11px] font-extrabold text-[#F7DF8B] shadow-sm hover:bg-[#16366E] whitespace-nowrap sm:px-3.5 sm:py-2 sm:text-xs"
+              className="btn-wave inline-flex items-center gap-1.5 rounded-xl border-2 border-[#B9975B] bg-[#0F5132] px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm hover:bg-[#16366E] whitespace-nowrap sm:px-3.5 sm:py-2 sm:text-xs"
             >
-              <FileText className="h-3.5 w-3.5 text-[#F7DF8B]" />
+              <FileText className="h-3.5 w-3.5 text-white" />
               <span>DMC</span>
             </button>
             <button
               type="button"
               onClick={() => window.print()}
               disabled={!activeRecord}
-              className="btn-wave inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 px-2.5 py-1.5 text-[11px] font-bold text-white disabled:opacity-45 whitespace-nowrap sm:px-3.5 sm:py-2 sm:text-xs"
+              className="btn-wave inline-flex items-center gap-1.5 rounded-xl bg-[#0F5132] px-2.5 py-1.5 text-[11px] font-bold text-white disabled:opacity-45 whitespace-nowrap sm:px-3.5 sm:py-2 sm:text-xs"
             >
               <Printer className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Print Card</span>
@@ -522,42 +522,35 @@ export function AcademyStudentResultView({
 
       <main className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6 sm:py-10">
         {/* Step-by-Step Selector Card */}
-        <section className="overflow-hidden rounded-3xl border border-purple-200 bg-white shadow-lg print:hidden">
-          <div className="h-2 w-full bg-gradient-to-r from-pink-500 via-purple-600 via-blue-600 to-orange-500" />
+        <section className="overflow-hidden rounded-3xl border border-[#E5E7EB] bg-white shadow-lg print:hidden">
+          <div className="h-2 w-full bg-[#0F5132]" />
           <div className="space-y-6 p-6 sm:p-8">
-            <div className="flex flex-col items-center gap-3 text-center">
-              <div className="rounded-full bg-gradient-to-br from-pink-500 via-purple-500 to-orange-400 p-1 shadow-md">
-                <div className="rounded-full bg-white p-0.5">
-                  <SchoolLogo sizeClass="h-14 w-14 sm:h-16 sm:w-16" alt={ACADEMY_NAME} />
+            <div className="flex flex-col items-start gap-4 border-b border-[#E5E7EB] pb-6 text-left sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-4 sm:items-center">
+                <SchoolLogo sizeClass="w-16 sm:w-20" alt={ACADEMY_NAME} />
+                <div className="space-y-1">
+                  <h1 className="text-2xl font-bold text-[#0F5132] sm:text-3xl">
+                    Student Result
+                  </h1>
+                  <p className="text-xs font-semibold text-[#6B7280]">
+                    {ACADEMY_NAME} · View only, no password required
+                  </p>
                 </div>
               </div>
-              <div className="space-y-1">
-                <h1 className="heading-gradient text-2xl sm:text-4xl text-balance">
-                  Student Result Check (Free)
-                </h1>
-                <p className="text-sm font-bold text-purple-700">
-                  {ACADEMY_NAME}
-                </p>
-                <p className="text-xs font-medium text-[#52635A]">
-                  No password required · Select Class, select Section, and enter your Name or Roll No (View Only)
-                </p>
-                <div className="pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowToppersModal(true)}
-                    className="btn-wave inline-flex items-center gap-1.5 rounded-xl border border-[#EAB308] bg-gradient-to-r from-[#FEF9C3] via-[#FDE68A] to-[#FEF3C7] px-4 py-2 text-xs font-black text-[#713F12] shadow-xs hover:from-[#FEF08A] hover:to-[#FCD34D]"
-                  >
-                    <Trophy className="h-4 w-4 text-[#B45309]" />
-                    View Top 10 School Toppers
-                  </button>
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={() => setShowToppersModal(true)}
+                className="btn-wave inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-[#B9975B] bg-[#F7F2E7] px-4 text-xs font-semibold text-[#0F5132] hover:opacity-90 whitespace-nowrap"
+              >
+                <Trophy className="h-5 w-5 text-[#B9975B]" strokeWidth={1.75} />
+                Top 10 Toppers
+              </button>
             </div>
 
             <form onSubmit={handleSearch} className="space-y-5">
               {/* Step 1: Class */}
               <div className="space-y-2">
-                <label className="block text-xs font-extrabold text-[#183024]">
+                <label className="block text-xs font-extrabold text-[#111827]">
                   Step 1: Select Class (6th to F.Sc)
                 </label>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -573,8 +566,8 @@ export function AcademyStudentResultView({
                         }}
                         className={`btn-wave rounded-xl border px-3 py-2.5 text-xs font-extrabold transition-all whitespace-nowrap ${
                           active
-                            ? 'border-purple-600 bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 text-white shadow-sm'
-                            : 'border-[#D4DFD8] bg-[#F8FAF9] text-[#183024] hover:border-purple-400 hover:bg-purple-50'
+                            ? 'border-[#E5E7EB] bg-[#0F5132] text-white shadow-sm'
+                            : 'border-[#E5E7EB] bg-[#F3F4F6] text-[#111827] hover:border-[#0F5132] hover:bg-[#F3F4F6]'
                         }`}
                       >
                         {cls}
@@ -586,7 +579,7 @@ export function AcademyStudentResultView({
 
               {/* Step 2: Section */}
               <div className="space-y-2">
-                <label className="block text-xs font-extrabold text-[#183024]">
+                <label className="block text-xs font-extrabold text-[#111827]">
                   Step 2: Select Section
                 </label>
                 <div className="grid grid-cols-3 gap-2.5">
@@ -602,8 +595,8 @@ export function AcademyStudentResultView({
                         }}
                         className={`btn-wave rounded-xl border px-4 py-2.5 text-sm font-extrabold transition-all whitespace-nowrap ${
                           active
-                            ? 'border-orange-500 bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 text-white shadow-sm'
-                            : 'border-[#D4DFD8] bg-[#F8FAF9] text-[#183024] hover:border-orange-400 hover:bg-orange-50'
+                            ? 'border-[#B9975B] bg-[#0F5132] text-white shadow-sm'
+                            : 'border-[#E5E7EB] bg-[#F3F4F6] text-[#111827] hover:border-[#B9975B] hover:bg-[#F7F2E7]'
                         }`}
                       >
                         Section {sec}
@@ -617,13 +610,13 @@ export function AcademyStudentResultView({
               <div className="space-y-2">
                 <label
                   htmlFor="student-result-search"
-                  className="block text-xs font-extrabold text-[#183024]"
+                  className="block text-xs font-extrabold text-[#111827]"
                 >
                   Step 3: Enter Your Name or Roll No ({selectedClass} · Section {selectedSection})
                 </label>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <div className="relative flex-1">
-                    <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-purple-500" />
+                    <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#0F5132]" />
                     <input
                       id="student-result-search"
                       type="text"
@@ -633,15 +626,15 @@ export function AcademyStudentResultView({
                         if (selectedRecordUid) setSelectedRecordUid(null);
                       }}
                       placeholder={`Enter Roll No or Name (e.g. ${sampleHint})`}
-                      className="h-13 w-full rounded-2xl border-2 border-purple-200 bg-[#FAF7FF] pl-12 pr-4 text-sm font-bold text-[#111C16] placeholder:font-medium placeholder:text-[#64756B] focus:border-purple-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-200"
+                      className="h-13 w-full rounded-2xl border-2 border-[#E5E7EB] bg-[#F3F4F6] pl-12 pr-4 text-sm font-bold text-[#111827] placeholder:font-medium placeholder:text-[#6B7280] focus:border-[#0F5132] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B9975B]/30"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="btn-wave inline-flex h-13 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-pink-600 via-purple-600 via-blue-600 to-orange-500 px-7 text-sm font-extrabold text-white shadow-md whitespace-nowrap"
+                    className="btn-wave inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#0F5132] px-6 text-sm font-semibold text-white hover:bg-[#0A3622] whitespace-nowrap"
                   >
-                    <Search className="h-4 w-4" />
-                    Check My Result
+                    <Search className="h-5 w-5" strokeWidth={1.75} />
+                    Check Result
                   </button>
                 </div>
               </div>
@@ -651,12 +644,12 @@ export function AcademyStudentResultView({
 
         {/* Latest Exam Letter Notice (Auto-Synced from Teacher) */}
         {latestSectionExamLetter && (latestSectionExamLetter.examDate || latestSectionExamLetter.subject) && (
-          <section className="rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-4 shadow-xs print:hidden">
+          <section className="rounded-2xl border border-[#E5E7EB] bg-[#F3F4F6] p-4 shadow-xs print:hidden">
             <div className="flex items-start gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1D4ED8] text-white">
                 <Mail className="h-4 w-4" />
               </div>
-              <div className="min-w-0 text-xs text-[#1E3A8A]">
+              <div className="min-w-0 text-xs text-[#0F5132]">
                 <div className="font-extrabold">
                   Latest Exam Notice — Class {selectedClass} · Section {selectedSection}
                 </div>
@@ -676,7 +669,7 @@ export function AcademyStudentResultView({
 
         {/* Multiple Matches Picker (when query matches >1 student in that class/section) */}
         {hasSearched && !activeRecord && matches.length > 1 && (
-          <section className="space-y-3 rounded-3xl border border-[#DCE5DF] bg-white p-5 shadow-sm print:hidden">
+          <section className="space-y-3 rounded-3xl border border-[#E5E7EB] bg-white p-5 shadow-sm print:hidden">
             <h2 className="heading-gradient text-lg">
               {matches.length} Students Found — Select Your Result Card
             </h2>
@@ -686,21 +679,21 @@ export function AcademyStudentResultView({
                   key={rec.uid}
                   type="button"
                   onClick={() => setSelectedRecordUid(rec.uid)}
-                  className="card-wave flex items-center justify-between rounded-2xl border border-purple-200 bg-gradient-to-r from-pink-50/60 via-purple-50/60 to-blue-50/60 p-4 text-left"
+                  className="card-wave flex items-center justify-between rounded-2xl border border-[#E5E7EB] bg-[#F3F4F6] p-4 text-left"
                 >
                   <div className="min-w-0">
-                    <div className="truncate font-display text-base font-extrabold italic text-purple-900">
+                    <div className="truncate font-display text-base font-extrabold text-[#0F5132]">
                       {rec.name}
                     </div>
                     <div className="text-xs font-medium text-[#475569]">
                       Father: {rec.fatherName || '—'} · Roll #{rec.rollNo}
                     </div>
-                    <div className="text-[11px] font-bold text-blue-700">
+                    <div className="text-[11px] font-bold text-[#0F5132]">
                       {rec.classLabel} · {rec.sectionLabel} · {rec.sourceLabel}
                     </div>
                   </div>
                   <div className="shrink-0 text-right">
-                    <div className="font-mono text-lg font-extrabold tabular-nums text-pink-700">
+                    <div className="font-mono text-lg font-extrabold tabular-nums text-[#B9975B]">
                       {rec.percentage.toFixed(1)}%
                     </div>
                     <div className="text-[11px] font-bold text-[#475569]">
@@ -720,7 +713,7 @@ export function AcademyStudentResultView({
             <h2 className="heading-gradient mt-3 text-xl">
               Result Not Found
             </h2>
-            <p className="mt-1 text-sm text-[#52635A]">
+            <p className="mt-1 text-sm text-[#6B7280]">
               No record found for &ldquo;{query}&rdquo; in {selectedClass} · Section {selectedSection}. Please check the Class, Section, Roll No, or Name and search again.
             </p>
           </section>
@@ -728,8 +721,8 @@ export function AcademyStudentResultView({
 
         {/* Colorful STRICTLY VIEW-ONLY Result Card */}
         {activeRecord && (
-          <article className="print-card overflow-hidden rounded-3xl border-2 border-purple-300 bg-white shadow-xl">
-            <div className="bg-gradient-to-r from-[#581C87] via-[#1D4ED8] to-[#9D174D] p-6 text-white sm:p-8">
+          <article className="print-card overflow-hidden rounded-3xl border-2 border-[#E5E7EB] bg-white shadow-md">
+            <div className="bg-[#0F5132] border-b-2 border-[#B9975B] p-6 text-white sm:p-8">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-4">
                   <div className="rounded-full bg-white p-1 shadow-md shrink-0">
@@ -739,13 +732,13 @@ export function AcademyStudentResultView({
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-pink-200">
+                    <p className="text-xs font-semibold text-[#B9975B]">
                       {ACADEMY_LOCATION}
                     </p>
                     <h2 className="heading-gradient-light text-xl leading-tight sm:text-2xl">
                       {activeRecord.institutionName}
                     </h2>
-                    <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-blue-100">
+                    <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#0F5132]">
                       <Globe className="h-3.5 w-3.5" />
                       {ACADEMY_WEBSITE}
                     </p>
@@ -766,7 +759,7 @@ export function AcademyStudentResultView({
               {/* Student Identity & Position */}
               <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-center">
                 <div className="space-y-1.5">
-                  <p className="text-xs font-bold text-purple-600">
+                  <p className="text-xs font-bold text-[#0F5132]">
                     {activeRecord.sourceLabel}
                   </p>
                   <h3 className="heading-gradient text-3xl sm:text-4xl">
@@ -775,36 +768,36 @@ export function AcademyStudentResultView({
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-[#334155]">
                     <span>
                       Father:{' '}
-                      <strong className="text-[#111C16]">
+                      <strong className="text-[#111827]">
                         {activeRecord.fatherName || '—'}
                       </strong>
                     </span>
                     <span aria-hidden="true" className="text-[#CBD5E1]">
                       ·
                     </span>
-                    <span className="text-purple-700">
+                    <span className="text-[#0F5132]">
                       {activeRecord.classLabel}
                     </span>
                     <span aria-hidden="true" className="text-[#CBD5E1]">
                       ·
                     </span>
-                    <span className="text-blue-700">
+                    <span className="text-[#0F5132]">
                       {activeRecord.sectionLabel}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-2xl border-2 border-[#EAB308] bg-gradient-to-br from-[#FEF9C3] via-[#FEF3C7] to-[#FDE68A] px-5 py-4 text-[#422006] shadow-sm">
+                <div className="flex items-center gap-3 rounded-2xl border-2 border-[#B9975B] bg-[#F7F2E7] px-5 py-4 text-[#0F5132] shadow-sm">
                   {activeRecord.sectionRank <= 3 ? (
-                    <Trophy className="h-9 w-9 shrink-0 text-[#B45309]" />
+                    <Trophy className="h-9 w-9 shrink-0 text-[#B9975B]" />
                   ) : (
-                    <Award className="h-9 w-9 shrink-0 text-[#B45309]" />
+                    <Award className="h-9 w-9 shrink-0 text-[#B9975B]" />
                   )}
                   <div>
                     <div className="text-[11px] font-extrabold text-[#92400E]">
                       Position
                     </div>
-                    <div className="font-mono text-2xl font-black tabular-nums text-[#713F12]">
+                    <div className="font-mono text-2xl font-black tabular-nums text-[#0F5132]">
                       {activeRecord.sectionPosition}
                     </div>
                     <div className="text-xs font-bold text-[#854D0E]">
@@ -818,12 +811,12 @@ export function AcademyStudentResultView({
 
               {/* Read-Only Auto-Synced Attendance & Parent WhatsApp Info */}
               {(activeRecord.attendanceToday || activeRecord.parentWhatsapp) && (
-                <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#DCE5DF] bg-[#F8FAF9] px-4 py-3 text-xs font-bold text-[#334155]">
+                <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#E5E7EB] bg-[#F3F4F6] px-4 py-3 text-xs font-bold text-[#334155]">
                   {activeRecord.attendanceToday && (
                     <span
                       className={`inline-flex items-center gap-1.5 ${
                         activeRecord.attendanceToday === 'present'
-                          ? 'text-[#0D5C3A]'
+                          ? 'text-[#0F5132]'
                           : 'text-[#DC2626]'
                       }`}
                     >
@@ -833,7 +826,7 @@ export function AcademyStudentResultView({
                     </span>
                   )}
                   {activeRecord.parentWhatsapp && (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[#1E3A8A]">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[#0F5132]">
                       <MessageCircle className="h-4 w-4 text-[#25D366]" />
                       Parent WhatsApp: {activeRecord.parentWhatsapp}
                     </span>
@@ -844,29 +837,29 @@ export function AcademyStudentResultView({
               {/* Semester Summary (for 6th - 8th) */}
               {activeRecord.hasSemesters && activeRecord.sem1 && activeRecord.sem2 && (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-blue-200 bg-[#EFF6FF] p-4">
-                    <div className="text-xs font-extrabold text-blue-800">
+                  <div className="rounded-2xl border border-[#E5E7EB] bg-[#F3F4F6] p-4">
+                    <div className="text-xs font-extrabold text-[#0F5132]">
                       1st Semester Result
                     </div>
-                    <div className="mt-1 font-mono text-xl font-black tabular-nums text-blue-950">
+                    <div className="mt-1 font-mono text-xl font-black tabular-nums text-[#0F5132]">
                       {activeRecord.sem1.obtained} / {activeRecord.sem1.total} ={' '}
                       {activeRecord.sem1.percentage.toFixed(1)}%
                     </div>
-                    <div className="text-xs font-bold text-blue-700">
+                    <div className="text-xs font-bold text-[#0F5132]">
                       Grade {activeRecord.sem1.grade} ·{' '}
                       {activeRecord.sem1.passed ? 'PASS' : 'FAIL'}
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-emerald-200 bg-[#ECFDF5] p-4">
-                    <div className="text-xs font-extrabold text-emerald-800">
+                  <div className="rounded-2xl border border-[#E5E7EB] bg-[#F3F4F6] p-4">
+                    <div className="text-xs font-extrabold text-[#0F5132]">
                       2nd Semester Result
                     </div>
                     <div className="mt-1 font-mono text-xl font-black tabular-nums text-emerald-950">
                       {activeRecord.sem2.obtained} / {activeRecord.sem2.total} ={' '}
                       {activeRecord.sem2.percentage.toFixed(1)}%
                     </div>
-                    <div className="text-xs font-bold text-emerald-700">
+                    <div className="text-xs font-bold text-[#0F5132]">
                       Grade {activeRecord.sem2.grade} ·{' '}
                       {activeRecord.sem2.passed ? 'PASS' : 'FAIL'}
                     </div>
@@ -902,7 +895,7 @@ export function AcademyStudentResultView({
                           </span>
                           <span
                             className={`text-[10px] font-black ${
-                              subPass ? 'text-emerald-700' : 'text-rose-700'
+                              subPass ? 'text-[#0F5132]' : 'text-rose-700'
                             }`}
                           >
                             {subPass ? 'PASS' : 'FAIL'}
@@ -923,7 +916,7 @@ export function AcademyStudentResultView({
                           <div
                             className={`h-full rounded-full ${
                               subPass
-                                ? 'bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500'
+                                ? 'bg-[#0F5132]'
                                 : 'bg-rose-500'
                             }`}
                             style={{ width: `${Math.min(100, subPct)}%` }}
@@ -964,7 +957,7 @@ export function AcademyStudentResultView({
                             </span>
                             <span
                               className={`text-[10px] font-black ${
-                                subPass ? 'text-emerald-700' : 'text-rose-700'
+                                subPass ? 'text-[#0F5132]' : 'text-rose-700'
                               }`}
                             >
                               {subPass ? 'PASS' : 'FAIL'}
@@ -985,7 +978,7 @@ export function AcademyStudentResultView({
                             <div
                               className={`h-full rounded-full ${
                                 subPass
-                                  ? 'bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-500'
+                                  ? 'bg-[#0F5132]'
                                   : 'bg-rose-500'
                               }`}
                               style={{ width: `${Math.min(100, subPct)}%` }}
@@ -1002,8 +995,8 @@ export function AcademyStudentResultView({
               <div
                 className={`rounded-3xl border-2 p-5 shadow-sm sm:p-6 ${
                   activeRecord.passed
-                    ? 'border-[#EAB308] bg-gradient-to-r from-[#FEF9C3] via-[#FDE68A] to-[#FEF3C7] text-[#422006]'
-                    : 'border-rose-400 bg-gradient-to-r from-rose-50 via-red-50 to-orange-50 text-rose-950'
+                    ? 'border-[#B9975B] bg-[#F7F2E7] text-[#0F5132]'
+                    : 'border-rose-400 bg-rose-50 text-rose-950'
                 }`}
               >
                 <div className="grid gap-4 sm:grid-cols-4 sm:items-center">
@@ -1027,7 +1020,7 @@ export function AcademyStudentResultView({
                   </div>
                   <div>
                     <div className="text-xs font-bold opacity-80">Grade</div>
-                    <div className="font-display text-2xl font-black italic sm:text-3xl">
+                    <div className="font-display text-2xl font-black sm:text-3xl">
                       Grade {activeRecord.grade}
                     </div>
                   </div>
@@ -1036,7 +1029,7 @@ export function AcademyStudentResultView({
                     <div
                       className={`inline-flex items-center gap-1.5 text-2xl font-black sm:text-3xl ${
                         activeRecord.passed
-                          ? 'text-emerald-800'
+                          ? 'text-[#0F5132]'
                           : 'text-rose-700'
                       }`}
                     >
@@ -1051,11 +1044,11 @@ export function AcademyStudentResultView({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-4 text-xs font-medium text-[#64756B]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-4 text-xs font-medium text-[#6B7280]">
                 <span>
                   View-Only Result Card · Students cannot edit or delete any record
                 </span>
-                <span className="font-semibold text-purple-700">
+                <span className="font-semibold text-[#0F5132]">
                   {ACADEMY_WEBSITE}
                 </span>
               </div>
@@ -1066,35 +1059,35 @@ export function AcademyStudentResultView({
         {activeRecord && activeDmcData && (
           <section
             id="student-auto-dmc"
-            className="scroll-mt-20 space-y-4 rounded-3xl border-2 border-[#D4AF37] bg-[#E8EEF7] p-3.5 shadow-lg sm:p-5"
+            className="scroll-mt-20 space-y-4 pt-2"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1 print:hidden">
-              <h2 className="font-display text-lg font-extrabold text-[#0C234B] sm:text-xl">
-                Official Detailed Marks Certificate (DMC)
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-2 text-left print:hidden">
+              <h2 className="text-lg font-bold text-[#0F5132] sm:text-xl">
+                Detailed Marks Certificate
               </h2>
-              <span className="text-xs font-bold text-[#1E3A5F]">
-                Auto-loaded for {activeDmcData.studentName}
+              <span className="text-xs font-medium text-[#6B7280]">
+                {activeDmcData.studentName}
               </span>
             </div>
 
             <DmcCertificateCard dmc={activeDmcData} />
 
             {/* Download DMC & Print DMC Buttons Right Below DMC */}
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1 print:hidden">
+            <div className="sticky-keyboard-bar flex flex-wrap items-center justify-start gap-2 rounded-[12px] border border-[#E5E7EB] bg-white px-4 py-3 print:hidden">
               <button
                 type="button"
                 onClick={() => downloadDmcFile(activeDmcData)}
-                className="btn-wave inline-flex items-center gap-2 rounded-xl border-2 border-[#0C234B] bg-[#D4AF37] px-6 py-3 text-sm font-black text-[#0C234B] shadow-md hover:bg-[#F7DF8B] whitespace-nowrap"
+                className="btn-wave inline-flex h-10 items-center gap-2 rounded-lg bg-[#B9975B] px-5 text-xs font-semibold text-[#0A3622] hover:opacity-90 whitespace-nowrap"
               >
-                <Download className="h-4 w-4" />
+                <Download className="h-5 w-5" strokeWidth={1.75} />
                 Download DMC
               </button>
               <button
                 type="button"
                 onClick={printOnlyDmc}
-                className="btn-wave inline-flex items-center gap-2 rounded-xl border-2 border-[#D4AF37] bg-[#0C234B] px-6 py-3 text-sm font-black text-[#F7DF8B] shadow-md hover:bg-[#16366E] whitespace-nowrap"
+                className="btn-wave inline-flex h-10 items-center gap-2 rounded-lg bg-[#0F5132] px-5 text-xs font-semibold text-white hover:bg-[#0A3622] whitespace-nowrap"
               >
-                <Printer className="h-4 w-4" />
+                <Printer className="h-5 w-5" strokeWidth={1.75} />
                 Print DMC
               </button>
             </div>

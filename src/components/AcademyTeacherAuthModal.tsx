@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Eye, EyeOff, Lock, LogIn, ShieldCheck, X } from 'lucide-react';
+import { Eye, EyeOff, Loader2, Lock, LogIn, ShieldCheck, X } from 'lucide-react';
 import {
   ACADEMY_NAME,
   validateTeacherCredentials,
@@ -17,65 +17,73 @@ export function AcademyTeacherAuthModal({
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (validateTeacherCredentials(password)) {
-      setError('');
-      onSuccess();
-    } else {
-      setError('Incorrect password. Please enter the correct Teacher Password and try again.');
-    }
+    if (submitting) return;
+    setSubmitting(true);
+    setTimeout(() => {
+      if (validateTeacherCredentials(password)) {
+        setError('');
+        setSubmitting(false);
+        onSuccess();
+      } else {
+        setSubmitting(false);
+        setError('Incorrect password. Please enter the correct Teacher Password.');
+      }
+    }, 180);
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-2 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="teacher-login-title"
     >
-      <div className="w-full max-w-md overflow-hidden rounded-3xl border border-purple-200 bg-white shadow-2xl">
-        <div className="h-2 w-full bg-gradient-to-r from-pink-500 via-purple-600 via-blue-600 to-orange-500" />
+      <div className="gcmhs-fade-in flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-xl">
+        <div className="h-1.5 w-full shrink-0 bg-[#0F5132]" />
 
-        <div className="p-6 sm:p-7">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 via-purple-600 to-blue-600 text-white shadow-md">
-                <ShieldCheck className="h-6 w-6" />
-              </div>
+        <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+          {/* Header */}
+          <div className="flex items-center justify-between gap-4 border-b border-[#E5E7EB] px-6 py-4">
+            <div className="flex items-center gap-4 text-left">
+              <ShieldCheck className="h-6 w-6 text-[#0F5132]" strokeWidth={1.75} />
               <div>
                 <h2
                   id="teacher-login-title"
-                  className="heading-gradient text-2xl leading-tight"
+                  className="text-lg font-bold text-[#0F5132]"
                 >
                   Teacher Login
                 </h2>
-                <p className="text-xs font-medium text-[#52635A]">
-                  {ACADEMY_NAME}
-                </p>
+                <p className="text-xs text-[#6B7280]">{ACADEMY_NAME}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close login modal"
-              className="rounded-xl p-2 text-[#64756B] transition-colors hover:bg-[#F2F6F3] hover:text-[#111C16]"
+              className="btn-wave rounded-lg p-2 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]"
             >
-              <X className="h-5 w-5" />
+              <X className="h-6 w-6" strokeWidth={1.75} />
             </button>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <div className="space-y-1.5">
+          {/* Scrollable Form Body */}
+          <div className="portal-scroll flex-1 space-y-4 overflow-y-auto px-6 py-6 text-left">
+            <div className="space-y-2">
               <label
                 htmlFor="teacher-password"
-                className="block text-xs font-bold text-[#183024]"
+                className="block text-sm font-semibold text-[#111827]"
               >
-                Teacher Password
+                Password
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64756B]" />
+                <Lock
+                  className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#6B7280]"
+                  strokeWidth={1.75}
+                />
                 <input
                   id="teacher-password"
                   type={showPassword ? 'text' : 'password'}
@@ -86,56 +94,66 @@ export function AcademyTeacherAuthModal({
                     setPassword(e.target.value);
                     if (error) setError('');
                   }}
-                  placeholder="Enter Teacher Password"
-                  className="h-12 w-full rounded-xl border-2 border-[#CBD5E1] bg-[#F8FAF9] pl-10 pr-11 text-sm font-bold text-[#111C16] transition-colors focus:border-purple-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200"
+                  placeholder="Enter teacher password"
+                  className="h-12 w-full rounded-lg border border-[#D1D5DB] bg-[#F3F4F6] pl-10 pr-12 text-sm font-semibold text-[#111827] transition-colors focus:border-[#0F5132] focus:bg-white focus:outline-none"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#64756B] hover:text-purple-700"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-[#6B7280] hover:text-[#0F5132]"
                 >
                   {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
+                    <EyeOff className="h-5 w-5" strokeWidth={1.75} />
                   ) : (
-                    <Eye className="h-4 w-4" />
+                    <Eye className="h-5 w-5" strokeWidth={1.75} />
                   )}
                 </button>
               </div>
-              <p className="text-[11px] font-medium text-[#64756B]">
-                Only Teachers can use this password to edit results, manage students, attendance, and letters.
+              <p className="text-xs text-[#6B7280]">
+                Students do not need a password. Use Student Result for view-only access.
               </p>
             </div>
 
             {error && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-700">
+              <div
+                role="alert"
+                className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-[#991B1B]"
+              >
                 {error}
               </div>
             )}
+          </div>
 
-            <div className="flex flex-col-reverse gap-2.5 pt-2 sm:flex-row">
-              <button
-                type="button"
-                onClick={onClose}
-                className="inline-flex h-11 flex-1 items-center justify-center rounded-xl border border-[#D4DFD8] bg-white px-4 text-sm font-bold text-[#334155] transition-colors hover:bg-[#F2F6F3]"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="btn-wave inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 px-4 text-sm font-extrabold text-white shadow-md hover:opacity-95"
-              >
-                <LogIn className="h-4 w-4" />
-                Login
-              </button>
-            </div>
-          </form>
-
-          <p className="mt-4 text-center text-[11px] font-medium text-[#64756B]">
-            Students can view their result without a password using &ldquo;Student (Free)&rdquo;.
-          </p>
-        </div>
+          {/* Keyboard-aware sticky action bar */}
+          <div className="sticky-keyboard-bar flex flex-col-reverse gap-2 px-6 py-4 sm:flex-row">
+            <button
+              type="button"
+              onClick={onClose}
+              className="btn-wave inline-flex h-11 flex-1 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white px-4 text-sm font-semibold text-[#111827] hover:bg-[#F3F4F6]"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="btn-wave inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-[#0F5132] px-4 text-sm font-semibold text-white hover:bg-[#0A3622]"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="h-5 w-5 animate-spin" strokeWidth={1.75} />
+                  Signing in…
+                </>
+              ) : (
+                <>
+                  <LogIn className="h-5 w-5" strokeWidth={1.75} />
+                  Login
+                </>
+              )}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   );
